@@ -24,13 +24,14 @@ const flow = (() => {
     streaks = Array.from({ length: Math.round(total / 17) }, (_, i) => drop((i + Math.random()) * 17)); tint();
   }
   const tint = () => { const css = getComputedStyle(canvas); foam = css.color; deep = css.getPropertyValue('--deep'); draw(); };
+  // the ends fall between the points, not on them: a streak that steps from point to point jerks when it is slow
   function stroke(s, from, to) {
-    c.beginPath();
-    for (let i = Math.max(0, Math.ceil(from / STEP)), first = true; i <= Math.min(line.length - 1, to / STEP); i++, first = false) {
-      const [x, y, nx, ny] = line[i], off = (s.lane + .16 * Math.sin(i * .11 + s.sway)) * (half - s.thick / 2 - .4);
-      first ? c.moveTo(x + nx * off, y + ny * off) : c.lineTo(x + nx * off, y + ny * off);
-    }
-    c.stroke();
+    from = Math.max(0, from / STEP); to = Math.min(line.length - 1, to / STEP); if (to <= from) return;
+    const put = f => {
+      const i = Math.min(line.length - 2, Math.floor(f)), t = f - i, a = line[i], b = line[i + 1], off = (s.lane + .16 * Math.sin(f * .11 + s.sway)) * (half - s.thick / 2 - .4);
+      c.lineTo(a[0] + (b[0] - a[0]) * t + (a[2] + (b[2] - a[2]) * t) * off, a[1] + (b[1] - a[1]) * t + (a[3] + (b[3] - a[3]) * t) * off);
+    };
+    c.beginPath(); put(from); for (let i = Math.floor(from) + 1; i < to; i++) put(i); put(to); c.stroke();
   }
   function draw() {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
