@@ -39,7 +39,7 @@
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
     const a = Math.max(0, all.findIndex(q => q[1] > (through ? -6 : top * .55)) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
-    placeNames(); drawNet(); drawRiver(); flow.set(pts, wide ? 7 : 6, w, h); paint(); reveal();
+    placeNames(); drawNet(); drawRiver(); flow.set(pts, wide ? 11 : 9, w, h); paint(); reveal();
   }
 
   /* names: moved off the river if they touch it, left out if there is no room */
@@ -47,7 +47,7 @@
     names.replaceChildren(); labels = [];
     words = [...text.children].map(e => [text.offsetLeft + e.offsetLeft - 10, text.offsetTop + e.offsetTop - 14, text.offsetLeft + e.offsetLeft + e.offsetWidth + 24, text.offsetTop + e.offsetTop + e.offsetHeight + 8]);
     const hit = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1];
-    const wet = r => pts.some(([x, y]) => x > r[0] - 5 && x < r[2] + 5 && y > r[1] - 5 && y < r[3] + 5);
+    const wet = r => pts.some(([x, y]) => x > r[0] - 9 && x < r[2] + 9 && y > r[1] - 8 && y < r[3] + 8);
     for (const id of ['vake', 'didube', 'mtatsminda', 'avlabari', 'saburtalo', 'vera', 'chughureti', 'sololaki', 'ortachala', 'isani']) {
       const el = document.createElement('span'), word = NAMES[lang][id];
       el.textContent = lang === 'ka' ? mtav(word) : word; names.append(el);
