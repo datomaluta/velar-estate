@@ -119,9 +119,10 @@
       const [x0, y0, x1, y1] = l.r, q = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
       if (q < best && l.el.classList.contains('on')) { best = q; found = l; }
     }
-    lights.light(found, { s, ox, oy, names: labels, bank, fade: (px, py) => clamp((h - py) / 70) * (wide ? clamp((px - text.offsetLeft - (w - 2 * text.offsetLeft) * .32) / ((w - 2 * text.offsetLeft) * .23)) : 1) });
+    lights.light(found, place());
     return found;
   }
+  const place = () => ({ s, ox, oy, names: labels, bank, fade: (px, py) => clamp((h - py) / 70) * (wide ? clamp((px - text.offsetLeft - (w - 2 * text.offsetLeft) * .32) / ((w - 2 * text.offsetLeft) * .23)) : 1) });
   const bank = (x, y) => { // which side of the river
     let i = 0, best = 1e9; pts.forEach((q, j) => { const v = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (v < best) { best = v; i = j; } });
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0;
@@ -142,7 +143,7 @@
   function finish() { gsap.killTweensOf(intro); intro.draw = intro.spread = 1; paint(); reveal(); titles.finish(); }
 
   intro.draw = intro.spread = 0;
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(); open(); }); // nothing is measured before the real letters are here
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(); lights.warm(labels[0], place()); open(); }); // nothing is measured before the real letters are here
   addEventListener('scroll', () => { if (opened) scrolled(); }, { passive: true });
   const again = () => { if (!opened) return; layout(); scrolled(); finish(); };
   let size = '';
