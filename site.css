@@ -100,6 +100,11 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .streets { color: var(--street); }
 .names span { position: absolute; font-weight: 450; font-size: 14px; line-height: 1.4; white-space: nowrap; color: var(--name); opacity: 0; transition: opacity .2s; }
 .names .on { opacity: 1; transition-duration: .5s; }
+/* a lit district (lights.js): neon only while the mouse is on the name, never as a standing decoration */
+.lights canvas { position: absolute; filter: drop-shadow(0 0 2px var(--go)) drop-shadow(0 0 9px var(--go)); }
+.lights { color: #d9ffec; }
+.names span { transition-property: opacity, color, text-shadow; }
+.names .lit { color: var(--ink); text-shadow: 0 0 6px color-mix(in srgb, var(--go) 70%, transparent), 0 0 20px var(--go); transition-duration: .2s; }
 html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .river, .river > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .flow { color: var(--foam); }

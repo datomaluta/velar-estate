@@ -40,7 +40,7 @@
      on phones the names at the sides are kept 12px from the edge of the screen, over the part of the district that is on it */
   const PHONE = { saburtalo: [-4.012, -1.12], vake: [-3.02, .079], avlabari: [1.9, 1.85], ortachala: [2.3, 3.5], isani: [2.834, 2.432] };
   function placeNames() {
-    names.replaceChildren(); labels = [];
+    lights.off(true); names.replaceChildren(); labels = [];
     words = [...text.children].map(e => [text.offsetLeft + e.offsetLeft - 10, text.offsetTop + e.offsetTop - 14, text.offsetLeft + e.offsetLeft + e.offsetWidth + 24, text.offsetTop + e.offsetTop + e.offsetHeight + 8]);
     const hit = (r, q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1];
     const wet = r => pts.some(([x, y]) => x > r[0] - 9 && x < r[2] + 9 && y > r[1] - 8 && y < r[3] + 8);
@@ -109,8 +109,28 @@
   /* scroll: the map goes pale while the text leaves; nothing on it moves or changes */
   function scrolled() {
     const t = clamp((scrollY - (wide ? 0 : shore - top)) / (h * .6)), pale = 1 - t * t * (3 - 2 * t);
-    map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal(); flow.see(pale > .02 && scrollY < h);
+    map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal(); flow.see(pale > .02 && scrollY < h); if (pale < .5 || scrollY > h) lights.off();
   }
+
+  /* the mouse at a name lights the streets of the district (lights.js); on a touch screen a tap does it for a while */
+  function lit(e, pad) {
+    const b = map.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = pad, found = null;
+    if (intro.spread >= 1 && !e.target.closest('.wa, .hero-text p, h1')) for (const l of labels) {
+      const [x0, y0, x1, y1] = l.r, q = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
+      if (q < best && l.el.classList.contains('on')) { best = q; found = l; }
+    }
+    lights.light(found, { s, ox, oy, names: labels, bank, fade: (px, py) => clamp((h - py) / 70) * (wide ? clamp((px - text.offsetLeft - (w - 2 * text.offsetLeft) * .32) / ((w - 2 * text.offsetLeft) * .23)) : 1) });
+    return found;
+  }
+  const bank = (x, y) => { // which side of the river
+    let i = 0, best = 1e9; pts.forEach((q, j) => { const v = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (v < best) { best = v; i = j; } });
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0;
+  };
+  let finger = false, later;
+  hero.addEventListener('pointerdown', e => { finger = e.pointerType !== 'mouse'; });
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') lit(e, 14); });
+  hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lights.off(); });
+  hero.addEventListener('click', e => { if (!finger) return; clearTimeout(later); if (lit(e, 16)) later = setTimeout(() => lights.off(), 3200); });
 
   function open() {
     opened = true;
