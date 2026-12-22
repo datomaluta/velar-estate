@@ -17,10 +17,12 @@
   let w, h, top, wide, s, ox, oy, pts = [], labels = [], dpr = 1, opened = false;
 
   function layout() {
+    titles.measure();
     w = hero.clientWidth; h = stage.offsetHeight; top = head.offsetHeight; wide = big.matches;
     if (wide) { // the map keeps clear of the headline and fits between the header and the bottom edge
-      s = Math.max(40, Math.min((h - top - 100) / 5.98, (w - 69 - text.offsetLeft - h1.offsetWidth) / 6.45));
-      ox = w - 3.43 * s; oy = (top + h) / 2 + 6 - .15 * s;
+      const edge = w - Math.max(0, text.offsetLeft - 56); // on large screens the map stays with the text, only the streets run on
+      s = Math.max(40, Math.min((h - top - 100) / 5.98, (edge - 69 - text.offsetLeft - h1.offsetWidth) / 6.45));
+      ox = edge - 3.43 * s; oy = (top + h) / 2 + 6 - .15 * s;
     } else { // the map stands above the text
       const room = text.offsetTop - top - 88;
       s = Math.max(38, Math.min((w - 83) / 4.42, room / 5.47));
@@ -67,7 +69,8 @@
     labels.forEach(({ r }) => c.clearRect(r[0] - 6, r[1] - 3, r[2] - r[0] + 12, r[3] - r[1] + 6));
     c.clearRect(0, 0, w, top);
     // fades out towards the text
-    const g = wide ? c.createLinearGradient(w * .34, 0, w * .54, 0) : c.createLinearGradient(0, text.offsetTop - 12, 0, text.offsetTop - 90);
+    const x0 = text.offsetLeft, cw = w - 2 * x0;
+    const g = wide ? c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0) : c.createLinearGradient(0, text.offsetTop - 12, 0, text.offsetTop - 90);
     g.addColorStop(0, '#0000'); g.addColorStop(1, '#000');
     c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, w, h);
     if (wide) { const e = c.createLinearGradient(0, h, 0, h - 70); e.addColorStop(0, '#0000'); e.addColorStop(1, '#000'); c.fillStyle = e; c.fillRect(0, 0, w, h); } // no hard edge when the page scrolls
@@ -124,20 +127,20 @@
   function open() {
     opened = true;
     if (calm.matches || scrollY > 40 || document.hidden) return finish();
+    titles.open();
     gsap.to(intro, { draw: 1, duration: 1.9, ease: 'power2.inOut', onUpdate: reveal });
     gsap.to(intro, { spread: 1, duration: 2.5, ease: 'none', onUpdate: paint });
   }
-  function finish() { gsap.killTweensOf(intro); intro.draw = intro.spread = 1; paint(); reveal(); }
+  function finish() { gsap.killTweensOf(intro); intro.draw = intro.spread = 1; paint(); reveal(); titles.finish(); }
 
   intro.draw = intro.spread = 0;
-  layout(); scrolled(true);
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => { layout(); scrolled(true); open(); });
-  addEventListener('scroll', scrolled, { passive: true });
-  const again = () => { layout(); scrolled(true); if (opened) finish(); };
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(true); open(); }); // nothing is measured before the real letters are here
+  addEventListener('scroll', () => { if (opened) scrolled(); }, { passive: true });
+  const again = () => { if (!opened) return; layout(); scrolled(true); finish(); };
   let size = '';
   new ResizeObserver(() => { const now = stage.offsetWidth + 'x' + stage.offsetHeight, first = !size; if (now === size) return; size = now; if (!first) again(); }).observe(stage);
   big.addEventListener('change', again);
-  document.addEventListener('velar:lang', again);
-  document.addEventListener('velar:mode', () => { drawNet(); paint(); });
-  calm.addEventListener('change', () => { finish(); scrolled(true); });
+  document.addEventListener('velar:lang', () => { again(); titles.again(); });
+  document.addEventListener('velar:mode', () => { if (opened) { drawNet(); paint(); } });
+  calm.addEventListener('change', () => { if (opened) { finish(); scrolled(true); } });
 })();
