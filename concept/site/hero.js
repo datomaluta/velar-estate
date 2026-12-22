@@ -22,7 +22,9 @@
       s = Math.max(40, Math.min((h - top - 100) / 5.98, (edge - 69 - text.offsetLeft - h1.offsetWidth) / 6.45));
       ox = edge - 3.43 * s;
       const gap = text.offsetLeft + h1.offsetWidth + 40 - (ox - 4.02 * s - 50); // Saburtalo, the name nearest the headline, needs air
-      ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56)); oy = (top + h) / 2 + 6 - .15 * s;
+      ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56));
+      const right = text.offsetLeft + Math.max(...[...text.children].map(e => e.offsetWidth)); // the names stand in the middle of the room between the text and the edge of the screen
+      ox = Math.max(ox, Math.min((right + w) / 2 + .589 * s, w - 2.834 * s - 70)); oy = (top + h) / 2 + 6 - .15 * s;
     } else { // the map fills the screen: the river goes from the header, behind the text, to the bottom right corner
       shore = text.offsetTop + text.offsetHeight;
       s = Math.min((h - top) / 14.2, (w - 10) / 6.9);
