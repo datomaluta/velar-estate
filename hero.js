@@ -1,7 +1,6 @@
 /* ---------- first screen: the Mtkvari ----------
    Opening: the river runs down from the top of the screen, under the header, streets spread from it, each district is named as the river passes.
-   Scroll, wide screens: the map stays and comes closer, down into the old centre; the text leaves, the city fills the screen, then clears for the services.
-   Scroll, phones: the map comes a little closer while it leaves with the page. */
+   Scroll: the map goes slowly pale. On wide screens it stays where it is meanwhile, on phones it leaves with the page. */
 (() => {
   const hero = $('#top'), stage = $('.stage'), text = $('.hero-text'), h1 = $('h1', hero);
   const canvas = $('.streets'), ctx = canvas.getContext('2d'), river = $('.river path'), names = $('.names'), map = $('.map'), wash = $('.wash'), plate = $('.plate'), credit = $('.credit');
@@ -11,12 +10,10 @@
     ru: { vake: 'Ваке', saburtalo: 'Сабуртало', didube: 'Дидубе', vera: 'Вера', chughureti: 'Чугурети', mtatsminda: 'Мтацминда', sololaki: 'Сололаки', avlabari: 'Авлабари', ortachala: 'Ортачала', isani: 'Исани' }
   };
   const net = document.createElement('canvas'), streets = STREETS.map(d => new Path2D(d));
-  const intro = { draw: 1, spread: 1 }, near = { p: 0 };
-  const GOAL = [-.1, 1.25]; // the old centre between Vera and Avlabari: the place the map comes down to, km
+  const intro = { draw: 1, spread: 1 };
   const big = matchMedia('(min-width: 900px)'); // the same line the stylesheet draws
-  const clamp = gsap.utils.clamp(0, 1), mix = gsap.utils.interpolate;
-  let w, h, top, wide, s, ox, oy, pts = [], share = 1, labels = [], words = [], dpr = 1, opened = false, through = false, signs = [];
-  let zoom, fx, fy, k = 1; // how close the map comes, the point it grows from, and how close it is now
+  const clamp = gsap.utils.clamp(0, 1);
+  let w, h, top, wide, s, ox, oy, pts = [], labels = [], words = [], dpr = 1, opened = false, through = false, signs = [];
 
   function layout() {
     w = hero.clientWidth; h = stage.offsetHeight; top = head.offsetHeight; wide = big.matches;
@@ -42,21 +39,8 @@
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
     const a = Math.max(0, all.findIndex(q => q[1] > (through ? -6 : top * .55)) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
-    const far = all.slice(a), long = q => q.reduce((n, v, i) => i ? n + Math.hypot(v[0] - q[i - 1][0], v[1] - q[i - 1][1]) : 0, 0);
-    share = long(pts) / long(far); drawRiver(far); // the part of the river that is on the screen
-    placeNames();
-    if (wide) { // grows from the point that brings the old centre to the middle of the screen, or right of it, or not as close, if the river would run into the text
-      const steps = [...Array(24)].map((_, i) => i / 24), wet = () => steps.some(p => { const c = zoom ** p, up = p * run(); return far.some(([x, y]) => { const X = fx + c * (x - fx), Y = fy + c * (y - fy) + up; return words.some(q => X > q[0] && X < q[2] + 10 && Y > q[1] && Y < q[3] && Y - up > top); }); });
-      search: for (zoom of [2.7, 2.2, 1.8, 1.4, 1.2]) for (let at = .5; at < .85; at += .05) {
-        fx = (w * at - zoom * (ox + GOAL[0] * s)) / (1 - zoom); fy = ((top + h) / 2 - zoom * (oy + GOAL[1] * s)) / (1 - zoom);
-        if (!wet()) break search;
-      }
-    } else { zoom = 1.8; fx = w * .6; fy = text.offsetTop - 40; } // everything grows up and away from the text
-    canvas.width = Math.round(w * (dpr = Math.min(2, devicePixelRatio || 1))); canvas.height = Math.round(h * dpr);
-    view();
+    placeNames(); drawNet(); drawRiver(); paint(); reveal();
   }
-
-  const run = () => wide ? hero.offsetHeight - h * .78 : h * .8; // the scroll it takes to come all the way
 
   /* names: moved off the river if they touch it, left out if there is no room */
   function placeNames() {
@@ -73,81 +57,64 @@
       let r = null;
       for (const d of [0, 4, 8, 14, 20, 26]) { r = [[0, d], [d, 0], [-d, 0], [0, -d]].map(q => box(...q)).find(fits); if (r) break; }
       if (!r) { el.remove(); continue; }
-      let bend = 0, best = 1e9; pts.forEach(([x, y], i) => { const q = Math.hypot(x - cx, y - cy); if (q < best) { best = q; bend = i; } });
-      labels.push({ el, r, cx, cy, off: [r[0] - cx, r[1] - cy], size: [nw, nh], at: bend / (pts.length - 1) });
+      el.style.left = r[0] + 'px'; el.style.top = r[1] + 'px';
+      let near = 0, best = 1e9; pts.forEach(([x, y], i) => { const q = Math.hypot(x - cx, y - cy); if (q < best) { best = q; near = i; } });
+      labels.push({ el, r, at: near / (pts.length - 1) });
     }
   }
 
-  // where the streets begin to show, and where they are full: beside the text, then past the left edge once the text has gone
-  const dim = (from, to) => { const x0 = text.offsetLeft, cw = w - 2 * x0; return mix(x0 + cw * from, cw * to - 1, clamp((near.p - .52) / .22)); };
-
-  /* streets, as close as the map is now */
-  function drawStreets(c) {
-    const m = k * s / 1000;
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
-    c.setTransform(dpr * m, 0, 0, dpr * m, dpr * (fx + k * (ox - fx)), dpr * (fy + k * (oy - fy)));
+  /* streets: drawn once, then uncovered by a widening stroke along the river */
+  function drawNet() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    for (const c of [canvas, net]) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const c = net.getContext('2d'), k = s / 100;
+    c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
     c.strokeStyle = getComputedStyle(canvas).color; c.lineJoin = 'round';
-    streets.forEach((d, i) => { c.lineWidth = (i ? 1 + (k - 1) * .2 : 1.8 + (k - 1) * .45) / m; c.stroke(d); });
+    streets.forEach((p, i) => { c.lineWidth = (i ? 1 : 1.8) / k; c.stroke(p); });
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    labels.forEach(({ r, hid }) => hid || c.clearRect(r[0] - 6, r[1] - 3, r[2] - r[0] + 12, r[3] - r[1] + 6));
-    if (scrollY < 64) signs.forEach(([l, r, y]) => c.clearRect(l - 8, y - 13, r - l + 16, 26)); // later the header has its own ground
-    // fades out towards the text; once the text has gone the city takes the whole width
-    const x0 = text.offsetLeft;
-    const g = wide ? c.createLinearGradient(dim(.32, -.4), 0, dim(.55, 0), 0) : c.createLinearGradient(0, text.offsetTop - 12, 0, text.offsetTop - 90);
+    labels.forEach(({ r }) => c.clearRect(r[0] - 6, r[1] - 3, r[2] - r[0] + 12, r[3] - r[1] + 6));
+    signs.forEach(([l, r, y]) => c.clearRect(l - 8, y - 13, r - l + 16, 26));
+    // fades out towards the text
+    const x0 = text.offsetLeft, cw = w - 2 * x0;
+    const g = wide ? c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0) : c.createLinearGradient(0, text.offsetTop - 12, 0, text.offsetTop - 90);
     g.addColorStop(0, '#0000'); g.addColorStop(1, '#000');
     c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, w, h);
-    if (wide) { const e = c.createLinearGradient(0, h, 0, h - 90); e.addColorStop(0, '#0000'); e.addColorStop(1, '#000'); c.fillStyle = e; c.fillRect(0, 0, w, h); } // no hard edge at the bottom
+    if (wide) { const e = c.createLinearGradient(0, h, 0, h - 70); e.addColorStop(0, '#0000'); e.addColorStop(1, '#000'); c.fillStyle = e; c.fillRect(0, 0, w, h); } // no hard edge when the page scrolls
     c.globalCompositeOperation = 'source-over';
   }
-  /* opening: the streets are uncovered by a widening stroke along the river */
   function paint() {
-    if (intro.spread >= 1) { net.width = net.height = 0; return drawStreets(ctx); }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (intro.spread <= 0) return;
-    if (net.width !== canvas.width || net.height !== canvas.height || net.k !== k) { net.width = canvas.width; net.height = canvas.height; net.k = k; drawStreets(net.getContext('2d')); }
-    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * fx * (1 - k), dpr * fy * (1 - k)); ctx.lineCap = ctx.lineJoin = 'round';
-    const reach = 2 * Math.max(w * .8, h) * intro.spread ** 2, n = pts.length - 1;
-    for (let j = 0; j < 6; j++) { // the longer the river has been there, the further the city has spread
-      const end = Math.floor(n * (intro.draw - j * .09)); if (end < 1) break;
-      ctx.beginPath(); pts.slice(0, end + 1).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-      ctx.lineWidth = 30 + (reach * (j + 1)) / 6; ctx.stroke();
+    if (intro.spread < 1) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
+      const reach = 2 * Math.max(w * .8, h) * intro.spread ** 2, n = pts.length - 1;
+      for (let k = 0; k < 6; k++) { // the longer the river has been there, the further the city has spread
+        const end = Math.floor(n * (intro.draw - k * .09)); if (end < 1) break;
+        ctx.beginPath(); pts.slice(0, end + 1).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.lineWidth = 30 + (reach * (k + 1)) / 6; ctx.stroke();
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-in';
     }
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-in'; ctx.drawImage(net, 0, 0); ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(net, 0, 0); ctx.globalCompositeOperation = 'source-over';
   }
 
-  function drawRiver(q) {
+  function drawRiver() {
+    const q = pts;
     let d = `M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;
     for (let i = 1; i < q.length - 1; i++) d += `Q${q[i][0].toFixed(1)} ${q[i][1].toFixed(1)} ${((q[i][0] + q[i + 1][0]) / 2).toFixed(1)} ${((q[i][1] + q[i + 1][1]) / 2).toFixed(1)}`;
     river.setAttribute('d', d + `L${q.at(-1).map(v => v.toFixed(1)).join(' ')}`);
   }
   function reveal() {
-    river.style.strokeDasharray = intro.draw < 1 ? '1 1' : 'none'; river.style.strokeDashoffset = 1 - intro.draw * share;
-    labels.forEach(l => l.el.classList.toggle('on', !l.hid && (intro.draw >= 1 || intro.draw > l.at + .02)));
+    river.style.strokeDasharray = intro.draw < 1 ? '1 1' : 'none'; river.style.strokeDashoffset = 1 - intro.draw;
+    const up = wide && !calm.matches ? scrollY : 0; // the text goes up past the map, and a name steps aside for it
+    labels.forEach(({ el, r, at }) => el.classList.toggle('on', (intro.draw >= 1 || intro.draw > at + .02) && !(up && words.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] - up + 24 && r[3] > q[1] - up - 24))));
   }
 
-  /* everything on the map at the distance near.p: 0 the whole city, 1 the old centre */
-  function view() {
-    k = zoom ** near.p;
-    river.setAttribute('transform', `matrix(${k} 0 0 ${k} ${fx * (1 - k)} ${fy * (1 - k)})`); river.style.strokeWidth = 4 + (k - 1) * .9;
-    const up = wide ? Math.min(scrollY, hero.offsetHeight - h) : 0; // the text moves over the map only where the map stays
-    for (const l of labels) { // names keep their size and go where their district goes
-      const x = fx + k * (l.cx - fx) + l.off[0], y = fy + k * (l.cy - fy) + l.off[1];
-      l.r = [x, y, x + l.size[0], y + l.size[1]]; l.el.style.transform = `translate(${x}px, ${y}px)`;
-      l.hid = near.p > 0 && (x < Math.max(6, wide ? dim(.32, -.4) + 24 : 0) || l.r[2] > w - 6 || words.some(q => x < q[2] + 20 && l.r[2] > q[0] && y < q[3] - up + 10 && l.r[3] > q[1] - up - 10));
-    }
-    paint(); reveal();
-    map.style.opacity = wide ? clamp((1 - near.p) / .24) : 1;
-    if (wide && !calm.matches) wash.style.opacity = map.style.opacity;
-  }
-
-  /* scroll */
-  function scrolled(instant) {
-    const y = scrollY, still = calm.matches;
+  /* scroll: the map goes pale while the text leaves; nothing on it moves or changes */
+  function scrolled() {
     cover();
-    if (!wide || still) wash.style.opacity = clamp(1 - y / (h * .8)); // the ground leaves with the page
-    const p = still ? 0 : clamp(y / run());
-    if (instant === true || still) { gsap.killTweensOf(near); near.p = p; view(); }
-    else if (p !== near.p) gsap.to(near, { p, duration: wide ? .35 : .15, ease: 'power2.out', overwrite: true, onUpdate: view });
+    const t = clamp(scrollY / (h * .6)), pale = 1 - t * t * (3 - 2 * t);
+    map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal();
   }
   function cover() { plate.style.opacity = clamp((scrollY - 4) / 60); }
 
@@ -161,13 +128,13 @@
   function finish() { gsap.killTweensOf(intro); intro.draw = intro.spread = 1; paint(); reveal(); titles.finish(); }
 
   intro.draw = intro.spread = 0; cover();
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(true); open(); }); // nothing is measured before the real letters are here
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(); open(); }); // nothing is measured before the real letters are here
   addEventListener('scroll', () => { opened ? scrolled() : cover(); }, { passive: true });
-  const again = () => { if (!opened) return; layout(); scrolled(true); finish(); };
+  const again = () => { if (!opened) return; layout(); scrolled(); finish(); };
   let size = '';
   new ResizeObserver(() => { const now = stage.offsetWidth + 'x' + stage.offsetHeight, first = !size; if (now === size) return; size = now; if (!first) again(); }).observe(stage);
   big.addEventListener('change', again);
   document.addEventListener('velar:lang', () => { again(); titles.again(); });
-  document.addEventListener('velar:mode', () => { if (opened) { net.k = 0; paint(); } });
-  calm.addEventListener('change', () => { if (opened) { finish(); scrolled(true); } });
+  document.addEventListener('velar:mode', () => { if (opened) { drawNet(); paint(); } });
+  calm.addEventListener('change', () => { if (opened) { finish(); scrolled(); } });
 })();
