@@ -18,6 +18,7 @@ ul { list-style: none; }
 
 /* ---------- header ---------- */
 .head { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--head); }
+/* the ground of the header: gone at the very top, where the river starts at the edge of the screen, and back with the first scroll */
 .plate { position: absolute; inset: 0; background: var(--bg); }
 .plate::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
 /* over the first screen the header carries the same change of green as the ground under it */
@@ -103,6 +104,7 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .river, .river > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .flow { color: var(--foam); }
+.river.below { -webkit-mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3)); mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3)); }
 .river path { fill: none; stroke: var(--water); stroke-width: var(--bed); stroke-linejoin: round; }
 .hero-text { position: absolute; left: var(--pad); top: var(--head); bottom: 20px; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(3.7vw, 7.4svh, 52px); line-height: 1.1; }
@@ -136,6 +138,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .sources a:hover { text-decoration: underline; }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } /* ends as softly as the streets */
+  .river.below { -webkit-mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3), #000 calc(100% - 110px), transparent); mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3), #000 calc(100% - 110px), transparent); }
 }
 @media (min-width: 900px) and (max-width: 1199px) { .hero-text p { max-width: 34vw; } } /* the river passes close by */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { #services { position: relative; margin-top: -60svh; } }
