@@ -152,23 +152,22 @@ document.addEventListener('click', e => {
   ).catch(() => {}); // skipped by a second click: the mode itself has already changed
 });
 
-/* ---------- phone menu: comes down from under the header ---------- */
+/* ---------- phone menu: the movement itself is in site.css, under .sheet.on ---------- */
 const menuBtn = $('.menu-btn', strip);
-const under = () => `inset(0 0 ${innerHeight - head.offsetHeight}px 0)`;
-let sheetAnim;
-menuBtn.addEventListener('click', () => {
-  sheetAnim?.cancel(); sheet.showModal();
-  sheet.offsetWidth; sheet.classList.add('on'); // drawn once as three lines, then turns into the cross
-  if (!calm.matches) sheetAnim = sheet.animate({ clipPath: [under(), 'inset(0 0 0 0)'] }, { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-});
+let sheetTimer;
+function openSheet() {
+  clearTimeout(sheetTimer);
+  if (!sheet.open) { sheet.showModal(); sheet.offsetWidth; } // drawn once shut, so there is something to move from
+  sheet.classList.add('on'); turnGlobe(60);
+}
 function closeSheet() {
   if (!sheet.open) return;
-  sheetAnim?.cancel(); sheet.classList.remove('on');
+  sheet.classList.remove('on'); clearTimeout(sheetTimer);
   if (calm.matches) return sheet.close();
-  sheetAnim = sheet.animate({ clipPath: ['inset(0 0 0 0)', under()] }, { duration: 260, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
-  sheetAnim.onfinish = () => { sheet.close(); sheetAnim.cancel(); };
+  sheetTimer = setTimeout(() => sheet.close(), 400); // as long as the ground takes to lift
 }
-$('.close').addEventListener('click', closeSheet);
+menuBtn.addEventListener('click', openSheet);
+$('.close').addEventListener('click', () => sheet.classList.contains('on') ? closeSheet() : openSheet()); // tapped again on the way up: it comes back
 sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
 $$('.sheet-nav a').forEach(a => a.addEventListener('click', closeSheet));
 
