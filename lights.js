@@ -2,7 +2,7 @@
    The mouse comes to a name: light runs out of the name along the real streets of the district, like current,
    and then burns steadily while the mouse is there: no beating, no flicker (the user turned that down). Once it has spread, nothing is redrawn. */
 const lights = (() => {
-  const box = $('.lights'), STEP = 6, LEVELS = 14, CELL = 5;
+  const box = $('.lights'), spark = $('.spark'), root = document.documentElement, STEP = 6, LEVELS = 14, CELL = 5;
   // the streets as lines of points, in hundredths of a kilometre
   const lines = STREETS.flatMap(d => d.split('M').slice(1).map(p => {
     const [a, b = ''] = p.split('l'), n = b.match(/-?\d+/g) || []; let [x, y] = a.match(/-?\d+/g).map(Number);
@@ -87,7 +87,7 @@ const lights = (() => {
     off(); if (!label) return;
     const { r } = label, reach = Math.max(60, Math.min(160, m.s * 1.42)), css = getComputedStyle(box), el = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
     const x = Math.floor(r[0] - reach - 12), y = Math.floor(r[1] - reach - 12), w = Math.ceil(r[2] + reach + 12) - x, h = Math.ceil(r[3] + reach + 12) - y;
-    el.width = w * dpr; el.height = h * dpr; el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; box.append(el); if (unseen) el.style.opacity = .01; else label.el.classList.add('lit');
+    el.width = w * dpr; el.height = h * dpr; el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; box.append(el); if (unseen) el.style.opacity = .01; else { label.el.classList.add('lit'); root.classList.add('sparked'); }
     const l = on = { label, el, c: el.getContext('2d'), dpr, x, y, reach, names: m.names, streets: label.streets ??= near(label, m, reach), // worked out once for each name; a new layout makes new names
       mask: label.mask ??= veil(label, m, reach, x, y, w, h), front: 0, go: css.getPropertyValue('--go'), core: css.color };
     const full = 160 + l.streets.reduce((t, q) => q.reduce((u, v) => v[3] && Math.hypot(v[0] - (r[0] + r[2]) / 2, v[1] - (r[1] + r[3]) / 2) < reach * 1.3 ? Math.max(u, v[2]) : u, t), 0);
@@ -97,8 +97,8 @@ const lights = (() => {
   /* a browser is slow the first time it draws a light: one is drawn unseen while the page opens, so the first name answers at once */
   function warm(label, m) { if (!label || calm.matches) return; light(label, m, true); const { el } = on; on = null; setTimeout(() => el.remove(), 200); }
   function off(now) {
-    if (!on) return; const { el, run, label } = on; on = null; label.el.classList.remove('lit');
+    if (!on) return; const { el, run, label } = on; on = null; label.el.classList.remove('lit'); root.classList.remove('sparked');
     if (now || calm.matches) { run?.kill(); el.remove(); } else gsap.to(el, { opacity: 0, duration: .5, ease: 'power1.inOut', onComplete: () => { run.kill(); el.remove(); } });
   }
-  return { light, off, warm };
+  return { light, off, warm, point: (x, y) => { spark.style.transform = `translate(${x}px, ${y}px)`; } };
 })();

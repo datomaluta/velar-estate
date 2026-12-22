@@ -127,7 +127,7 @@
     let i = 0, best = 1e9; pts.forEach((q, j) => { const v = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (v < best) { best = v; i = j; } });
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0;
   };
-  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') lit(e, 14); });
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { lights.point(e.clientX, e.clientY); lit(e, 14); } });
   hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lights.off(); });
 
   function open() {
