@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ka" data-mode="light">
+<html lang="ka" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400..600&family=Commissioner:wght@400..600&display=swap">
 <link rel="stylesheet" href="site.css">
 <script>
-  // before first paint, so neither the saved mode nor the Georgian text of this file flashes
+  // before first paint, so the Georgian text of this file does not flash
   try { if (/^(en|ru)$/.test(localStorage.getItem('velar-lang'))) document.documentElement.classList.add('wait'); } catch {}
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
-  try { const m = localStorage.getItem('velar-mode'); if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.mode = 'dark'; } catch {}
+  // Light mode is put aside for now: the page is always dark. To bring it back, restore the next line and delete the .mode-btn rule marked "one mode" in site.css
+  // try { const m = localStorage.getItem('velar-mode'); if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.mode = 'dark'; } catch {}
 </script>
 </head>
 <body>

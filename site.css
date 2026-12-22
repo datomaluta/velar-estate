@@ -48,7 +48,7 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .mark { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100px; height: 3px; background: var(--go); transform-origin: 0 0; transform: scaleX(0); pointer-events: none; }
 
 /* language list: opens from the globe, the globe turns (site.js) */
-.langs { position: absolute; top: calc(100% + 8px); z-index: 2; width: 188px; padding: 6px; background: var(--field); border: 1px solid var(--line); border-radius: 16px; transform-origin: 32px 0; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.97); transition: opacity .12s, transform .12s, visibility 0s .12s; }
+.langs { position: absolute; top: calc(100% + 8px); z-index: 2; width: 188px; padding: 6px; background: var(--field); border: 1px solid var(--line); border-radius: 16px; transform-origin: calc(100% - 40px) 0; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.97); transition: opacity .12s, transform .12s, visibility 0s .12s; }
 .langs.on { opacity: 1; visibility: visible; transform: none; transition: opacity .16s, transform .22s var(--out), visibility 0s; }
 .langs.now { transition: none; } /* from the keyboard: at once */
 .langs button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 42px; padding: 0 15px; border-radius: 10px; text-align: left; font-weight: 450; font-size: 16px; }
@@ -57,6 +57,10 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .tick { display: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
 .langs [aria-current] .tick { display: block; }
 @media (hover: hover) { .langs button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); } }
+
+/* one mode: only dark for now, the switch is hidden and the language stands last */
+.strip .mode-btn, .sheet-foot .mode-btn { display: none; }
+.lang-btn { padding-right: var(--pad); }
 
 /* ---------- phone menu ---------- */
 .sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: var(--bg); color: var(--ink); padding: 0 var(--pad) max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
