@@ -1,20 +1,21 @@
 /* ---------- a district lights up ----------
-   The mouse comes to a name (or a finger touches it): light runs out of the name along the real streets of the district, like current,
+   The mouse comes to a name: light runs out of the name along the real streets of the district, like current,
    and then burns steadily while the mouse is there: no beating, no flicker (the user turned that down). Once it has spread, nothing is redrawn. */
 const lights = (() => {
-  const box = $('.lights'), STEP = 6, LEVELS = 14;
+  const box = $('.lights'), STEP = 6, LEVELS = 14, CELL = 5;
   // the streets as lines of points, in hundredths of a kilometre
   const lines = STREETS.flatMap(d => d.split('M').slice(1).map(p => {
     const [a, b = ''] = p.split('l'), n = b.match(/-?\d+/g) || []; let [x, y] = a.match(/-?\d+/g).map(Number);
     const q = [[x, y]]; for (let i = 0; i + 1 < n.length; i += 2) q.push([x += +n[i], y += +n[i + 1]]); return q;
   }));
   const boxes = lines.map(q => [Math.min(...q.map(v => v[0])), Math.min(...q.map(v => v[1])), Math.max(...q.map(v => v[0])), Math.max(...q.map(v => v[1]))]);
+  const away = (r, x, y) => Math.hypot(Math.max(r[0] - x, 0, x - r[2]), Math.max(r[1] - y, 0, y - r[3])); // how far a point is from a name
   let on = null;
 
   /* every street near the name as points a few pixels apart; t is how far the light has to go to reach each.
      It starts on the streets closest to the name, passes from street to street at the crossings, and keeps to its own bank of the river */
   function near({ r }, m, reach) {
-    const far = (x, y) => Math.hypot(Math.max(r[0] - x, 0, x - r[2]), Math.max(r[1] - y, 0, y - r[3])), k = m.s / 100, home = m.bank((r[0] + r[2]) / 2, (r[1] + r[3]) / 2);
+    const far = (x, y) => away(r, x, y), k = m.s / 100, home = m.bank((r[0] + r[2]) / 2, (r[1] + r[3]) / 2);
     const found = [], cross = new Map();
     const lim = reach * 1.2, L = (r[0] - lim - m.ox) / k, T = (r[1] - lim - m.oy) / k, R = (r[2] + lim - m.ox) / k, B = (r[3] + lim - m.oy) / k;
     for (const [i0, line] of lines.entries()) {
@@ -42,8 +43,22 @@ const lights = (() => {
     return found.map(p => p.q.map(([x, y, l, dry, f]) => [x, y, Math.min(time(p, l), f * 2), dry])); // a long way round does not keep a near street waiting
   }
 
+  /* how much of the light each place keeps, one value for every few pixels. It dies away evenly with the distance from the name, towards the headline and the bottom edge,
+     and towards the next district: a street belongs to the name it is nearest to, so Mtatsminda does not run into Sololaki */
+  function veil(label, m, reach, x, y, w, h) {
+    const el = document.createElement('canvas'), W = el.width = Math.ceil(w / CELL), H = el.height = Math.ceil(h / CELL), c = el.getContext('2d'), img = c.createImageData(W, H);
+    const side = r => m.bank((r[0] + r[2]) / 2, (r[1] + r[3]) / 2), home = side(label.r), next = m.names.filter(n => n !== label && side(n.r) === home).map(n => n.r);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const px = x + (i + .5) * CELL, py = y + (j + .5) * CELL, own = away(label.r, px, py); if (own >= reach) continue;
+      let other = 1e9; for (const r of next) { const d = away(r, px, py); if (d < other) other = d; }
+      const room = Math.min(1, Math.max(0, (other - own) / (reach * .36))); if (!room) continue;
+      img.data[(j * W + i) * 4 + 3] = 255 * (1 - (own / reach) ** 2) ** 1.5 * room * room * (3 - 2 * room) * m.fade(px, py);
+    }
+    c.putImageData(img, 0, 0); return el;
+  }
+
   function draw(l) {
-    const { c, reach } = l, dpr = l.dpr;
+    const { c, dpr } = l;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, l.el.width, l.el.height);
     c.setTransform(dpr, 0, 0, dpr, -l.x * dpr, -l.y * dpr); c.lineJoin = 'round';
     const paths = Array.from({ length: LEVELS + 1 }, () => new Path2D());
@@ -61,14 +76,7 @@ const lights = (() => {
     for (const [width, colour, a] of [[2.6, l.go, .85], [1.1, l.core, 1]])
       paths.forEach((p, v) => { if (v) { c.globalAlpha = a * v / LEVELS; c.lineWidth = width; c.strokeStyle = colour; c.stroke(p); } });
     c.globalAlpha = 1;
-    // it dies away evenly with the distance from the name, towards the headline and towards the bottom edge, and gives way softly to every name
-    const [x0, y0, x1, y1] = l.label.r, rx = (x1 - x0) / 2 + reach, ry = (y1 - y0) / 2 + reach, W = l.el.width / dpr, H = l.el.height / dpr;
-    const keep = (g, stops) => { stops.forEach(([at, a]) => g.addColorStop(at, `rgba(0,0,0,${a})`)); c.fillStyle = g; };
-    c.globalCompositeOperation = 'destination-in';
-    c.save(); c.translate((x0 + x1) / 2, (y0 + y1) / 2); c.scale(rx, ry); keep(c.createRadialGradient(0, 0, 0, 0, 0, 1), [[0, 1], [.3, .97], [.45, .82], [.6, .56], [.75, .28], [.88, .09], [1, 0]]); c.fillRect(-9, -9, 18, 18); c.restore();
-    const sides = Array.from({ length: 17 }, (_, i) => i / 16);
-    keep(c.createLinearGradient(l.x, 0, l.x + W, 0), sides.map(u => [u, l.fade(l.x + W * u, -1e6)])); c.fillRect(l.x, l.y, W, H);
-    keep(c.createLinearGradient(0, l.y, 0, l.y + H), sides.map(u => [u, l.fade(1e6, l.y + H * u)])); c.fillRect(l.x, l.y, W, H);
+    c.globalCompositeOperation = 'destination-in'; c.imageSmoothingQuality = 'high'; c.drawImage(l.mask, l.x, l.y, l.mask.width * CELL, l.mask.height * CELL);
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.globalAlpha = .34; // a soft edge out of seven rectangles
     for (const { r } of l.names) for (let g = 0; g < 7; g++) c.fillRect(r[0] - 1 - g * 1.6, r[1] + 3 - g * 1.3, r[2] - r[0] + 2 + g * 3.2, r[3] - r[1] - 6 + g * 2.6);
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -80,7 +88,8 @@ const lights = (() => {
     const { r } = label, reach = Math.max(60, Math.min(160, m.s * 1.42)), css = getComputedStyle(box), el = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
     const x = Math.floor(r[0] - reach - 12), y = Math.floor(r[1] - reach - 12), w = Math.ceil(r[2] + reach + 12) - x, h = Math.ceil(r[3] + reach + 12) - y;
     el.width = w * dpr; el.height = h * dpr; el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; box.append(el); if (unseen) el.style.opacity = .01; else label.el.classList.add('lit');
-    const l = on = { label, el, c: el.getContext('2d'), dpr, x, y, reach, names: m.names, streets: near(label, m, reach), fade: m.fade, front: 0, go: css.getPropertyValue('--go'), core: css.color };
+    const l = on = { label, el, c: el.getContext('2d'), dpr, x, y, reach, names: m.names, streets: label.streets ??= near(label, m, reach), // worked out once for each name; a new layout makes new names
+      mask: label.mask ??= veil(label, m, reach, x, y, w, h), front: 0, go: css.getPropertyValue('--go'), core: css.color };
     const full = 160 + l.streets.reduce((t, q) => q.reduce((u, v) => v[3] && Math.hypot(v[0] - (r[0] + r[2]) / 2, v[1] - (r[1] + r[3]) / 2) < reach * 1.3 ? Math.max(u, v[2]) : u, t), 0);
     if (calm.matches || unseen) { l.front = full; draw(l); return; }
     l.run = gsap.to(l, { front: full, duration: 1.3, ease: 'power1.out', onUpdate: draw, onUpdateParams: [l] });

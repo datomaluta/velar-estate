@@ -112,7 +112,7 @@
     map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal(); flow.see(pale > .02 && scrollY < h); if (pale < .5 || scrollY > h) lights.off();
   }
 
-  /* the mouse at a name lights the streets of the district (lights.js); on a touch screen a tap does it for a while */
+  /* the mouse at a name lights the streets of the district (lights.js); only for a mouse, a touch screen has none of it */
   function lit(e, pad) {
     const b = map.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = pad, found = null;
     if (intro.spread >= 1 && !e.target.closest('.wa, .hero-text p, h1')) for (const l of labels) {
@@ -127,11 +127,8 @@
     let i = 0, best = 1e9; pts.forEach((q, j) => { const v = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (v < best) { best = v; i = j; } });
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0;
   };
-  let finger = false, later;
-  hero.addEventListener('pointerdown', e => { finger = e.pointerType !== 'mouse'; });
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') lit(e, 14); });
   hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lights.off(); });
-  hero.addEventListener('click', e => { if (!finger) return; clearTimeout(later); if (lit(e, 16)) later = setTimeout(() => lights.off(), 3200); });
 
   function open() {
     opened = true;
@@ -143,7 +140,7 @@
   function finish() { gsap.killTweensOf(intro); intro.draw = intro.spread = 1; paint(); reveal(); titles.finish(); }
 
   intro.draw = intro.spread = 0;
-  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(); lights.warm(labels[0], place()); open(); }); // nothing is measured before the real letters are here
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(); if (matchMedia('(hover: hover)').matches) lights.warm(labels[0], place()); open(); }); // nothing is measured before the real letters are here
   addEventListener('scroll', () => { if (opened) scrolled(); }, { passive: true });
   const again = () => { if (!opened) return; layout(); scrolled(); finish(); };
   let size = '';
