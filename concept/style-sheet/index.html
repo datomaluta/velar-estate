@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ka" data-logo="1" data-geo="1" data-lat="1" data-weight="heavy" data-mode="light" data-caps="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velar Estate: სტილის ფურცელი (სამუშაო)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wdth,wght@62.5..100,300..700&family=Noto+Serif+Georgian:wght@300..800&family=Noto+Sans+Georgian:wght@300..800&family=Commissioner:wght@300..800&family=Geologica:wght@300..800&family=Golos+Text:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,300..800&display=swap">
+<style>
+@font-face { font-family: FiraGO; src: url(fonts/firago/FiraGO-Light.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: FiraGO; src: url(fonts/firago/FiraGO-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: FiraGO; src: url(fonts/firago/FiraGO-Medium.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: FiraGO; src: url(fonts/firago/FiraGO-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: FiraGO; src: url(fonts/firago/FiraGO-ExtraBold.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+
+/* ---------- colour ---------- chosen by the client's side on 2026-12-22 ("option 10")
+   Two grounds that trade places between modes, one bright green for blocks and buttons.
+   White never sits on the bright green (1.9 to 1); its text is near-black. No gradients, no glow. */
+[data-mode="light"] { --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; }
+[data-mode="dark"]  { --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; }
+:root { --accent: #00d873; --on-accent: #06110c; }
+
+/* ---------- type ----------
+   Two separate choices: one face for Georgian, another for Latin and Cyrillic.
+   The Latin face goes first in the stack. It has no Georgian letters, so those fall through to the
+   Georgian face, and "WhatsApp" or a number inside a Georgian line still comes from the Latin one. */
+[data-geo="1"] { --geo: 'Noto Sans Georgian'; }
+[data-geo="2"] { --geo: FiraGO; }
+[data-geo="3"] { --geo: 'Noto Serif Georgian'; }
+[data-lat="1"] { --lat: Commissioner; }
+[data-lat="2"] { --lat: Geologica; }
+[data-lat="3"] { --lat: 'Golos Text'; }
+[data-lat="4"] { --lat: 'Source Serif 4'; }
+[data-weight="heavy"] { --hw: 800; --h3: 700; }
+[data-weight="light"] { --hw: 300; --h3: 500; }
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); color: var(--ink); font: 400 16px/1.6 FiraGO, sans-serif; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+html.ready, .ready .frame, .ready .frame * { transition: background-color .24s ease, color .24s ease, border-color .24s ease; }
+@media (prefers-reduced-motion: reduce) { html.ready, .ready .frame, .ready .frame * { transition: none; } }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- the sheet's own chrome (kept neutral on purpose) ---------- */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 12px clamp(16px, 4vw, 48px); font-size: 14px; }
+.bar b { font-weight: 500; margin-right: auto; }
+.pick { display: flex; align-items: center; gap: 8px; }
+.pick span { color: var(--mute); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { background: none; border: 0; padding: 5px 11px; min-width: 34px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.bar select { background: var(--raise); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+
+main { padding: 0 clamp(16px, 4vw, 48px) 96px; max-width: 1360px; margin: 0 auto; }
+.part { padding-top: 64px; }
+.part > h2 { font: 500 13px/1.4 FiraGO, sans-serif; color: var(--mute); letter-spacing: .02em; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 28px; display: flex; gap: 16px; }
+.part > h2 i { font-style: normal; color: var(--ink); }
+.note { color: var(--mute); font-size: 14px; max-width: 62ch; }
+
+/* ---------- wordmarks (Latin only, the same in every language) ---------- */
+.wm { display: inline-flex; align-items: baseline; color: var(--ink); white-space: nowrap; font-kerning: normal; }
+.wm1 { font: 500 1em/1 FiraGO, sans-serif; letter-spacing: .3em; margin-right: -.3em; }
+.wm1 .k1 { letter-spacing: .26em; }              /* A-R sits loose in caps, pull it in */
+.wm2 { flex-direction: column; align-items: flex-start; gap: .12em; }
+.wm2 .big { font: 300 2.1em/.9 'Noto Serif', serif; font-variation-settings: 'wdth' 80; letter-spacing: -.01em; }
+.wm2 .big .k1 { letter-spacing: -.045em; }      /* V-e gap */
+.wm2 .small { font: 500 .5em/1 FiraGO, sans-serif; letter-spacing: .42em; padding-left: .12em; color: var(--mute); }
+.wm3 { gap: .38em; }
+.wm3 .a { font: 600 1.35em/1 FiraGO, sans-serif; letter-spacing: -.045em; }
+.wm3 .rule { align-self: stretch; width: 1px; background: currentColor; opacity: .5; margin: .1em 0 -.05em; }
+.wm3 .b { font: 300 1.35em/1 FiraGO, sans-serif; letter-spacing: -.01em; }
+
+/* ---------- live preview of a first screen ---------- */
+.frame { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-family: var(--lat), var(--geo), sans-serif; }
+.f-head { display: flex; align-items: center; gap: 28px; padding: 22px clamp(18px, 3vw, 40px); border-bottom: 1px solid var(--line); font-size: 15px; }
+.f-head .wm { font-size: 17px; margin-right: auto; }
+.f-head[data-logo="2"] .wm { font-size: 17px; }
+.f-head .wm-slot { margin-right: auto; }
+.f-head nav { display: flex; gap: 22px; }
+.f-head nav a { color: var(--ink); text-decoration: none; }
+.f-head nav a:hover { color: var(--accent); }
+.f-head .tools { display: flex; gap: 14px; align-items: center; color: var(--mute); font-size: 14px; }
+.f-head .modebtn { background: none; border: 0; padding: 0; cursor: pointer; color: var(--mute); }
+.f-head .modebtn:hover { color: var(--ink); }
+.f-head .tools select { background: none; border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; color: var(--ink); }
+.f-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); padding: clamp(36px, 6vw, 88px) clamp(18px, 3vw, 40px) clamp(36px, 5vw, 64px); align-items: end; }
+.f-hero h1 { font-family: var(--lat), var(--geo), sans-serif; font-weight: var(--hw); font-size: clamp(2.3rem, 5.4vw, 4.9rem); line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+html[lang="ka"] .f-hero h1 { line-height: 1.16; letter-spacing: 0; }
+.f-hero .lede { margin-top: 22px; font-size: clamp(1.02rem, 1.4vw, 1.2rem); color: var(--mute); max-width: 36ch; }
+.f-hero .cta { display: inline-block; margin-top: 30px; background: var(--accent); color: var(--on-accent); text-decoration: none; padding: 13px 22px; border-radius: 6px; font: 500 15px/1.2 var(--lat), var(--geo), sans-serif; }
+.f-hero .cta:active { transform: scale(.98); }
+.photo { aspect-ratio: 1 / 1; border-radius: 4px; display: grid; place-items: center; color: var(--on-accent); font-size: 13px; background: var(--accent); }
+.f-list { border-top: 1px solid var(--line); padding: 8px clamp(18px, 3vw, 40px) 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
+.f-list div { display: grid; align-content: start; grid-template-columns: 2.4em 1fr; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.f-list .n { color: var(--mute); font-variant-numeric: tabular-nums; font-size: 14px; padding-top: .2em; }
+.f-list h3 { font-family: var(--lat), var(--geo), sans-serif; font-weight: var(--h3); font-size: 1.18rem; line-height: 1.3; }
+.f-list p { grid-column: 2; color: var(--mute); font-size: .95rem; margin-top: 4px; max-width: 46ch; }
+
+
+/* ---------- logo comparison ---------- */
+.logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.logos > div { padding: 30px 26px 24px; display: flex; flex-direction: column; gap: 26px; }
+.logos > div + div { border-left: 1px solid var(--line); }
+.logos .show { min-height: 112px; display: flex; align-items: center; font-size: clamp(18px, 2.2vw, 27px); }
+.logos :is(.inv, .pop) { border-radius: 6px; padding: 0 22px; }
+.logos .inv { background: #00382b; }
+.logos .pop { background: var(--accent); }
+.logos .inv .wm { color: #fff; }
+.logos .pop :is(.wm, .small) { color: var(--on-accent); }
+.logos .inv .wm2 .small { color: #fff; }
+.logos .tiny { font-size: 12px; min-height: 0; }
+.logos p { font-size: 14px; color: var(--mute); }
+.logos p strong { color: var(--ink); font-weight: 500; }
+.logos button { align-self: flex-start; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.logos button[aria-pressed="true"] { border-color: var(--ink); }
+
+/* ---------- type specimens ---------- */
+.spec { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.spec:first-of-type { padding-top: 0; }
+.spec .meta { font-size: 14px; color: var(--mute); }
+.spec .meta strong { display: block; color: var(--ink); font-weight: 500; font-size: 16px; margin-bottom: 6px; }
+.spec .meta button { margin-top: 14px; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.spec .meta button[aria-pressed="true"] { border-color: var(--ink); }
+.langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.langs.two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.langs h4 { font-family: var(--lat), var(--geo), sans-serif; font-weight: var(--hw); font-size: clamp(1.5rem, 2.2vw, 2.05rem); line-height: 1.15; letter-spacing: -.01em; }
+.langs h4:lang(ka) { letter-spacing: 0; line-height: 1.22; }
+.langs p { font-family: var(--lat), var(--geo), sans-serif; margin-top: 12px; font-size: 15px; color: var(--mute); }
+.sub { font: 500 15px/1.4 FiraGO, sans-serif; margin: 40px 0 22px; }
+.part > h2 + .sub { margin-top: 0; }
+
+/* ---------- Mtavruli: Georgian titles with every letter on one height ----------
+   FiraGO: the forms sit behind the OpenType "case" feature, so the HTML keeps ordinary Mkhedruli
+   and search, copy and screen readers are unaffected.
+   Noto: only the encoded letters (U+1C90...) work, and browsers do not map Georgian with
+   text-transform, so the script below swaps the letters themselves. */
+[data-caps="on"] :is(.f-hero h1, .f-list h3, .langs h4):lang(ka) { letter-spacing: .01em; }
+[data-caps="on"] .f-hero h1:lang(ka) { font-size: clamp(2.1rem, 4.7vw, 4.3rem); line-height: 1.12; }
+[data-caps="on"] .langs h4:lang(ka) { line-height: 1.2; }
+[data-caps="on"] .f-list h3:lang(ka) { font-size: 1.06rem; }
+[data-caps="on"][data-geo="2"] :is(.f-hero h1, .f-list h3):lang(ka),
+[data-caps="on"] [data-geo="2"] h4:lang(ka),
+[data-caps="on"][data-geo="2"] .spec:not([data-geo]) h4:lang(ka) { font-feature-settings: 'case'; }
+
+/* ---------- palettes ---------- */
+.pal { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.side { padding: 22px 24px; background: var(--bg); color: var(--ink); }
+.side h5 { font: 500 14px/1 FiraGO, sans-serif; margin-bottom: 14px; }
+.chip { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; font-size: 14px; padding: 6px 0; }
+.chip i { height: 32px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.3); }
+.chip small { font-variant-numeric: tabular-nums; }
+
+.foot { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .f-hero { grid-template-columns: 1fr; }
+  .photo { aspect-ratio: 16 / 10; }
+  .f-list, .logos, .langs, .langs.two, .half { grid-template-columns: 1fr; }
+  .logos > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .spec { grid-template-columns: 1fr; }
+  .f-head nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar" role="toolbar" aria-label="ვარიანტების არჩევა">
+  <b>სტილის ფურცელი</b>
+  <div class="pick"><span>ლოგო</span><div class="seg" data-set="logo"><button>1</button><button>2</button><button>3</button></div></div>
+  <div class="pick"><span>ქართული</span><div class="seg" data-set="geo"><button>1</button><button>2</button><button>3</button></div></div>
+  <div class="pick"><span>ინგლ./რუს.</span><div class="seg" data-set="lat"><button>1</button><button>2</button><button>3</button><button>4</button></div></div>
+  <div class="pick"><span>სისქე</span><div class="seg" data-set="weight"><button data-v="heavy">სქელი</button><button data-v="light">წვრილი</button></div></div>
+  <div class="pick"><span>სათაური</span><div class="seg" data-set="caps"><button data-v="on">მთავრული</button><button data-v="off">ჩვეულებრივი</button></div></div>
+  <div class="pick"><span>რეჟიმი</span><div class="seg" data-set="mode"><button data-v="light">ღია</button><button data-v="dark">მუქი</button></div></div>
+  <div class="pick"><span>ენა</span>
+    <select id="lang" aria-label="ენა"><option value="ka">ქართული</option><option value="en">English</option><option value="ru">Русский</option></select>
+  </div>
+</div>
+
+<main>
+
+<section class="part">
+  <h2><i>ასე გამოიყურება</i> პირველი ეკრანის ესკიზი არჩეული ლოგოთი, შრიფტით და ფერებით</h2>
+  <div class="frame">
+    <div class="f-head">
+      <span class="wm-slot"></span>
+      <nav data-t="nav"></nav>
+      <div class="tools">
+        <select aria-label="ენა" class="mirror"><option value="ka">ქარ</option><option value="en">Eng</option><option value="ru">Рус</option></select>
+        <button type="button" class="modebtn" data-t="mode"></button>
+      </div>
+    </div>
+    <div class="f-hero">
+      <div>
+        <h1 data-t="h1"></h1>
+        <p class="lede" data-t="lede"></p>
+        <a class="cta" href="https://wa.me/995500090659" data-t="cta"></a>
+      </div>
+      <div class="photo" data-t="photo"></div>
+    </div>
+    <div class="f-list" data-t="services"></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2><i>ლოგო</i> მხოლოდ ლათინური, ყველა ენაზე ერთნაირი</h2>
+  <div class="logos">
+    <div>
+      <div class="show"><span class="wm wm1">VEL<span class="k1">A</span>R ESTATE</span></div>
+      <div class="show inv"><span class="wm wm1">VEL<span class="k1">A</span>R ESTATE</span></div>
+      <div class="show pop"><span class="wm wm1">VEL<span class="k1">A</span>R ESTATE</span></div>
+      <div class="show tiny"><span class="wm wm1">VEL<span class="k1">A</span>R ESTATE</span></div>
+      <p><strong>1. ფირფიტა.</strong> მთავრული ასოები ფართო ინტერვალით. მშვიდი, ძალიან პატარა ზომაზეც იკითხება.</p>
+      <button data-pick-logo="1">ეს ავირჩიოთ</button>
+    </div>
+    <div>
+      <div class="show"><span class="wm wm2"><span class="big"><span class="k1">V</span>elar</span><span class="small">ESTATE</span></span></div>
+      <div class="show inv"><span class="wm wm2"><span class="big"><span class="k1">V</span>elar</span><span class="small">ESTATE</span></span></div>
+      <div class="show pop"><span class="wm wm2"><span class="big"><span class="k1">V</span>elar</span><span class="small">ESTATE</span></span></div>
+      <div class="show tiny"><span class="wm wm2"><span class="big"><span class="k1">V</span>elar</span><span class="small">ESTATE</span></span></div>
+      <p><strong>2. სერიფი.</strong> „Velar“ ვიწრო, მსუბუქი სერიფით, „Estate“ პატარა, მის ქვეშ. ყველაზე კლასიკური და „პრესტიჟული“, მაგრამ პატარა ზომაზე სუსტდება.</p>
+      <button data-pick-logo="2">ეს ავირჩიოთ</button>
+    </div>
+    <div>
+      <div class="show"><span class="wm wm3"><span class="a">velar</span><span class="rule"></span><span class="b">estate</span></span></div>
+      <div class="show inv"><span class="wm wm3"><span class="a">velar</span><span class="rule"></span><span class="b">estate</span></span></div>
+      <div class="show pop"><span class="wm wm3"><span class="a">velar</span><span class="rule"></span><span class="b">estate</span></span></div>
+      <div class="show tiny"><span class="wm wm3"><span class="a">velar</span><span class="rule"></span><span class="b">estate</span></span></div>
+      <p><strong>3. ორი წონა.</strong> პატარა ასოები, „velar“ მძიმე და მჭიდრო, „estate“ მსუბუქი, შუაში წვრილი ხაზი. ყველაზე თანამედროვე და ყველაზე ნაკლებად „სააგენტოსნაირი“.</p>
+      <button data-pick-logo="3">ეს ავირჩიოთ</button>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">ეს ჯერ შრიფტით აკრეფილი ესკიზებია, ასოებს შორის მანძილი ხელით არის შესწორებული. არჩეულ ვერსიას ბოლომდე ხელით გავასწორებ და SVG ნახატად გადავიყვან, რომ ნებისმიერ ზომაზე მკვეთრი იყოს.</p>
+</section>
+
+<section class="part">
+  <h2><i>შრიფტები</i> ქართულისთვის ერთი, ინგლისურისა და რუსულისთვის მეორე. ყველა უფასოა (OFL)</h2>
+  <h3 class="sub">ქართული</h3>
+  <div class="spec" data-geo="1">
+    <div class="meta"><strong>1. Noto Sans Georgian</strong>კუდების გარეშე, თანაბარი და მტკიცე. ყველაზე კარგად სქელ სათაურში მუშაობს.<br><button data-pick-geo="1">ეს ავირჩიოთ</button></div>
+    <div class="langs two"></div>
+  </div>
+  <div class="spec" data-geo="2">
+    <div class="meta"><strong>2. FiraGO</strong>აკაკი რაზმაძის ქართული. უფრო ვიწრო და მშვიდი, წვრილ სათაურში კარგია.<br><button data-pick-geo="2">ეს ავირჩიოთ</button></div>
+    <div class="langs two"></div>
+  </div>
+  <div class="spec" data-geo="3">
+    <div class="meta"><strong>3. Noto Serif Georgian</strong>სერიფი, წიგნის იერი. ხაზის სისქე იცვლება, უფრო კლასიკურია.<br><button data-pick-geo="3">ეს ავირჩიოთ</button></div>
+    <div class="langs two"></div>
+  </div>
+  <h3 class="sub">ინგლისური და რუსული, არჩეულ ქართულთან გვერდიგვერდ</h3>
+  <div class="spec" data-lat="1">
+    <div class="meta"><strong>1. Commissioner</strong>კუდების გარეშე, ბოლოები ოდნავ გაშლილი. ქართულ Noto Sans-ს ხასიათით ყველაზე ახლოს დგას.<br><button data-pick-lat="1">ეს ავირჩიოთ</button></div>
+    <div class="langs"></div>
+  </div>
+  <div class="spec" data-lat="2">
+    <div class="meta"><strong>2. Geologica</strong>ფართო და მრგვალი ასოები, უფრო თანამედროვე.<br><button data-pick-lat="2">ეს ავირჩიოთ</button></div>
+    <div class="langs"></div>
+  </div>
+  <div class="spec" data-lat="3">
+    <div class="meta"><strong>3. Golos Text</strong>მკაცრი და ნეიტრალური. რუსული განსაკუთრებით კარგად აქვს დახაზული.<br><button data-pick-lat="3">ეს ავირჩიოთ</button></div>
+    <div class="langs"></div>
+  </div>
+  <div class="spec" data-lat="4">
+    <div class="meta"><strong>4. Source Serif 4</strong>სერიფი: ქართულთან განზრახ კონტრასტი, უფრო სარედაქციო იერი.<br><button data-pick-lat="4">ეს ავირჩიოთ</button></div>
+    <div class="langs"></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2><i>ფერები</i> არჩეული პალიტრა</h2>
+  <div class="half pal"></div>
+  <p class="note" style="margin-top:16px">რიცხვი კონტრასტია: ტექსტისთვის ფონთან, კაშკაშა მწვანისთვის მასზე დაწერილ შავთან. 4.5-ზე მეტი წვრილი ტექსტისთვისაც საკმარისია. კაშკაშა მწვანეზე თეთრი ტექსტი არ იწერება.</p>
+</section>
+
+<p class="note foot">სამუშაო ფურცელი, მხოლოდ შიდა გამოყენებისთვის. ტექსტები docs/texts.md-დან არის აღებული და ჯერ არ დამტკიცებულა. ფოტოს ადგილი ცარიელია, სანამ გუნდის ნამდვილი ფოტოები არ გვექნება.</p>
+</main>
+
+<script>
+const T = {
+  ka: {
+    nav: ['სერვისები', 'ისტორია', 'გუნდი', 'კონტაქტი', 'კითხვები'],
+    mode: { light: 'მუქი რეჟიმი', dark: 'ღია რეჟიმი' },
+    h1: 'უძრავი ქონების სააგენტო თბილისში',
+    lede: 'ყიდვა, რემონტი, მართვა და საბუთები ერთ გუნდთან.',
+    cta: 'მოგვწერეთ WhatsApp-ზე',
+    photo: 'გუნდის ფოტო',
+    services: [
+      ['გაყიდვა და გაქირავება', 'ბინები, სახლები და კომერციული ფართები, ძიებიდან გარიგების გაფორმებამდე.'],
+      ['რემონტი და ინტერიერი', 'სრული რემონტი და დიზაინი, რომ სახლი მზად იყოს საცხოვრებლად ან გასაქირავებლად.'],
+      ['ქონების მართვა', 'სანამ შორს ხართ, ჩვენ ვზრუნავთ მოიჯარეებზე, ქირასა და მოვლაზე.'],
+      ['იურიდიული დახმარება', 'საბუთების შემოწმება, ხელშეკრულებები, რეგისტრაცია და მინდობილობა.'],
+      ['ბინადრობა და გადმოსვლა', 'ბინადრობის ნებართვა, თარგმანი, საბანკო ანგარიში და მოწყობა საქართველოში.'],
+      ['გადასახადები და ბიზნესი', 'საგადასახადო რეზიდენტობა, მცირე ბიზნესის 1%-იანი სტატუსი, კომპანიის რეგისტრაცია და ბუღალტერია.'],
+      ['საინვესტიციო კონსულტაცია', 'მშენებარე და გასაქირავებელი ქონება, ბაზრის ექსპერტის რჩევით.']
+    ]
+  },
+  en: {
+    nav: ['Services', 'History', 'Team', 'Contact', 'FAQ'],
+    mode: { light: 'Dark mode', dark: 'Light mode' },
+    h1: 'A real estate agency in Tbilisi',
+    lede: 'Buying, renovation, management and paperwork with one team.',
+    cta: 'Message us on WhatsApp',
+    photo: 'Team photo',
+    services: [
+      ['Sales and rentals', 'Apartments, houses and commercial property, from search to closing.'],
+      ['Renovation and interiors', 'Full renovation and design, so the home is ready to live in or rent out.'],
+      ['Property management', 'While you are away, we look after tenants, rent and maintenance.'],
+      ['Legal support', 'Due diligence, contracts, property registration and power of attorney.'],
+      ['Residency and relocation', 'Residence permits, translation, bank accounts and settling into Georgia.'],
+      ['Tax and business setup', 'Tax residency, 1% Small Business status, company registration and accounting.'],
+      ['Investment consulting', 'Off-plan and rental opportunities, with expert market advice.']
+    ]
+  },
+  ru: {
+    nav: ['Услуги', 'История', 'Команда', 'Контакты', 'Вопросы'],
+    mode: { light: 'Тёмная тема', dark: 'Светлая тема' },
+    h1: 'Агентство недвижимости в Тбилиси',
+    lede: 'Покупка, ремонт, управление и документы с одной командой.',
+    cta: 'Написать в WhatsApp',
+    photo: 'Фото команды',
+    services: [
+      ['Продажа и аренда', 'Квартиры, дома и коммерческая недвижимость: от поиска до сделки.'],
+      ['Ремонт и интерьер', 'Полный ремонт и дизайн, чтобы жильё было готово для жизни или сдачи.'],
+      ['Управление недвижимостью', 'Пока вас нет, мы занимаемся арендаторами, оплатой и обслуживанием.'],
+      ['Юридическая поддержка', 'Проверка документов, договоры, регистрация и доверенности.'],
+      ['ВНЖ и переезд', 'Вид на жительство, переводы, банковские счета и обустройство в Грузии.'],
+      ['Налоги и бизнес', 'Налоговое резидентство, статус малого бизнеса 1%, регистрация компании и бухгалтерия.'],
+      ['Инвестиции', 'Строящиеся объекты и жильё под аренду, с советом эксперта рынка.']
+    ]
+  }
+};
+
+const root = document.documentElement;
+const state = Object.assign({ logo: '1', geo: '1', lat: '1', weight: 'heavy', mode: 'light', lang: 'ka', caps: 'on' },
+  JSON.parse(localStorage.getItem('velar-sheet') || '{}'));
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const logoHTML = n => document.querySelector(`.logos > div:nth-child(${n}) .show .wm`).outerHTML;
+
+// specimens ignore the page language: Georgian rows show Georgian, Latin rows show all three
+document.querySelectorAll('.spec').forEach(sp => {
+  const cell = (l, a, b) => `<div lang="${l}"><h4>${esc(a)}</h4><p>${esc(b)}</p></div>`;
+  const pair = l => cell(l, T[l].h1, `${T[l].services[2][1]} ${T[l].services[3][1]}`);
+  sp.querySelector('.langs').innerHTML = sp.dataset.geo
+    ? cell('ka', T.ka.h1, `${T.ka.services[2][1]} ${T.ka.services[5][1]} ${T.ka.cta}.`) + cell('ka', T.ka.services[1][0], T.ka.services[1][1])
+    : ['ka', 'en', 'ru'].map(pair).join('');
+});
+
+// the palette with contrast
+const lum = hex => {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+const names = { bg: 'ფონი', raise: 'მეორე ფონი', ink: 'ტექსტი', mute: 'მეორადი ტექსტი', line: 'ხაზი', accent: 'კაშკაშა მწვანე' };
+document.querySelector('.pal').innerHTML = ['light', 'dark'].map(m => `<div class="side" data-mode="${m}"><h5>${m === 'light' ? 'ღია' : 'მუქი'}</h5></div>`).join('');
+document.querySelectorAll('.side').forEach(side => {
+  const v = k => getComputedStyle(side).getPropertyValue('--' + k).trim();
+  const num = { ink: () => ratio(v('ink'), v('bg')), mute: () => ratio(v('mute'), v('bg')), accent: () => ratio(v('accent'), v('on-accent')) };
+  side.insertAdjacentHTML('beforeend', Object.keys(names).map(k =>
+    `<div class="chip"><i style="background:${v(k)}"></i><span>${names[k]} <small>${v(k)}</small></span><small>${num[k] ? num[k]().toFixed(1) : ''}</small></div>`).join(''));
+});
+
+const mtav = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0));
+const title = (s, geo, lang) => lang === 'ka' && state.caps === 'on' && geo !== '2' ? mtav(s) : s;
+
+function render() {
+  Object.assign(root.dataset, { logo: state.logo, geo: state.geo, lat: state.lat, weight: state.weight, mode: state.mode, caps: state.caps });
+  root.lang = state.lang;
+  const t = T[state.lang];
+  document.querySelector('.wm-slot').innerHTML = logoHTML(state.logo);
+  document.querySelector('.f-head').dataset.logo = state.logo;
+  document.querySelector('[data-t="nav"]').innerHTML = t.nav.map(n => `<a href="#">${esc(n)}</a>`).join('');
+  document.querySelector('[data-t="mode"]').textContent = t.mode[state.mode];
+  ['h1', 'lede', 'cta', 'photo'].forEach(k => document.querySelector(`[data-t="${k}"]`).textContent = t[k]);
+  document.querySelector('[data-t="services"]').innerHTML = t.services.map((s, i) =>
+    `<div><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(title(s[0], state.geo, state.lang))}</h3><p>${esc(s[1])}</p></div>`).join('');
+  document.querySelector('[data-t="h1"]').textContent = title(t.h1, state.geo, state.lang);
+  document.querySelectorAll('.spec').forEach(sp => { sp.querySelectorAll('div[lang="ka"] > h4').forEach((h, i) => { h.textContent = title(i ? T.ka.services[1][0] : T.ka.h1, sp.dataset.geo || state.geo, 'ka'); }); });
+  document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', (b.dataset.v || b.textContent) === state[seg.dataset.set])));
+  document.querySelectorAll('[data-pick-logo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pickLogo === state.logo));
+  document.querySelectorAll('[data-pick-geo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pickGeo === state.geo));
+  document.querySelectorAll('[data-pick-lat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pickLat === state.lat));
+  document.getElementById('lang').value = state.lang;
+  document.querySelector('.mirror').value = state.lang;
+  localStorage.setItem('velar-sheet', JSON.stringify(state));
+}
+const set = (k, v) => { state[k] = v; render(); };
+
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b) set(seg.dataset.set, b.dataset.v || b.textContent);
+}));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick-logo],[data-pick-geo],[data-pick-lat]'); if (!b) return;
+  if (b.dataset.pickLogo) set('logo', b.dataset.pickLogo);
+  if (b.dataset.pickGeo) set('geo', b.dataset.pickGeo);
+  if (b.dataset.pickLat) set('lat', b.dataset.pickLat);
+  document.querySelector('.frame').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+document.querySelector('[data-t="mode"]').addEventListener('click', () => set('mode', state.mode === 'light' ? 'dark' : 'light'));
+document.getElementById('lang').addEventListener('change', e => set('lang', e.target.value));
+document.querySelector('.mirror').addEventListener('change', e => set('lang', e.target.value));
+render();
+setTimeout(() => root.classList.add('ready'), 60); // no colour fade on first paint
+</script>
+</body>
+</html>

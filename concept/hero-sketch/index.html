@@ -1,0 +1,54 @@
+<!doctype html><html lang="ka" data-mode="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400..800&family=Commissioner:wght@400..800&display=swap">
+<link rel="stylesheet" href="../site/site.css">
+<style>
+body { overflow: hidden; height: 100vh; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; } path { fill: none; stroke: var(--go); stroke-width: 4; stroke-linejoin: round; stroke-linecap: butt; }
+.pl { position: absolute; transform: translate(-50%, -50%); font: 600 14px/1 'Noto Sans Georgian'; letter-spacing: .05em; color: var(--mute); white-space: nowrap; }
+.txt { position: absolute; left: var(--pad); bottom: 44px; } .txt h1 { font-size: 64px; line-height: 1.06; max-width: none; }
+.txt p { margin-top: 20px; font-size: 19px; color: var(--mute); max-width: 30em; } .txt a { display: inline-block; margin-top: 22px; font-weight: 700; font-size: 19px; padding-bottom: 5px; box-shadow: 0 3px 0 var(--go); }
+.sv { position: absolute; left: var(--pad); } 
+@media (max-width: 899px) { path { stroke-width: 3; } .pl { font-size: 11px; } .txt { right: var(--pad); bottom: 30px; } .txt h1 { font-size: 37px; } .txt p { font-size: 16px; margin-top: 14px; } .txt a { font-size: 17px; margin-top: 16px; } }
+.txt a { display: inline-flex; align-items: center; gap: 12px; height: 58px; margin-top: 26px; padding: 0 30px 0 26px; border-radius: 29px; background: var(--ink); color: var(--bg); box-shadow: none; font-size: 18px; }
+.txt a svg { position: static; width: 24px; height: 24px; } .txt a path { fill: currentColor; stroke: none; }
+/* the city under the river */
+#streets path { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; } #streets path:nth-child(1) { stroke-width: 1.8; }
+#streets.few path:nth-child(3) { display: none; }
+.pl { background: var(--bg); padding: 4px 6px; color: var(--ink) !important; }
+#streets { -webkit-mask: linear-gradient(90deg, transparent 34%, #000 54%); }
+@media (max-width: 899px) { #streets { -webkit-mask: linear-gradient(#000 52%, transparent 61%); } }
+.txt { z-index: 2; }
+/* one green turning into a deeper one, never into another colour. data-g: soft | rich */
+html { --far: var(--bg); --way: 90deg; }
+[data-mode="light"][data-g="soft"] { --far: #d3ebdf; } [data-mode="light"][data-g="rich"] { --far: #a5dfc3; }
+[data-mode="dark"][data-g="soft"] { --far: #001f17; } [data-mode="dark"][data-g="rich"] { --far: #00684e; }
+body { background: linear-gradient(var(--way) in oklab, var(--bg) 22%, var(--far) 100%); } .head { background: none; } body > svg:has(#river) { clip-path: inset(var(--head) 0 0 0); }
+#streets path { stroke: color-mix(in srgb, var(--ink) 19%, transparent) !important; }
+.pl { background: none !important; }
+@media (max-width: 899px) { html { --way: 0deg; } }
+</style></head><body>
+<header class="head"><div class="strip"><a class="cell logo">VELAR ESTATE</a><nav class="nav"><a class="cell">სერვისები</a><a class="cell">ჩვენ შესახებ</a><a class="cell">კონტაქტი</a></nav><button class="cell lang-btn"><span>ქარ</span><i class="caret"></i></button><button class="cell mode-btn"><i class="half"></i></button><button class="cell menu-btn"><i class="burger"><i></i><i></i><i></i></i></button></div></header>
+<svg id="streets"><mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"></mask><g mask="url(#holes)"><g id="net"></g></g></svg><div id="names"></div><svg><path id="river"></path></svg>
+<div class="txt"><h1>უძრავი ქონების<br>სააგენტო<br>თბილისში</h1><p>ყიდვა, რემონტი, მართვა და საბუთები ერთ გუნდთან.</p><a><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>მოგვწერეთ WhatsApp-ზე</a></div>
+<h2 class="sv">სერვისები</h2>
+<script src="data.js"></script><script src="streets.js"></script><script>
+const mt = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0));
+document.querySelectorAll('h1,h2,.nav a,.lang-btn span').forEach(e => { e.innerHTML = e.innerHTML.split(/(<[^>]+>)/).map(x => x[0] === '<' ? x : mt(x)).join(''); });
+// draw: how much of the river is drawn (0..1); p: how far it has been pulled straight (0..1)
+function show(draw, p, mode) {
+  document.documentElement.dataset.mode = mode;
+  const w = innerWidth, h = innerHeight, ph = w < 900, s = ph ? 54 : 105, ox = ph ? 275 : 1080, oy = ph ? 278 : 426, top = ph ? 60 : 72, pad = ph ? 18 : 49;
+  let pts = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]); const a = pts.findIndex(q => q[1] > top); const b = pts.findIndex((q, i) => i > a && q[0] > w + 60); pts = pts.slice(Math.max(0, a - 1), b); pts[0] = [pts[0][0] + (pts[1][0] - pts[0][0]) * (top - pts[0][1]) / (pts[1][1] - pts[0][1]), top];
+  const n = pts.length - 1, e = p * p * (3 - 2 * p), ly = h * .42;
+  pts = pts.map(([x, y], i) => [x + (pad + (w - 2 * pad) * i / n - x) * e, y - p * h * .25 * (1 - e) + (ly - y + p * h * .25 * (1 - e)) * e]);
+  if (draw < 1) pts = pts.slice(0, Math.max(2, Math.round(n * draw)));
+  document.querySelector('#river').setAttribute('d', 'M' + pts.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L'));
+  const skip = ph ? ['ისანი', 'ორთაჭალა'] : []; const use = ['ვაკე', 'საბურთალო', 'დიდუბე', 'ვერა', 'ჩუღურეთი', 'მთაწმინდა', 'სოლოლაკი', 'ავლაბარი', 'ორთაჭალა', 'ისანი'].filter(k => !skip.includes(k));
+  const tip = pts.at(-1)[1];
+  net.innerHTML = STREETS.map(d => `<path d="${d}"/>`).join(''); net.setAttribute('transform', `translate(${ox} ${oy}) scale(${s / 100})`); document.querySelector('#streets').setAttribute('class', window.DENSE ? '' : 'few');
+  names.innerHTML = use.map(k => { const [x, y] = PLACES[k]; const Y = oy + y * s + (k === 'ორთაჭალა' ? 22 : 0); return `<span class="pl" style="left:${ox + x * s + (ph && k === 'ავლაბარი' ? 5 : 0)}px;top:${Y - p * h * .3}px;opacity:${Math.max(0, 1 - p * 2.6) * (draw < 1 && Y > tip - 10 ? 0 : 1)}">${mt(k)}</span>`; }).join('');
+  holes.innerHTML = `<rect y="${innerWidth < 900 ? 60 : 72}" width="2000" height="2000" fill="#fff"/>` + [...names.children].map(e => { const r = e.getBoundingClientRect(); return `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" rx="4" fill="#000"/>`; }).join('');
+  const t = document.querySelector('.txt'); t.style.transform = `translateY(${-p * h * 1.7}px)`; t.style.visibility = p > .9 ? 'hidden' : ''; 
+  const v = document.querySelector('.sv'); v.style.top = ly + 26 + (1 - p) * h * .8 + 'px';
+}
+</script></body></html>

@@ -1,0 +1,122 @@
+@font-face { font-family: FiraGO; src: url(fonts/FiraGO-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+
+/* Two grounds that trade places, and one bright green for thin lines and small marks.
+   No green backgrounds or blocks anywhere: the user turned them down. */
+[data-mode="light"] { color-scheme: light; --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --far: #d3ebdf; --name: #446f61; --street: #00523d30; }
+[data-mode="dark"]  { color-scheme: dark;  --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; --far: #001f17; --name: #7ba394; --street: #ffffff26; }
+:root { --go: #00d873; --head: 72px; --pad: clamp(18px, 3.4vw, 56px); --out: cubic-bezier(.2, .8, .2, 1); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.5 Commissioner, 'Noto Sans Georgian', system-ui, sans-serif; }
+.wait [data-t] { visibility: hidden; } /* another language is saved: its words are on the way */
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+
+/* ---------- header ---------- */
+.head { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--head); background: var(--bg); }
+.head::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
+/* over the first screen the header carries the same change of green as the ground under it */
+.wash { position: absolute; inset: 0; background: var(--wash) top / 100% 135svh no-repeat; pointer-events: none; }
+.strip { position: relative; display: flex; height: 100%; }
+.cell { display: flex; align-items: center; height: 100%; padding: 0 22px; font-weight: 500; font-size: 16px; white-space: nowrap; }
+/* Mtavruli is taller and wider than Latin of the same size: smaller, with a little air */
+html[lang="ka"] .cell:not(.logo) { font-weight: 600; font-size: 14px; letter-spacing: .045em; }
+.logo { font: 600 17px/1 FiraGO, sans-serif; letter-spacing: .18em; }
+.cell.logo { padding: 0 calc(var(--pad) - .18em) 0 var(--pad); margin-right: auto; }
+.nav { display: flex; }
+.lang-btn { gap: 10px; }
+.caret { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--out); }
+.lang-btn[aria-expanded="true"] .caret { transform: translateY(2px) rotate(225deg); }
+.mode-btn { padding-right: var(--pad); }
+.half { display: block; width: 18px; height: 18px; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform .3s var(--out); }
+[data-mode="dark"] .half { transform: rotate(180deg); }
+.menu-btn { display: none; }
+/* three lines on the page, a cross in the open menu. Both buttons stand in the same place, so one turns into the other */
+.burger { position: relative; display: block; width: 24px; height: 18px; }
+.burger i { position: absolute; left: 0; top: 8px; width: 100%; height: 2px; background: currentColor; transition: transform .28s var(--out), opacity .12s; }
+.burger i:first-child { transform: translateY(-7px); }
+.burger i:last-child { transform: translateY(7px); }
+.sheet.on .burger i:first-child { transform: rotate(45deg); }
+.sheet.on .burger i:last-child { transform: rotate(-45deg); }
+.sheet.on .burger i:nth-child(2) { opacity: 0; }
+
+/* the green piece of the header's own bottom line: it stands under the word you are in */
+.mark { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100px; height: 3px; background: var(--go); transform-origin: 0 0; transform: scaleX(0); pointer-events: none; }
+
+/* language list comes out from under the header line */
+.langs { position: absolute; top: 100%; z-index: 2; background: var(--bg); border: solid var(--line); border-width: 0 1px 1px; padding: 6px 0; }
+.langs[hidden] { display: none; }
+.langs button { display: block; width: 100%; padding: 11px 21px; text-align: left; font-weight: 500; font-size: 16px; }
+.langs [aria-current] { font-weight: 800; }
+@media (hover: hover) { .langs button:hover { background: var(--raise); } }
+
+/* ---------- phone menu ---------- */
+.sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: var(--bg); color: var(--ink); padding: 0 var(--pad) max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.sheet[open] { display: flex; flex-direction: column; }
+.sheet::backdrop { background: none; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; height: var(--head); flex: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); box-shadow: inset 0 -1px var(--line); } /* not a border: that would lift the logo by half a pixel */
+.close { height: 100%; padding: 0 var(--pad); margin-right: calc(-1 * var(--pad)); }
+.sheet-nav { margin: auto 0; padding: 20px 0; }
+.sheet-nav a { display: block; padding: 10px 0; font-weight: 800; font-size: clamp(2rem, 11vw, 3.6rem); line-height: 1.12; }
+.sheet-nav [aria-current] span { box-shadow: 0 4px 0 var(--go); }
+.sheet-foot { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; font-weight: 500; }
+.sheet-foot button { min-height: 44px; }
+.sheet-foot [aria-current] { font-weight: 800; }
+.sheet-foot .mode-btn { margin-left: auto; padding: 0 2px 0 14px; }
+
+@media (max-width: 899px) {
+  :root { --head: 60px; }
+  .mark, .nav, .strip .lang-btn, .strip .mode-btn { display: none; }
+  .menu-btn { display: flex; padding: 0 var(--pad); }
+  .logo { font-size: 15px; }
+}
+
+/* mode switch: the new ground opens out of the button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- first screen ---------- */
+:root { --wash: linear-gradient(90deg in oklab, var(--bg) 22%, var(--far)); }
+.hero { position: relative; min-height: 0; padding: 0 0 35svh; border: 0; }
+.hero::before { content: ""; position: absolute; inset: 0; background: var(--wash); -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+.stage { position: relative; height: 100svh; min-height: 560px; }
+.map, .streets { position: absolute; inset: 0; width: 100%; height: 100%; }
+.streets { color: var(--street); }
+.names span { position: absolute; font-weight: 500; font-size: clamp(14px, .97vw, 18px); line-height: 1.4; white-space: nowrap; color: var(--name); opacity: 0; transition: opacity .5s; }
+.names .on { opacity: 1; }
+html[lang="ka"] .names span { font-size: clamp(13px, .9vw, 17px); letter-spacing: .05em; }
+.river { position: absolute; inset: 0; width: 100%; height: calc(100% + 2px); pointer-events: none; }
+.river path { fill: none; stroke: var(--go); stroke-width: 4; stroke-linejoin: round; }
+.shore { position: absolute; top: -2px; left: var(--pad); right: var(--pad); height: 4px; background: var(--go); transform: scaleX(0); transform-origin: 100% 0; }
+.hero-text { position: absolute; left: var(--pad); bottom: 44px; z-index: 1; }
+.hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(4.45vw, 8.6svh); line-height: 1.06; }
+.hero-text p { margin-top: 20px; max-width: 30em; font-size: clamp(18px, 1.32vw, 26px); color: var(--mute); }
+.wa { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; margin-top: 26px; padding: 0 1.65em 0 1.45em; border-radius: 40px; white-space: nowrap; background: var(--ink); color: var(--bg); font-weight: 700; font-size: clamp(18px, 1.25vw, 23px); transition: transform .16s var(--out); }
+.wa svg { width: 24px; height: 24px; fill: currentColor; }
+.wa:active { transform: scale(.97); }
+.wa:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; }
+@media (hover: hover) { .wa:hover { background: color-mix(in srgb, var(--ink) 88%, var(--bg)); } }
+.credit { position: absolute; top: calc(var(--head) + 8px); right: var(--pad); z-index: 1; font-size: 12px; color: var(--name); }
+#services { position: relative; }
+@media (max-width: 899px) {
+  :root { --wash: linear-gradient(0deg in oklab, var(--bg) 48%, var(--far)); }
+  .hero { padding-bottom: 16svh; }
+  .wash { background-size: 100% 116svh; }
+  .stage { min-height: 620px; }
+  .hero-text { right: var(--pad); bottom: 26px; }
+  .hero h1 { font-size: min(9.75vw, 64px); }
+  .hero-text p { margin-top: 12px; max-width: 24em; font-size: 16px; }
+  .wa { display: flex; max-width: 420px; min-height: 56px; margin-top: 18px; padding: 0 12px; font-size: min(17px, 5vw); }
+}
+
+/* ---------- stand-ins ---------- */
+section { min-height: 100svh; padding: calc(var(--head) + 9vh) var(--pad) 0; border-bottom: 1px solid var(--line); }
+h1, h2 { font-weight: 800; font-size: clamp(2.3rem, 7vw, 6.4rem); line-height: 1.08; max-width: 11em; text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .caret, .half, .burger i, .names span, .wa { transition: none; }
+}

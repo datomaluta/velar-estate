@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Velar Estate: სექციების ესკიზი (სამუშაო)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300..800&family=Commissioner:wght@300..800&display=swap">
+<style>
+@font-face { font-family: FiraGO; src: url(fonts/firago/FiraGO-SemiBold.woff2) format('woff2'); font-weight: 600; }
+:root { --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --go: #00d873; --on: #06110c; --deep: #00382b; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--raise); color: var(--ink); font: 400 16px/1.5 Commissioner, 'Noto Sans Georgian', sans-serif; padding: 36px; }
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 32px; max-width: 1500px; margin: 0 auto; }
+figcaption { padding-top: 12px; color: var(--mute); max-width: 62ch; }
+figcaption b { color: var(--ink); font-weight: 700; }
+.f { position: relative; container-type: size; aspect-ratio: 16 / 10; background: var(--bg); overflow: hidden; }
+.f > * { position: absolute; }
+.m { font-weight: 800; line-height: 1.04; }
+.go { background: var(--go); color: var(--on); }
+.logo { left: 4cqw; top: 3.2cqw; font: 600 1.7cqw/1 FiraGO, sans-serif; letter-spacing: .2em; }
+.s { font-size: 1.75cqw; line-height: 1.4; }
+
+/* 1 hero: the block stands inside the title like a word */
+.hero .m { left: 4cqw; font-size: 8.1cqw; white-space: nowrap; }
+.hero .go { left: 41cqw; right: 4cqw; top: 12cqw; height: 18.5cqw; }
+
+/* 2 services: one plan, seven rooms */
+.plan { inset: 9cqw 4cqw 4cqw; display: grid; gap: .55cqw; grid-template-columns: 14fr 14fr 26fr 16fr 15fr; grid-template-rows: 15fr 21fr 12fr; }
+.plan div { background: var(--go); color: var(--on); padding: 1.4cqw; font-size: 1.65cqw; line-height: 1.25; font-weight: 700; }
+.plan .open { background: var(--deep); color: #fff; padding: 2.2cqw; }
+.plan .open .m { font-size: 4cqw; }
+.plan .open p { font-weight: 400; font-size: 1.8cqw; line-height: 1.45; margin-top: 1.4cqw; max-width: 24em; }
+
+/* 3 history: the plan grows by one piece per stage */
+.hist .go { padding: 1.4cqw; font-weight: 700; font-size: 2cqw; }
+.hist .m { font-size: 5.4cqw; left: 4cqw; top: 9cqw; }
+
+/* 4 team: windows, one opens */
+.team .row { inset: 9cqw 4cqw 4cqw; display: flex; gap: .55cqw; }
+.team .row div { flex: 1; background: var(--deep); color: #fff; display: flex; align-items: flex-end; padding: 1.4cqw; font-size: 1.6cqw; writing-mode: vertical-rl; justify-content: flex-end; }
+.team .row .open { flex: 5.4; background: var(--go); color: var(--on); writing-mode: horizontal-tb; flex-direction: column; align-items: flex-start; padding: 2.2cqw; }
+.team .row .open .m { font-size: 4cqw; }
+
+/* 5 faq: the block sits behind whichever question is open */
+.faq .q { left: 4cqw; right: 4cqw; font-size: 3.1cqw; font-weight: 700; line-height: 1.15; }
+.faq .go { left: 0; right: 0; top: 22.6cqw; height: 18cqw; padding: 2.4cqw 4cqw; }
+.faq .go b { font-size: 3.1cqw; line-height: 1.15; }
+.faq .go p { margin-top: 1.4cqw; font-size: 1.9cqw; }
+
+/* 6 contact: the block is the whole screen, and the whole screen is the button */
+.end { background: var(--go); color: var(--on); }
+.end .m { left: 4cqw; top: 14cqw; font-size: 12.4cqw; }
+.end .n { left: 4cqw; bottom: 4cqw; font-size: 4.6cqw; font-weight: 700; line-height: 1; }
+.end .w { right: 4cqw; bottom: 4cqw; font-size: 2.4cqw; line-height: 1; }
+@media (max-width: 800px) { body { padding: 16px; } .board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="board">
+  <figure>
+    <div class="f hero">
+      <span class="logo">VELAR ESTATE</span>
+      <div class="m" style="top:17cqw">უძრავი</div>
+      <div class="go"></div>
+      <div class="m" style="top:33cqw">ქონების სააგენტო</div>
+      <div class="m" style="top:43.4cqw">თბილისში</div>
+      <div class="s" style="right:4cqw;top:46cqw;width:35cqw">ყიდვა, რემონტი, მართვა და საბუთები ერთ გუნდთან.</div>
+    </div>
+    <figcaption><b>1. პირველი ეკრანი.</b> საიტი სრულად მწვანე ეკრანით იხსნება. სიბრტყე იკუმშება, სათაურის სიტყვებს შორის დგება და სიტყვები მისთვის ადგილს ათავისუფლებს.</figcaption>
+  </figure>
+  <figure>
+    <div class="f">
+      <span class="logo">VELAR ESTATE</span>
+      <div class="plan">
+        <div style="grid-area:1/1/2/3">გაყიდვა და გაქირავება</div>
+        <div style="grid-area:2/1/4/2">რემონტი და ინტერიერი</div>
+        <div class="open" style="grid-area:1/3/3/5"><div class="m" style="all:unset;display:block;font:800 4cqw/1.04 Commissioner,'Noto Sans Georgian'">ქონების მართვა</div><p>სანამ შორს ხართ, ჩვენ ვზრუნავთ მოიჯარეებზე, ქირასა და მოვლაზე.</p></div>
+        <div style="grid-area:2/2/4/3">იურიდიული დახმარება</div>
+        <div style="grid-area:1/5/3/6">ბინადრობა და გადმოსვლა</div>
+        <div style="grid-area:3/3/4/4">გადასახადები და ბიზნესი</div>
+        <div style="grid-area:3/4/4/6">საინვესტიციო კონსულტაცია</div>
+      </div>
+    </div>
+    <figcaption><b>2. სერვისები.</b> იგივე სიბრტყე ბინის გეგმად იყოფა: შვიდი ოთახი, შვიდი სერვისი. არჩეული ოთახი ფართოვდება, დანარჩენები იკუმშება.</figcaption>
+  </figure>
+  <figure>
+    <div class="f hist">
+      <span class="logo">VELAR ESTATE</span>
+      <div class="m">ისტორია</div>
+      <div class="go" style="left:4cqw;bottom:4cqw;width:18cqw;height:14cqw">[წელი]</div>
+      <div class="go" style="left:22.55cqw;bottom:4cqw;width:24cqw;height:23cqw">[წელი]</div>
+      <div class="go" style="left:47.1cqw;bottom:4cqw;width:48.9cqw;height:41cqw">[წელი]<p style="font-weight:400;font-size:1.8cqw;margin-top:1cqw">[რა შეიცვალა კომპანიაში]</p></div>
+    </div>
+    <figcaption><b>3. ისტორია.</b> სქროლზე გეგმას ეტაპ-ეტაპ ახალი ნაწილი ემატება და ფართობი იზრდება. წლები და ფაქტები დამკვეთმა უნდა მოგვცეს.</figcaption>
+  </figure>
+  <figure>
+    <div class="f team">
+      <span class="logo">VELAR ESTATE</span>
+      <div class="row">
+        <div>[სახელი]</div><div>[სახელი]</div>
+        <div class="open"><span class="t">[სახელი]</span><span>[რას აკეთებს და რომელ უბანს იცნობს კარგად]</span></div>
+        <div>[სახელი]</div><div>[სახელი]</div>
+      </div>
+    </div>
+    <figcaption><b>4. გუნდი.</b> სიბრტყე ვიწრო ფანჯრებად იშლება, თითოში ერთი ადამიანის ფოტოა. არჩეული ფანჯარა იღება და ადამიანი თბილისის იმ უბანზე ჰყვება, რომელსაც იცნობს.</figcaption>
+  </figure>
+  <figure>
+    <div class="f faq">
+      <span class="logo">VELAR ESTATE</span>
+      <div class="q" style="top:10cqw">რა საბუთები მჭირდება ბინის საყიდლად?</div>
+      <div class="q" style="top:16.4cqw">შეიძლება თბილისში ჩამოუსვლელად ყიდვა?</div>
+      <div class="go"><b>ვინ მიხედავს ბინას, როცა მე შორს ვარ?</b><p>[მოკლე პასუხი, დამკვეთთან შეთანხმებული]</p></div>
+      <div class="q" style="top:43.4cqw">რემონტსაც თქვენ აკეთებთ?</div>
+      <div class="q" style="top:49.8cqw">როგორ მივიღო ბინადრობის ნებართვა?</div>
+    </div>
+    <figcaption><b>5. კითხვები.</b> კითხვები დიდი ტექსტია. ერთი მწვანე სიბრტყე არჩეული კითხვის უკან გადადის და იქ იხსნება პასუხით.</figcaption>
+  </figure>
+  <figure>
+    <div class="f end">
+      <span class="logo">VELAR ESTATE</span>
+      <div class="m">მოგვწერეთ</div>
+      <div class="n">+995 500 09 06 59</div>
+      <div class="w">WhatsApp</div>
+    </div>
+    <figcaption><b>6. კონტაქტი.</b> სიბრტყე ისევ მთელ ეკრანს ავსებს, როგორც დასაწყისში. მთელი ეკრანი ერთი ღილაკია და WhatsApp-ს ხსნის.</figcaption>
+  </figure>
+</main>
+<script>
+// Mtavruli titles use the encoded letters: Noto has no 'case' feature
+document.querySelectorAll('.m, .t').forEach(e => {
+  if (e.classList.contains('t')) e.style.cssText = "font:800 4cqw/1.1 Commissioner,'Noto Sans Georgian'";
+  e.textContent = e.textContent.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0));
+});
+</script>
+</body>
+</html>
