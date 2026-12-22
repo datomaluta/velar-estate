@@ -23,15 +23,14 @@
       ox = edge - 3.43 * s;
       const gap = text.offsetLeft + h1.offsetWidth + 40 - (ox - 4.02 * s - 50); // Saburtalo, the name nearest the headline, needs air
       ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56)); oy = (top + h) / 2 + 6 - .15 * s;
-    } else { // the map stands under the text
-      shore = text.offsetTop + text.offsetHeight + 14;
-      const room = h - shore - 60;
-      s = Math.max(58, Math.min((w - 83) / 4.42, room / 5.47)); // on short screens the south of the city goes under the edge, it is not squeezed
-      ox = Math.max(28 + 3.02 * s, w / 2 + .6 * s); oy = shore + 40 + 2.82 * s + Math.max(0, room - 5.47 * s) / 2;
+    } else { // the map fills the screen: the river goes from the header, behind the text, to the bottom right corner
+      shore = text.offsetTop + text.offsetHeight;
+      s = Math.min((h - top) / 9.9, (w - 10) / 4.85);
+      ox = Math.max(w - 2.35 * s, 2.45 * s + 46); oy = h - 3.3 * s;
     }
     hero.style.setProperty('--shore', shore + 'px');
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
-    const a = Math.max(0, all.findIndex(q => q[1] > (wide ? top - 12 : shore - 6)) - 1), b = all.findIndex(q => q[0] > w + 30);
+    const a = Math.max(0, all.findIndex(q => q[1] > top - 12) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
     placeNames(); drawNet(); drawRiver(); flow.set(pts, wide ? 11 : 9, w, h); paint(); reveal();
   }
@@ -47,7 +46,7 @@
       el.textContent = lang === 'ka' ? mtav(word) : word; names.append(el);
       const nw = el.offsetWidth, nh = el.offsetHeight, cx = ox + PLACES[id][0] * s, cy = oy + PLACES[id][1] * s;
       const box = (dx, dy) => [cx + dx - nw / 2, cy + dy - nh / 2, cx + dx + nw / 2, cy + dy + nh / 2];
-      const fits = r => r[0] >= 6 && r[2] <= w - 6 && r[1] >= top + 12 && r[3] <= h - 10 && !words.some(q => hit(r, q)) && !labels.some(l => hit(r, l.r)) && !wet(r);
+      const fits = r => r[0] >= 6 && r[2] <= w - 6 && r[1] >= (wide ? top + 12 : shore + 44) && r[3] <= h - 10 && !words.some(q => hit(r, q)) && !labels.some(l => hit(r, l.r)) && !wet(r);
       let r = null;
       for (const d of [0, 4, 8, 14, 20, 26]) { r = [[0, d], [d, 0], [-d, 0], [0, -d]].map(q => box(...q)).find(fits); if (r) break; }
       if (!r) { el.remove(); continue; }
@@ -69,9 +68,8 @@
     labels.forEach(({ r }) => c.clearRect(r[0] - 6, r[1] - 3, r[2] - r[0] + 12, r[3] - r[1] + 6));
     // fades out towards the text
     const x0 = text.offsetLeft, cw = w - 2 * x0;
-    const g = wide ? c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0) : c.createLinearGradient(0, shore, 0, shore + 80);
-    g.addColorStop(0, '#0000'); g.addColorStop(1, '#000');
-    c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = 'destination-in';
+    if (wide) { const g = c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, w, h); } // on phones the veil of the stylesheet does it
     { const e = c.createLinearGradient(0, h, 0, h - 70); e.addColorStop(0, '#0000'); e.addColorStop(1, '#000'); c.fillStyle = e; c.fillRect(0, 0, w, h); } // no hard edge when the page scrolls
     c.globalCompositeOperation = 'source-over';
   }
