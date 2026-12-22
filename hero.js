@@ -25,8 +25,8 @@
       ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56)); oy = (top + h) / 2 + 6 - .15 * s;
     } else { // the map fills the screen: the river goes from the header, behind the text, to the bottom right corner
       shore = text.offsetTop + text.offsetHeight;
-      s = Math.min((h - top) / 9.9, (w - 10) / 4.85);
-      ox = Math.max(w - 2.35 * s, 2.45 * s + 40); oy = h - 3.3 * s;
+      s = Math.min((h - top) / 11.8, (w - 10) / 5.75);
+      ox = w - 2.75 * s; oy = h - 3.9 * s;
     }
     hero.style.setProperty('--shore', shore + 'px');
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
@@ -37,8 +37,8 @@
 
   /* names: moved off the river if they touch it, left out if there is no room */
   /* a name stands inside its district, not always in the middle of it: Didube is by Tsereteli avenue, nearer to Chughureti (map.js);
-     on phones Saburtalo and Vake start at the left edge of the screen, over the east side of the district */
-  const PHONE = { saburtalo: [-4.012, -1.12], vake: [-3.02, .079] };
+     on phones the names at the sides are kept 12px from the edge of the screen, over the part of the district that is on it */
+  const PHONE = { saburtalo: [-4.012, -1.12], vake: [-3.02, .079], avlabari: [1.9, 1.85], ortachala: [2.3, 3.5] };
   function placeNames() {
     names.replaceChildren(); labels = [];
     words = [...text.children].map(e => [text.offsetLeft + e.offsetLeft - 10, text.offsetTop + e.offsetTop - 14, text.offsetLeft + e.offsetLeft + e.offsetWidth + 24, text.offsetTop + e.offsetTop + e.offsetHeight + 8]);
@@ -49,7 +49,7 @@
       el.textContent = lang === 'ka' ? mtav(word) : word; names.append(el);
       const nw = el.offsetWidth, nh = el.offsetHeight;
       const [px, py] = !wide && PHONE[id] || PLACES[id], cy = oy + py * s;
-      const cx = Math.max(ox + px * s, !wide && PHONE[id] ? 12 + nw / 2 : 0);
+      const cx = !wide && PHONE[id] ? Math.min(Math.max(ox + px * s, 12 + nw / 2), w - 12 - nw / 2) : ox + px * s;
       const box = (dx, dy) => [cx + dx - nw / 2, cy + dy - nh / 2, cx + dx + nw / 2, cy + dy + nh / 2];
       const fits = r => r[0] >= 6 && r[2] <= w - 6 && r[1] >= (wide ? top + 12 : shore + 44) && r[3] <= h - 10 && !words.some(q => hit(r, q)) && !labels.some(l => hit(r, l.r)) && !wet(r);
       let r = null;
