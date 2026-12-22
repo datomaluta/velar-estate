@@ -3,7 +3,7 @@
    Scroll: the map goes slowly pale. On wide screens it stays where it is meanwhile, on phones it leaves with the page. */
 (() => {
   const hero = $('#top'), stage = $('.stage'), text = $('.hero-text'), h1 = $('h1', hero);
-  const canvas = $('.streets'), ctx = canvas.getContext('2d'), river = $('.river path'), names = $('.names'), map = $('.map'), wash = $('.wash'), plate = $('.plate'), credit = $('.credit');
+  const canvas = $('.streets'), ctx = canvas.getContext('2d'), river = $('.river path'), names = $('.names'), map = $('.map'), wash = $('.wash'), plate = $('.plate');
   const NAMES = {
     ka: { vake: 'ვაკე', saburtalo: 'საბურთალო', didube: 'დიდუბე', vera: 'ვერა', chughureti: 'ჩუღურეთი', mtatsminda: 'მთაწმინდა', sololaki: 'სოლოლაკი', avlabari: 'ავლაბარი', ortachala: 'ორთაჭალა', isani: 'ისანი' },
     en: { vake: 'Vake', saburtalo: 'Saburtalo', didube: 'Didube', vera: 'Vera', chughureti: 'Chughureti', mtatsminda: 'Mtatsminda', sololaki: 'Sololaki', avlabari: 'Avlabari', ortachala: 'Ortachala', isani: 'Isani' },
@@ -119,7 +119,7 @@
   function cover() { plate.style.opacity = clamp((scrollY - 4) / 60); }
 
   function open() {
-    opened = true; setTimeout(() => credit.classList.add('gone'), 6000);
+    opened = true;
     if (calm.matches || scrollY > 40 || document.hidden) return finish();
     titles.open();
     gsap.to(intro, { draw: 1, duration: 1.9, ease: 'power2.inOut', onUpdate: reveal });

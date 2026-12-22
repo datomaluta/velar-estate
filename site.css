@@ -122,8 +122,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .wa button:active { transform: scale(.94); }
 .wa button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) { .wa button svg { transition: transform .2s var(--out); } .wa button:hover svg { transform: translateX(2px); } }
-.credit { position: absolute; top: calc(var(--head) + 8px); right: var(--pad); z-index: 1; font-size: 12px; color: var(--name); transition: opacity .8s, visibility .8s; }
-.credit.gone { opacity: 0; visibility: hidden; } /* OpenStreetMap allows this after five seconds, while the credit stays at the end of the page */
+/* the source of the map: the licence of the data asks for it, so this line stays */
 .sources { padding: 18px var(--pad); font-size: 13px; color: var(--mute); }
 .sources a:hover { text-decoration: underline; }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
