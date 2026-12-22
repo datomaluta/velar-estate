@@ -35,11 +35,11 @@
     const from = signs[0][1] + 24, to = signs[1][0] - 24, bed = () => RIVER.filter(q => oy + q[1] * s > -4 && oy + q[1] * s < top + 6).map(q => ox + q[0] * s);
     if (wide) { const over = Math.max(...bed()) - to, room = ox - 4.02 * s - 50 - text.offsetLeft - h1.offsetWidth - 8; if (over > 0 && over < Math.max(100, room)) ox -= over; }
     through = wide && Math.max(...bed()) <= to + 1 && Math.min(...bed()) >= from;
-    river.parentNode.classList.toggle('below', !through); // no way between the words: it comes out from under the header instead
+    river.closest('.river').classList.toggle('below', !through); // no way between the words: it comes out from under the header instead
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
     const a = Math.max(0, all.findIndex(q => q[1] > (through ? -6 : top * .55)) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
-    placeNames(); drawNet(); drawRiver(); paint(); reveal();
+    placeNames(); drawNet(); drawRiver(); flow.set(pts, wide ? 7 : 6, w, h); paint(); reveal();
   }
 
   /* names: moved off the river if they touch it, left out if there is no room */
@@ -105,7 +105,7 @@
     river.setAttribute('d', d + `L${q.at(-1).map(v => v.toFixed(1)).join(' ')}`);
   }
   function reveal() {
-    river.style.strokeDasharray = intro.draw < 1 ? '1 1' : 'none'; river.style.strokeDashoffset = 1 - intro.draw;
+    river.style.strokeDasharray = intro.draw < 1 ? '1 1' : 'none'; river.style.strokeDashoffset = 1 - intro.draw; flow.show(intro.draw);
     const up = wide && !calm.matches ? scrollY : 0; // the text goes up past the map, and a name steps aside for it
     labels.forEach(({ el, r, at }) => el.classList.toggle('on', (intro.draw >= 1 || intro.draw > at + .02) && !(up && words.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] - up + 24 && r[3] > q[1] - up - 24))));
   }
@@ -114,7 +114,7 @@
   function scrolled() {
     cover();
     const t = clamp(scrollY / (h * .6)), pale = 1 - t * t * (3 - 2 * t);
-    map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal();
+    map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal(); flow.see(pale > .02 && scrollY < h);
   }
   function cover() { plate.style.opacity = clamp((scrollY - 4) / 60); }
 
