@@ -140,12 +140,14 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 @media (min-width: 900px) and (max-width: 1199px) { .hero-text p { max-width: 34vw; } } /* the river passes close by */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { #services { position: relative; margin-top: -60svh; } }
 @media (max-width: 899px) {
-  :root { --wash: linear-gradient(0deg in oklab, var(--bg) 48%, var(--far)); }
+  :root { --wash: linear-gradient(180deg in oklab, var(--bg) 34%, var(--far) 78%); }
   .hero { height: max(100svh, 620px); }
-  .wash, .map::before { background-size: 100% 116svh; }
+  .wash, .map::before { background-size: 100% 100svh; }
+  .map::before { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+  .river { -webkit-mask: linear-gradient(transparent var(--shore, 0px), #000 calc(var(--shore, 0px) + 56px), #000 calc(100% - 64px), transparent); mask: linear-gradient(transparent var(--shore, 0px), #000 calc(var(--shore, 0px) + 56px), #000 calc(100% - 64px), transparent); } /* the river comes up softly from under the text */
   .map { position: absolute; inset: 0 0 auto; }
   .map, .stage { min-height: 620px; }
-  .hero-text { display: block; top: auto; right: var(--pad); bottom: 26px; }
+  .hero-text { display: block; top: calc(var(--head) + clamp(22px, 4.6svh, 40px)); right: var(--pad); bottom: auto; }
   .hero h1 { font-size: min(8.8vw, 52px); }
   .hero-text p { margin-top: 12px; max-width: 24em; font-size: 16px; }
   .wa { width: 100%; max-width: 420px; margin-top: 18px; }
