@@ -1,10 +1,10 @@
 /* ---------- first screen: the Mtkvari ----------
-   Opening: the river runs down from the header, streets spread from it, each district is named as the river passes.
+   Opening: the river runs down from the top of the screen, under the header, streets spread from it, each district is named as the river passes.
    Scroll, wide screens: the river is pulled into the straight line that opens the services.
    Scroll, phones: the river leaves with the map and the same line comes back in from the right. */
 (() => {
   const hero = $('#top'), stage = $('.stage'), text = $('.hero-text'), h1 = $('h1', hero);
-  const canvas = $('.streets'), ctx = canvas.getContext('2d'), river = $('.river path'), names = $('.names'), map = $('.map'), shore = $('.shore'), wash = $('.wash');
+  const canvas = $('.streets'), ctx = canvas.getContext('2d'), river = $('.river path'), names = $('.names'), map = $('.map'), shore = $('.shore'), wash = $('.wash'), plate = $('.plate'), credit = $('.credit');
   const NAMES = {
     ka: { vake: 'ვაკე', saburtalo: 'საბურთალო', didube: 'დიდუბე', vera: 'ვერა', chughureti: 'ჩუღურეთი', mtatsminda: 'მთაწმინდა', sololaki: 'სოლოლაკი', avlabari: 'ავლაბარი', ortachala: 'ორთაჭალა', isani: 'ისანი' },
     en: { vake: 'Vake', saburtalo: 'Saburtalo', didube: 'Didube', vera: 'Vera', chughureti: 'Chughureti', mtatsminda: 'Mtatsminda', sololaki: 'Sololaki', avlabari: 'Avlabari', ortachala: 'Ortachala', isani: 'Isani' },
@@ -14,10 +14,9 @@
   const intro = { draw: 1, spread: 1 }, pull = { p: 0 };
   const big = matchMedia('(min-width: 900px)'); // the same line the stylesheet draws
   const clamp = gsap.utils.clamp(0, 1), smooth = t => t * t * (3 - 2 * t);
-  let w, h, top, wide, s, ox, oy, pts = [], labels = [], dpr = 1, opened = false;
+  let w, h, top, wide, s, ox, oy, pts = [], labels = [], dpr = 1, opened = false, through = false, signs = [];
 
   function layout() {
-    titles.measure();
     w = hero.clientWidth; h = stage.offsetHeight; top = head.offsetHeight; wide = big.matches;
     if (wide) { // the map keeps clear of the headline and fits between the header and the bottom edge
       const edge = w - Math.max(0, text.offsetLeft - 56); // on large screens the map stays with the text, only the streets run on
@@ -32,8 +31,14 @@
       const low = (text.offsetTop - 30 - oy) / s; // the river has to leave the screen before it reaches the text
       ox = Math.max(ox, w + 4 - RIVER.find(q => q[1] > low)[0] * s);
     }
+    // the words of the header: streets are cut out behind them, and the river has to pass between them
+    signs = $$('.cell', strip).filter(c => c.offsetWidth).map(c => [...span(c), top / 2]);
+    const from = signs[0][1] + 24, to = signs[1][0] - 24, bed = () => RIVER.filter(q => oy + q[1] * s > -4 && oy + q[1] * s < top + 6).map(q => ox + q[0] * s);
+    if (wide) { const over = Math.max(...bed()) - to, room = ox - 4.02 * s - 50 - text.offsetLeft - h1.offsetWidth - 8; if (over > 0 && over < Math.max(100, room)) ox -= over; }
+    through = wide && Math.max(...bed()) <= to + 1 && Math.min(...bed()) >= from;
+    river.parentNode.classList.toggle('below', !through); // no way between the words: it comes out from under the header instead
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
-    const a = Math.max(0, all.findIndex(q => q[1] > top - 4) - 1), b = all.findIndex(q => q[0] > w + 30);
+    const a = Math.max(0, all.findIndex(q => q[1] > (through ? -6 : top * .55)) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
     placeNames(); drawNet(); drawRiver(); paint(); reveal();
   }
@@ -69,7 +74,7 @@
     streets.forEach((p, i) => { c.lineWidth = (i ? 1 : 1.8) / k; c.stroke(p); });
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     labels.forEach(({ r }) => c.clearRect(r[0] - 6, r[1] - 3, r[2] - r[0] + 12, r[3] - r[1] + 6));
-    c.clearRect(0, 0, w, top);
+    signs.forEach(([l, r, y]) => c.clearRect(l - 8, y - 13, r - l + 16, 26));
     // fades out towards the text
     const x0 = text.offsetLeft, cw = w - 2 * x0;
     const g = wide ? c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0) : c.createLinearGradient(0, text.offsetTop - 12, 0, text.offsetTop - 90);
@@ -113,6 +118,7 @@
   /* scroll */
   function scrolled(instant) {
     const y = scrollY, H = hero.offsetHeight, still = calm.matches;
+    cover();
     wash.style.opacity = clamp(1 - y / (h * .8));
     if (wide && !still) {
       const p = clamp(y / (H - innerHeight * .5));
@@ -124,10 +130,11 @@
       shore.style.transform = `scaleX(${still ? 1 : smooth(clamp((y - H + innerHeight) / (innerHeight * .5)))})`;
     }
   }
+  function cover() { plate.style.opacity = clamp((scrollY - 4) / 60); }
   function pulled() { drawRiver(); map.style.opacity = clamp(1 - pull.p * 2.6); }
 
   function open() {
-    opened = true;
+    opened = true; setTimeout(() => credit.classList.add('gone'), 6000);
     if (calm.matches || scrollY > 40 || document.hidden) return finish();
     titles.open();
     gsap.to(intro, { draw: 1, duration: 1.9, ease: 'power2.inOut', onUpdate: reveal });
@@ -135,9 +142,9 @@
   }
   function finish() { gsap.killTweensOf(intro); intro.draw = intro.spread = 1; paint(); reveal(); titles.finish(); }
 
-  intro.draw = intro.spread = 0;
+  intro.draw = intro.spread = 0; cover();
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { titles.start(); layout(); scrolled(true); open(); }); // nothing is measured before the real letters are here
-  addEventListener('scroll', () => { if (opened) scrolled(); }, { passive: true });
+  addEventListener('scroll', () => { opened ? scrolled() : cover(); }, { passive: true });
   const again = () => { if (!opened) return; layout(); scrolled(true); finish(); };
   let size = '';
   new ResizeObserver(() => { const now = stage.offsetWidth + 'x' + stage.offsetHeight, first = !size; if (now === size) return; size = now; if (!first) again(); }).observe(stage);
