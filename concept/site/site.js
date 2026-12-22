@@ -43,10 +43,10 @@ function moveLine(instant) {
 }
 const point = (cell, instant) => { if (pointed !== cell) { pointed = cell; moveLine(instant); } };
 
-strip.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && langs.hidden) point(e.target.closest('.cell')); });
-strip.addEventListener('pointerleave', () => { if (langs.hidden) point(null); });
-strip.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && langs.hidden) point(e.target.closest('.cell'), true); }); // keyboard: no waiting
-strip.addEventListener('focusout', () => { if (langs.hidden && pointed) point(null); });
+strip.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && !listed) point(e.target.closest('.cell')); });
+strip.addEventListener('pointerleave', () => { if (!listed) point(null); });
+strip.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && !listed) point(e.target.closest('.cell'), true); }); // keyboard: no waiting
+strip.addEventListener('focusout', () => { if (!listed && pointed) point(null); });
 
 // which section is on screen
 const sections = $$('main section');
@@ -90,28 +90,32 @@ function setLang(l) {
   labelMode(); moveLine(true);
   document.dispatchEvent(new Event('velar:lang'));
 }
-function openLangs(open) {
-  if (open === !langs.hidden) return;
-  langBtn.setAttribute('aria-expanded', open);
-  gsap.killTweensOf(langs);
-  if (open) {
-    langs.style.left = langBtn.offsetLeft + 'px';
-    langs.style.minWidth = langBtn.offsetWidth + 'px';
-    langs.hidden = false;
-    langs.style.left = Math.min(langBtn.offsetLeft, head.offsetWidth - langs.offsetWidth) + 'px';
-    point(langBtn);
-    if (calm.matches) gsap.set(langs, { clipPath: 'inset(0 0 0% 0)' });
-    else gsap.fromTo(langs, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: .24, ease: 'power3.out' });
-  } else {
-    langs.hidden = true; // closing is instant: the choice is already made
-    pointed = null; moveLine();
-  }
+// the globe really turns: its meridians run round behind the edge and come back. Every 60 degrees it looks the same again
+const globe = { at: 0, to: 0 }, arcs = $$('.globe .turn');
+function turnGlobe(deg) {
+  if (calm.matches) return;
+  globe.to += deg;
+  gsap.to(globe, { at: globe.to, duration: .5 + deg / 400, ease: 'power3.out', overwrite: true, onUpdate() {
+    const d = [0, 60, 120].map(a => { const x = 9.5 * Math.sin(((a + globe.at) % 180 - 90) * Math.PI / 180); return `M12 2.5A${Math.abs(x).toFixed(2)} 9.5 0 0 ${x > 0 ? 1 : 0} 12 21.5`; }).join('');
+    arcs.forEach(p => p.setAttribute('d', d));
+  } });
 }
-langBtn.addEventListener('click', () => openLangs(langs.hidden));
-document.addEventListener('pointerdown', e => { if (!langs.hidden && !e.target.closest('.langs, .lang-btn')) openLangs(false); });
+let listed = false;
+function openLangs(open, instant) {
+  if (open === listed) return;
+  listed = open;
+  langBtn.setAttribute('aria-expanded', open);
+  langs.classList.toggle('now', !!instant); langs.classList.toggle('on', open);
+  if (open) {
+    langs.style.left = Math.min(langBtn.offsetLeft, head.offsetWidth - langs.offsetWidth - 12) + 'px';
+    point(langBtn); turnGlobe(60);
+  } else { pointed = null; moveLine(); }
+}
+langBtn.addEventListener('click', e => openLangs(!listed, !e.detail));
+document.addEventListener('pointerdown', e => { if (listed && !e.target.closest('.langs, .lang-btn')) openLangs(false); });
 head.addEventListener('keydown', e => {
-  if (langs.hidden) return;
-  if (e.key === 'Escape') { openLangs(false); langBtn.focus(); }
+  if (!listed) return;
+  if (e.key === 'Escape') { openLangs(false, true); langBtn.focus(); }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
     const items = $$('button', langs), i = items.indexOf(document.activeElement), n = items.length;
@@ -121,7 +125,8 @@ head.addEventListener('keydown', e => {
 langs.addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.langs, .lang-btn')) openLangs(false); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]'); if (!b) return;
-  openLangs(false); setLang(b.dataset.lang);
+  if (b.dataset.lang !== lang) turnGlobe(180);
+  openLangs(false, !e.detail); setLang(b.dataset.lang);
   if (!sheet.open) langBtn.focus({ preventScroll: true });
 });
 

@@ -18,7 +18,6 @@ ul { list-style: none; }
 
 /* ---------- header ---------- */
 .head { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--head); }
-/* the ground of the header: gone at the very top, where the map runs under the words, and back with the first scroll */
 .plate { position: absolute; inset: 0; background: var(--bg); }
 .plate::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
 /* over the first screen the header carries the same change of green as the ground under it */
@@ -30,9 +29,8 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .logo { font: 600 17px/1 FiraGO, sans-serif; letter-spacing: .18em; }
 .cell.logo { padding: 0 20px 0 var(--pad); margin-right: auto; }
 .nav { display: flex; }
-.lang-btn { gap: 10px; }
-.caret { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--out); }
-.lang-btn[aria-expanded="true"] .caret { transform: translateY(2px) rotate(225deg); }
+.lang-btn { gap: 9px; }
+.globe { display: block; flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .mode-btn { padding-right: var(--pad); }
 .half { display: block; width: 18px; height: 18px; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform .3s var(--out); }
 [data-mode="dark"] .half { transform: rotate(180deg); }
@@ -49,12 +47,16 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 /* the green piece of the header's own bottom line: it stands under the word you are in */
 .mark { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100px; height: 3px; background: var(--go); transform-origin: 0 0; transform: scaleX(0); pointer-events: none; }
 
-/* language list comes out from under the header line */
-.langs { position: absolute; top: 100%; z-index: 2; background: var(--bg); border: solid var(--line); border-width: 0 1px 1px; padding: 6px 0; }
-.langs[hidden] { display: none; }
-.langs button { display: block; width: 100%; padding: 11px 21px; text-align: left; font-weight: 450; font-size: 16px; }
+/* language list: opens from the globe, the globe turns (site.js) */
+.langs { position: absolute; top: calc(100% + 8px); z-index: 2; width: 188px; padding: 6px; background: var(--field); border: 1px solid var(--line); border-radius: 16px; transform-origin: 32px 0; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.97); transition: opacity .12s, transform .12s, visibility 0s .12s; }
+.langs.on { opacity: 1; visibility: visible; transform: none; transition: opacity .16s, transform .22s var(--out), visibility 0s; }
+.langs.now { transition: none; } /* from the keyboard: at once */
+.langs button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 42px; padding: 0 15px; border-radius: 10px; text-align: left; font-weight: 450; font-size: 16px; }
+.langs button:focus-visible { outline-offset: -2px; }
 .langs [aria-current] { font-weight: 600; }
-@media (hover: hover) { .langs button:hover { background: var(--raise); } }
+.tick { display: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.langs [aria-current] .tick { display: block; }
+@media (hover: hover) { .langs button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); } }
 
 /* ---------- phone menu ---------- */
 .sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: var(--bg); color: var(--ink); padding: 0 var(--pad) max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
@@ -69,6 +71,8 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .sheet-foot button { min-height: 44px; }
 .sheet-foot [aria-current] { font-weight: 600; }
 .sheet-foot .mode-btn { margin-left: auto; padding: 0 2px 0 14px; }
+@media (max-width: 379px) { .sheet-foot { column-gap: 12px; } .sheet-foot .mode-btn { padding-left: 6px; } }
+@media (max-width: 339px) { .sheet-foot .globe { display: none; } }
 
 @media (max-width: 899px) {
   :root { --head: 60px; --bed: 9px; }
@@ -95,7 +99,6 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .river, .river > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .flow { color: var(--foam); }
-.river.below { -webkit-mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3)); mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3)); }
 .river path { fill: none; stroke: var(--water); stroke-width: var(--bed); stroke-linejoin: round; }
 .hero-text { position: absolute; left: var(--pad); top: var(--head); bottom: 20px; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(3.7vw, 7.4svh, 52px); line-height: 1.1; }
@@ -129,7 +132,6 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .sources a:hover { text-decoration: underline; }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } /* ends as softly as the streets */
-  .river.below { -webkit-mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3), #000 calc(100% - 110px), transparent); mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3), #000 calc(100% - 110px), transparent); }
 }
 @media (min-width: 900px) and (max-width: 1199px) { .hero-text p { max-width: 34vw; } } /* the river passes close by */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { #services { position: relative; margin-top: -60svh; } }
@@ -153,5 +155,5 @@ h1, h2 { font-weight: 600; font-size: clamp(2.3rem, 6.4vw, 5.6rem); line-height:
   .hero { height: 100svh; min-height: 560px; }
   .map { position: absolute; inset: 0 0 auto; }
   html { scroll-behavior: auto; }
-  .caret, .half, .burger i, .names span, .wa button, .wa button svg { transition: none !important; }
+  .langs, .half, .burger i, .names span, .wa button, .wa button svg { transition: none !important; }
 }
