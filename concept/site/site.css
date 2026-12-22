@@ -118,9 +118,10 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .typing .ghost i { opacity: 1; }
 .wa:focus-within .ghost b { color: var(--mute); }
 .own .ghost { visibility: hidden; }
-.wa button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #25d366; transition: transform .16s var(--out); }
+.wa button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #25d366; transition: transform .16s var(--out); }
+.fly { display: block; }
 .wa button svg { width: 21px; height: 21px; margin-left: 3px; fill: #fff; }
-.wa button:active { transform: scale(.94); }
+.wa button:active, .wa button.press { transform: scale(.92); }
 .wa button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) { .wa button svg { transition: transform .2s var(--out); } .wa button:hover svg { transform: translateX(2px); } }
 /* the source of the map: the licence of the data asks for it, so this line stays */
