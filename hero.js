@@ -22,7 +22,9 @@
     if (wide) { // the map keeps clear of the headline and fits between the header and the bottom edge
       const edge = w - Math.max(0, text.offsetLeft - 56); // on large screens the map stays with the text, only the streets run on
       s = Math.max(40, Math.min((h - top - 100) / 5.98, (edge - 69 - text.offsetLeft - h1.offsetWidth) / 6.45));
-      ox = edge - 3.43 * s; oy = (top + h) / 2 + 6 - .15 * s;
+      ox = edge - 3.43 * s;
+      const gap = text.offsetLeft + h1.offsetWidth + 40 - (ox - 4.02 * s - 50); // Saburtalo, the name nearest the headline, needs air
+      ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56)); oy = (top + h) / 2 + 6 - .15 * s;
     } else { // the map stands above the text
       const room = text.offsetTop - top - 88;
       s = Math.max(38, Math.min((w - 83) / 4.42, room / 5.47));

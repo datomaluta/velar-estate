@@ -95,8 +95,8 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .river { position: absolute; inset: 0; width: 100%; height: calc(100% + 2px); pointer-events: none; }
 .river path { fill: none; stroke: var(--go); stroke-width: 4; stroke-linejoin: round; }
 .shore { position: absolute; top: -2px; left: var(--pad); right: var(--pad); height: 4px; background: var(--go); transform: scaleX(0); transform-origin: 100% 0; }
-.hero-text { position: absolute; left: var(--pad); bottom: 44px; z-index: 1; }
-.hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(4.45vw, 8.6svh, 68px); line-height: 1.06; }
+.hero-text { position: absolute; left: var(--pad); top: var(--head); bottom: 20px; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(3.7vw, 7.4svh, 52px); line-height: 1.1; }
 .line { display: block; }
 .line > span { display: block; }
 .word { white-space: nowrap; }
@@ -106,9 +106,9 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 /* the words wait for the opening; if it never comes they show by themselves */
 .intro .hero-text > * { visibility: hidden; animation: show 0s 4s forwards; }
 @keyframes show { to { visibility: visible; } }
-.hero-text p { margin-top: 20px; max-width: 30em; font-size: 19px; color: var(--mute); }
-.wa { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; margin-top: 26px; padding: 0 1.65em 0 1.45em; border-radius: 40px; white-space: nowrap; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 18px; transition: transform .16s var(--out); }
-.wa svg { width: 24px; height: 24px; fill: currentColor; }
+.hero-text p { margin-top: 18px; max-width: 30em; font-size: 17px; color: var(--mute); }
+.wa { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 26px; padding: 0 1.5em 0 1.25em; border-radius: 40px; white-space: nowrap; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 16px; transition: transform .16s var(--out); }
+.wa svg { width: 20px; height: 20px; fill: currentColor; }
 .wa:active { transform: scale(.97); }
 .wa:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; }
 @media (hover: hover) { .wa:hover { background: color-mix(in srgb, var(--ink) 88%, var(--bg)); } }
@@ -119,10 +119,10 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
   .hero { padding-bottom: 16svh; }
   .wash { background-size: 100% 116svh; }
   .stage { min-height: 620px; }
-  .hero-text { right: var(--pad); bottom: 26px; }
-  .hero h1 { font-size: min(9.75vw, 64px); }
+  .hero-text { display: block; top: auto; right: var(--pad); bottom: 26px; }
+  .hero h1 { font-size: min(8.8vw, 52px); }
   .hero-text p { margin-top: 12px; max-width: 24em; font-size: 16px; }
-  .wa { display: flex; max-width: 420px; min-height: 56px; margin-top: 18px; padding: 0 12px; font-size: min(17px, 5vw); }
+  .wa { display: flex; max-width: 420px; min-height: 50px; margin-top: 18px; padding: 0 12px; font-size: 16px; }
 }
 
 /* ---------- stand-ins ---------- */
