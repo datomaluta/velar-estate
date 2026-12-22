@@ -159,7 +159,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 
 /* ---------- stand-ins ---------- */
 section { min-height: 100svh; padding: calc(var(--head) + 9vh) var(--pad) 0; border-bottom: 1px solid var(--line); }
-h1, h2 { font-weight: 600; font-size: clamp(2.3rem, 6.4vw, 5.6rem); line-height: 1.08; max-width: 11em; text-wrap: balance; }
+h1, h2 { font-weight: 700; font-size: clamp(2.3rem, 6.4vw, 5.6rem); line-height: 1.08; max-width: 11em; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero { height: 100svh; min-height: 560px; }
