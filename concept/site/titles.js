@@ -75,6 +75,7 @@ const titles = (() => {
     root.classList.remove('intro'); opening?.kill(); opening = null;
     all.forEach(t => { gsap.killTweensOf(t.lines.flatMap(l => l.letters)); t.el.classList.remove('rising'); t.lines.forEach(l => { l.rise.style.transform = ''; l.letters.forEach(o => { o.k = 1; }); }); });
     lead.style.clipPath = button.style.clipPath = button.style.opacity = ''; paint();
+    document.dispatchEvent(new Event('velar:ready'));
   }
   // another language: the new words thicken quickly in place
   function again() {

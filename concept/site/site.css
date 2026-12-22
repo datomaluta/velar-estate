@@ -2,8 +2,8 @@
 
 /* Two grounds that trade places, and one bright green for thin lines and small marks.
    No green backgrounds or blocks anywhere: the user turned them down. */
-[data-mode="light"] { color-scheme: light; --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --far: #d3ebdf; --name: #446f61; --street: #00523d30; }
-[data-mode="dark"]  { color-scheme: dark;  --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; --far: #001f17; --name: #7ba394; --street: #ffffff26; }
+[data-mode="light"] { color-scheme: light; --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --far: #d3ebdf; --name: #446f61; --street: #00523d30; --field: #ffffff; --edge: #a9c6b9; }
+[data-mode="dark"]  { color-scheme: dark;  --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; --far: #001f17; --name: #7ba394; --street: #ffffff26; --field: #0a4637; --edge: #3c7465; }
 :root { --go: #00d873; --head: 72px; --pad: max(clamp(18px, 3.4vw, 56px), (100% - 1300px) / 2); /* the content is never wider than 1300px */ --out: cubic-bezier(.2, .8, .2, 1); }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,11 +107,23 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .intro .hero-text > * { visibility: hidden; animation: show 0s 4s forwards; }
 @keyframes show { to { visibility: visible; } }
 .hero-text p { margin-top: 18px; max-width: 30em; font-size: 17px; color: var(--mute); }
-.wa { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 26px; padding: 0 1.5em 0 1.25em; border-radius: 40px; white-space: nowrap; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 16px; transition: transform .16s var(--out); }
-.wa svg { width: 20px; height: 20px; fill: currentColor; }
-.wa:active { transform: scale(.97); }
-.wa:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; }
-@media (hover: hover) { .wa:hover { background: color-mix(in srgb, var(--ink) 88%, var(--bg)); } }
+/* message field: the green is WhatsApp's own */
+.wa { display: flex; align-items: center; gap: 11px; width: clamp(330px, 31vw, 450px); height: 56px; margin-top: 28px; padding: 0 5px 0 17px; border: 1px solid var(--edge); border-radius: 28px; background: var(--field); transition: border-color .2s; }
+.wa:focus-within { border-color: #25d366; }
+.wa svg { display: block; flex: none; width: 26px; height: 26px; fill: #25d366; }
+.wa label { position: relative; flex: 1; min-width: 0; height: 100%; cursor: text; }
+.wa input { width: 100%; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); caret-color: #25d366; font: inherit; font-size: 16px; }
+.ghost { position: absolute; inset: 0; display: flex; align-items: center; font-size: 16px; white-space: pre; overflow: hidden; pointer-events: none; }
+.ghost b { font-weight: 400; transition: color .2s; }
+.ghost i { width: 2px; height: 19px; margin-left: 2px; background: #25d366; opacity: 0; }
+.typing .ghost i { opacity: 1; }
+.wa:focus-within .ghost b { color: var(--mute); }
+.own .ghost { visibility: hidden; }
+.wa button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #25d366; transition: transform .16s var(--out); }
+.wa button svg { width: 21px; height: 21px; margin-left: 3px; fill: #fff; }
+.wa button:active { transform: scale(.94); }
+.wa button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .wa button svg { transition: transform .2s var(--out); } .wa button:hover svg { transform: translateX(2px); } }
 .credit { position: absolute; top: calc(var(--head) + 8px); right: var(--pad); z-index: 1; font-size: 12px; color: var(--name); }
 #services { position: relative; }
 @media (max-width: 899px) {
@@ -122,7 +134,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
   .hero-text { display: block; top: auto; right: var(--pad); bottom: 26px; }
   .hero h1 { font-size: min(8.8vw, 52px); }
   .hero-text p { margin-top: 12px; max-width: 24em; font-size: 16px; }
-  .wa { display: flex; max-width: 420px; min-height: 50px; margin-top: 18px; padding: 0 12px; font-size: 16px; }
+  .wa { width: 100%; max-width: 420px; margin-top: 18px; }
 }
 
 /* ---------- stand-ins ---------- */
@@ -131,5 +143,5 @@ h1, h2 { font-weight: 800; font-size: clamp(2.3rem, 6.4vw, 5.6rem); line-height:
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .caret, .half, .burger i, .names span, .wa, .sheet .sheet-nav a span { transition: none !important; }
+  .caret, .half, .burger i, .names span, .wa button, .wa button svg, .sheet .sheet-nav a span { transition: none !important; }
 }
