@@ -25,8 +25,8 @@
       ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56)); oy = (top + h) / 2 + 6 - .15 * s;
     } else { // the map fills the screen: the river goes from the header, behind the text, to the bottom right corner
       shore = text.offsetTop + text.offsetHeight;
-      s = Math.min((h - top) / 11.8, (w - 10) / 5.75);
-      ox = w - 2.75 * s; oy = h - 3.9 * s;
+      s = Math.min((h - top) / 14.2, (w - 10) / 6.9);
+      ox = w - 3.3 * s; oy = h - 4.4 * s;
     }
     hero.style.setProperty('--shore', shore + 'px');
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
@@ -38,7 +38,7 @@
   /* names: moved off the river if they touch it, left out if there is no room */
   /* a name stands inside its district, not always in the middle of it: Didube is by Tsereteli avenue, nearer to Chughureti (map.js);
      on phones the names at the sides are kept 12px from the edge of the screen, over the part of the district that is on it */
-  const PHONE = { saburtalo: [-4.012, -1.12], vake: [-3.02, .079], avlabari: [1.9, 1.85], ortachala: [2.3, 3.5] };
+  const PHONE = { saburtalo: [-4.012, -1.12], vake: [-3.02, .079], avlabari: [1.9, 1.85], ortachala: [2.3, 3.5], isani: [2.834, 2.432] };
   function placeNames() {
     names.replaceChildren(); labels = [];
     words = [...text.children].map(e => [text.offsetLeft + e.offsetLeft - 10, text.offsetTop + e.offsetTop - 14, text.offsetLeft + e.offsetLeft + e.offsetWidth + 24, text.offsetTop + e.offsetTop + e.offsetHeight + 8]);
