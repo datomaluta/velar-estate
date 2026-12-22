@@ -107,7 +107,7 @@ function openLangs(open, instant) {
   langBtn.setAttribute('aria-expanded', open);
   langs.classList.toggle('now', !!instant); langs.classList.toggle('on', open);
   if (open) {
-    langs.style.left = Math.min(langBtn.offsetLeft, head.offsetWidth - langs.offsetWidth - 12) + 'px';
+    langs.style.left = span(langBtn)[1] - langs.offsetWidth + 'px'; // ends where the content ends
     point(langBtn); turnGlobe(60);
   } else { pointed = null; moveLine(); }
 }
