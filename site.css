@@ -2,9 +2,9 @@
 
 /* Two grounds that trade places, and one bright green for thin lines and small marks.
    No green backgrounds or blocks anywhere: the user turned them down. */
-[data-mode="light"] { color-scheme: light; --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --far: #d3ebdf; --name: #446f61; --street: #00523d30; --field: #ffffff; --edge: #a9c6b9; }
-[data-mode="dark"]  { color-scheme: dark;  --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; --far: #001f17; --name: #7ba394; --street: #ffffff26; --field: #0a4637; --edge: #3c7465; }
-:root { --go: #00d873; --head: 72px; --bed: 7px; --pad: max(clamp(18px, 3.4vw, 56px), (100% - 1300px) / 2); /* the content is never wider than 1300px */ --out: cubic-bezier(.2, .8, .2, 1); }
+[data-mode="light"] { color-scheme: light; --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --far: #d3ebdf; --name: #446f61; --street: #00523d30; --field: #ffffff; --edge: #a9c6b9; --water: #00d873; --foam: #ffffff; --deep: #00a658; }
+[data-mode="dark"]  { color-scheme: dark;  --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; --far: #001f17; --name: #7ba394; --street: #ffffff26; --field: #0a4637; --edge: #3c7465; --water: #009a56; --foam: #b9ffdc; --deep: #006a3c; } /* the water is deeper here: on a dark ground pale streaks do not show against the bright green */
+:root { --go: #00d873; --head: 72px; --bed: 11px; --pad: max(clamp(18px, 3.4vw, 56px), (100% - 1300px) / 2); /* the content is never wider than 1300px */ --out: cubic-bezier(.2, .8, .2, 1); }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -71,7 +71,7 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .sheet-foot .mode-btn { margin-left: auto; padding: 0 2px 0 14px; }
 
 @media (max-width: 899px) {
-  :root { --head: 60px; --bed: 6px; }
+  :root { --head: 60px; --bed: 9px; }
   .mark, .nav, .strip .lang-btn, .strip .mode-btn { display: none; }
   .menu-btn { display: flex; padding: 0 var(--pad); }
   .logo { font-size: 15px; }
@@ -94,9 +94,9 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
 .names .on { opacity: 1; transition-duration: .5s; }
 html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .river, .river > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.flow { color: #fff; }
+.flow { color: var(--foam); }
 .river.below { -webkit-mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3)); mask: linear-gradient(transparent calc(var(--head) * .72), #000 calc(var(--head) * 1.3)); }
-.river path { fill: none; stroke: var(--go); stroke-width: var(--bed); stroke-linejoin: round; }
+.river path { fill: none; stroke: var(--water); stroke-width: var(--bed); stroke-linejoin: round; }
 .hero-text { position: absolute; left: var(--pad); top: var(--head); bottom: 20px; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(3.7vw, 7.4svh, 52px); line-height: 1.1; }
 .line { display: block; width: max-content; max-width: 100%; }

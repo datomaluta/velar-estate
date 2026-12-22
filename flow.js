@@ -1,12 +1,12 @@
 /* ---------- the current of the Mtkvari ----------
-   Pale streaks of water carried down the river, quicker in the middle than at the banks.
+   Pale and deep streaks of water carried down the river, quicker in the middle than at the banks.
    Runs only while the map can be seen; with reduced motion the river stands still. */
 const flow = (() => {
   const canvas = $('.flow'), c = canvas.getContext('2d'), STEP = 4;
-  let line = [], total = 0, half = 3, dpr = 1, streaks = [], shown = 0, seen = true, running = false;
+  let line = [], total = 0, half = 3, dpr = 1, streaks = [], foam, deep, shown = 0, seen = true, running = false;
 
   // one streak: where its head is, how long, which side of the middle (-1 to 1), how fast (px a second)
-  const drop = at => { const lane = Math.random() * 1.7 - .85; return { at, long: 26 + Math.random() * 74, lane, v: (24 + Math.random() * 12) * (1.35 - .6 * Math.abs(lane)), sway: Math.random() * 6.3, a: .45 + Math.random() * .5 }; };
+  const drop = at => { const lane = Math.random() * 1.8 - .9; return { at, long: 18 + Math.random() ** 2 * 72, lane, v: (62 + Math.random() * 30) * (1.35 - .6 * Math.abs(lane)), sway: Math.random() * 6.3, deep: Math.random() < .36, thick: 1.5 + Math.random() * 1.1, a: .75 + Math.random() * .25 }; };
 
   /* the river as hero.js draws it (soft bends through the middles of pts): a point every few pixels, with the direction across it */
   function set(pts, width, w, h) {
@@ -21,23 +21,24 @@ const flow = (() => {
     }
     go(pts.at(-1)); total = (line.length - 1) * STEP;
     line = line.map(([x, y], i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x, y, (a[1] - b[1]) / n, (b[0] - a[0]) / n]; });
-    streaks = Array.from({ length: Math.round(total / 24) }, (_, i) => drop((i + Math.random()) * 24)); draw();
+    streaks = Array.from({ length: Math.round(total / 17) }, (_, i) => drop((i + Math.random()) * 17)); tint();
   }
+  const tint = () => { const css = getComputedStyle(canvas); foam = css.color; deep = css.getPropertyValue('--deep'); draw(); };
   function stroke(s, from, to) {
     c.beginPath();
     for (let i = Math.max(0, Math.ceil(from / STEP)), first = true; i <= Math.min(line.length - 1, to / STEP); i++, first = false) {
-      const [x, y, nx, ny] = line[i], off = (s.lane + .16 * Math.sin(i * .11 + s.sway)) * (half - 1);
+      const [x, y, nx, ny] = line[i], off = (s.lane + .16 * Math.sin(i * .11 + s.sway)) * (half - s.thick / 2 - .4);
       first ? c.moveTo(x + nx * off, y + ny * off) : c.lineTo(x + nx * off, y + ny * off);
     }
     c.stroke();
   }
   function draw() {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, canvas.width, canvas.height);
-    c.strokeStyle = getComputedStyle(canvas).color; c.lineCap = c.lineJoin = 'round'; c.lineWidth = 1.1;
+    c.lineCap = c.lineJoin = 'round';
     const end = total * shown - 6;
     for (const s of streaks) { // thinner towards both ends: the middle is drawn twice
       const head = Math.min(s.at, end); if (head <= 0) continue;
-      c.globalAlpha = s.a * .5; stroke(s, s.at - s.long, head); stroke(s, s.at - s.long * .76, Math.min(end, s.at - s.long * .2));
+      c.strokeStyle = s.deep ? deep : foam; c.lineWidth = s.thick; c.globalAlpha = s.a * .6; stroke(s, s.at - s.long, head); stroke(s, s.at - s.long * .76, Math.min(end, s.at - s.long * .2));
     }
     c.globalAlpha = 1;
   }
@@ -50,6 +51,7 @@ const flow = (() => {
     const go = seen && !calm.matches && shown > 0; if (go === running) return;
     running = go; go ? gsap.ticker.add(tick) : gsap.ticker.remove(tick);
   }
+  document.addEventListener('velar:mode', () => { if (line.length) tint(); });
   calm.addEventListener('change', update);
   return { set, draw, show: v => { shown = v; update(); if (!running) draw(); }, see: v => { seen = v; update(); } };
 })();
