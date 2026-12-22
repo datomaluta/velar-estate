@@ -1,6 +1,6 @@
 /* ---------- first screen: the Mtkvari ----------
    Opening: the river runs down from under the header, streets spread from it, each district is named as the river passes.
-   Scroll: the map goes slowly pale. On wide screens it stays where it is meanwhile, on phones it leaves with the page. */
+   Scroll: the map goes slowly pale. On wide screens it stays where it is meanwhile. On phones it lies under the text, leaves with the page and goes pale only when it reaches the header. */
 (() => {
   const hero = $('#top'), stage = $('.stage'), text = $('.hero-text'), h1 = $('h1', hero);
   const canvas = $('.streets'), ctx = canvas.getContext('2d'), river = $('.river path'), names = $('.names'), map = $('.map'), wash = $('.wash');
@@ -13,7 +13,7 @@
   const intro = { draw: 1, spread: 1 };
   const big = matchMedia('(min-width: 900px)'); // the same line the stylesheet draws
   const clamp = gsap.utils.clamp(0, 1);
-  let w, h, top, wide, s, ox, oy, pts = [], labels = [], words = [], dpr = 1, opened = false;
+  let w, h, top, wide, s, ox, oy, pts = [], labels = [], words = [], shore = 0, dpr = 1, opened = false;
 
   function layout() {
     w = hero.clientWidth; h = stage.offsetHeight; top = head.offsetHeight; wide = big.matches;
@@ -23,15 +23,15 @@
       ox = edge - 3.43 * s;
       const gap = text.offsetLeft + h1.offsetWidth + 40 - (ox - 4.02 * s - 50); // Saburtalo, the name nearest the headline, needs air
       ox += Math.min(Math.max(0, gap), Math.max(0, text.offsetLeft - 56)); oy = (top + h) / 2 + 6 - .15 * s;
-    } else { // the map stands above the text
-      const room = text.offsetTop - top - 88;
-      s = Math.max(38, Math.min((w - 83) / 4.42, room / 5.47));
-      ox = Math.max(28 + 3.02 * s, w / 2 + .6 * s); oy = top + 48 + 2.82 * s + Math.max(0, room - 5.47 * s) / 2;
-      const low = (text.offsetTop - 30 - oy) / s; // the river has to leave the screen before it reaches the text
-      ox = Math.max(ox, w + 4 - RIVER.find(q => q[1] > low)[0] * s);
+    } else { // the map stands under the text
+      shore = text.offsetTop + text.offsetHeight + 14;
+      const room = h - shore - 60;
+      s = Math.max(58, Math.min((w - 83) / 4.42, room / 5.47)); // on short screens the south of the city goes under the edge, it is not squeezed
+      ox = Math.max(28 + 3.02 * s, w / 2 + .6 * s); oy = shore + 40 + 2.82 * s + Math.max(0, room - 5.47 * s) / 2;
     }
+    hero.style.setProperty('--shore', shore + 'px');
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
-    const a = Math.max(0, all.findIndex(q => q[1] > top - 12) - 1), b = all.findIndex(q => q[0] > w + 30);
+    const a = Math.max(0, all.findIndex(q => q[1] > (wide ? top - 12 : shore - 6)) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
     placeNames(); drawNet(); drawRiver(); flow.set(pts, wide ? 11 : 9, w, h); paint(); reveal();
   }
@@ -69,10 +69,10 @@
     labels.forEach(({ r }) => c.clearRect(r[0] - 6, r[1] - 3, r[2] - r[0] + 12, r[3] - r[1] + 6));
     // fades out towards the text
     const x0 = text.offsetLeft, cw = w - 2 * x0;
-    const g = wide ? c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0) : c.createLinearGradient(0, text.offsetTop - 12, 0, text.offsetTop - 90);
+    const g = wide ? c.createLinearGradient(x0 + cw * .32, 0, x0 + cw * .55, 0) : c.createLinearGradient(0, shore, 0, shore + 80);
     g.addColorStop(0, '#0000'); g.addColorStop(1, '#000');
     c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, w, h);
-    if (wide) { const e = c.createLinearGradient(0, h, 0, h - 70); e.addColorStop(0, '#0000'); e.addColorStop(1, '#000'); c.fillStyle = e; c.fillRect(0, 0, w, h); } // no hard edge when the page scrolls
+    { const e = c.createLinearGradient(0, h, 0, h - 70); e.addColorStop(0, '#0000'); e.addColorStop(1, '#000'); c.fillStyle = e; c.fillRect(0, 0, w, h); } // no hard edge when the page scrolls
     c.globalCompositeOperation = 'source-over';
   }
   function paint() {
@@ -105,7 +105,7 @@
 
   /* scroll: the map goes pale while the text leaves; nothing on it moves or changes */
   function scrolled() {
-    const t = clamp(scrollY / (h * .6)), pale = 1 - t * t * (3 - 2 * t);
+    const t = clamp((scrollY - (wide ? 0 : shore - top)) / (h * .6)), pale = 1 - t * t * (3 - 2 * t);
     map.style.opacity = calm.matches ? 1 : pale; wash.style.opacity = pale; reveal(); flow.see(pale > .02 && scrollY < h);
   }
 
