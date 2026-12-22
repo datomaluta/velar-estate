@@ -96,11 +96,9 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .shore { position: absolute; top: -2px; left: var(--pad); right: var(--pad); height: 4px; background: var(--go); transform: scaleX(0); transform-origin: 100% 0; }
 .hero-text { position: absolute; left: var(--pad); top: var(--head); bottom: 20px; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .hero h1 { width: max-content; max-width: none; white-space: pre-line; font-size: min(3.7vw, 7.4svh, 52px); line-height: 1.1; }
-.line { position: relative; display: block; width: max-content; max-width: 100%; }
+.line { display: block; width: max-content; max-width: 100%; }
 .word, .word > span { display: inline-block; white-space: nowrap; }
 .rising .word { clip-path: inset(-.2em -.1em 0); }
-.rule { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; overflow: hidden; }
-.rule i { display: block; height: 100%; background: var(--go); transform: translateX(-101%); }
 /* the words wait for the opening; if it never comes they show by themselves */
 .intro .hero-text > * { visibility: hidden; animation: show 0s 4s forwards; }
 @keyframes show { to { visibility: visible; } }
