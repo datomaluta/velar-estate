@@ -144,7 +144,9 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
   .hero { height: max(100svh, 620px); }
   .wash, .map::before { background-size: 100% 100svh; }
   .map::before { -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
-  .river { -webkit-mask: linear-gradient(transparent var(--shore, 0px), #000 calc(var(--shore, 0px) + 56px), #000 calc(100% - 64px), transparent); mask: linear-gradient(transparent var(--shore, 0px), #000 calc(var(--shore, 0px) + 56px), #000 calc(100% - 64px), transparent); } /* the river comes up softly from under the text */
+  .river { -webkit-mask: linear-gradient(#000 calc(100% - 64px), transparent); mask: linear-gradient(#000 calc(100% - 64px), transparent); }
+  /* the map is the ground of the whole screen; behind the text it is veiled, and the veil melts away under the message field */
+  .stage::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--shore, 0px) + 110px); background: linear-gradient(in oklab, color-mix(in srgb, var(--bg) 84%, transparent) calc(100% - 190px), color-mix(in srgb, var(--bg) 66%, transparent) calc(100% - 120px), color-mix(in srgb, var(--bg) 22%, transparent) calc(100% - 48px), transparent); pointer-events: none; }
   .map { position: absolute; inset: 0 0 auto; }
   .map, .stage { min-height: 620px; }
   .hero-text { display: block; top: calc(var(--head) + clamp(22px, 4.6svh, 40px)); right: var(--pad); bottom: auto; }
