@@ -1,4 +1,3 @@
-@font-face { font-family: FiraGO; src: url(fonts/FiraGO-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
 /* Two grounds that trade places, and one bright green for thin lines and small marks.
    No green backgrounds or blocks anywhere: the user turned them down. */
@@ -26,7 +25,8 @@ ul { list-style: none; }
 .cell { display: flex; align-items: center; height: 100%; padding: 0 22px; font-weight: 450; font-size: 16px; white-space: nowrap; }
 /* Mtavruli is taller and wider than Latin of the same size: smaller, with a little air */
 html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spacing: .045em; }
-.logo { font: 600 17px/1 FiraGO, sans-serif; letter-spacing: .18em; }
+/* Federo has one weight; the outline makes the letters a little heavier */
+.logo { font: 400 21px/1 Federo, sans-serif; letter-spacing: .09em; -webkit-text-stroke: .035em currentColor; }
 .cell.logo { padding: 0 20px 0 var(--pad); margin-right: auto; }
 .nav { display: flex; }
 .lang-btn { gap: 9px; }
@@ -82,7 +82,7 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
   :root { --head: 60px; --bed: 9px; }
   .mark, .nav, .strip .lang-btn, .strip .mode-btn { display: none; }
   .menu-btn { display: flex; padding: 0 var(--pad); }
-  .logo { font-size: 15px; }
+  .logo { font-size: 18px; }
 }
 
 /* mode switch: the new ground opens out of the button */
