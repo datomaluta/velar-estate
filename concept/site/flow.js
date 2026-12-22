@@ -6,7 +6,7 @@ const flow = (() => {
   let line = [], total = 0, half = 3, dpr = 1, streaks = [], foam, deep, shown = 0, seen = true, running = false;
 
   // one streak: where its head is, how long, which side of the middle (-1 to 1), how fast (px a second)
-  const drop = at => { const lane = Math.random() * 1.8 - .9; return { at, long: 18 + Math.random() ** 2 * 72, lane, v: (62 + Math.random() * 30) * (1.35 - .6 * Math.abs(lane)), sway: Math.random() * 6.3, deep: Math.random() < .36, thick: 1.5 + Math.random() * 1.1, a: .75 + Math.random() * .25 }; };
+  const drop = at => { const lane = Math.random() * 1.8 - .9; return { at, long: 18 + Math.random() ** 2 * 72, lane, v: (40 + Math.random() * 20) * (1.35 - .6 * Math.abs(lane)), sway: Math.random() * 6.3, deep: Math.random() < .36, thick: 1.5 + Math.random() * 1.1, a: .75 + Math.random() * .25 }; };
 
   /* the river as hero.js draws it (soft bends through the middles of pts): a point every few pixels, with the direction across it */
   function set(pts, width, w, h) {
