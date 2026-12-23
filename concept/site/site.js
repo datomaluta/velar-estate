@@ -8,7 +8,7 @@ const T = {
     tax: 'გადასახადები და ბიზნესი', taxText: 'საგადასახადო რეზიდენტობა, მცირე ბიზნესის 1%-იანი სტატუსი, კომპანიის რეგისტრაცია და ბუღალტერია',
     invest: 'ინვესტიცია', investText: 'მშენებარე და გასაქირავებელი ქონება, ბაზრის ექსპერტის რჩევით',
     story: 'ბინას ერთთან ყიდულობდი, რემონტს მეორე აკეთებდა, საბუთებს მესამე, პასუხს კი არავინ აგებდა. Velar Estate იმიტომ შევქმენით, რომ ეს ყველაფერი ერთ გუნდში ყოფილიყო. დღეს სამ მიმართულებას სამი ადამიანი უძღვება, მათთან ერთად კი კიდევ 30 თანამშრომელი მუშაობს.',
-    salesHead: 'ზაურ ვაშაკიძე', salesHeadJob: 'გაყიდვების მიმართულების ხელმძღვანელი', renovationHead: 'ნინო ლომიძე', renovationHeadJob: 'რემონტისა და მართვის ხელმძღვანელი', legalHead: 'ლუკა გელაშვილი', legalHeadJob: 'იურიდიული მიმართულების ხელმძღვანელი' },
+    partner: 'თანადამფუძნებელი და მმართველი პარტნიორი', zaur: 'ზაურ ვაშაკიძე', zaurArea: 'კერძო რეზიდენციები', irakli: 'ირაკლი', irakliArea: 'კომერციული ინვესტიციები', rezi: 'რეზი არევაძე', reziArea: 'მიწა და დეველოპმენტი' },
   en: { code: 'Eng', services: 'Services', about: 'About Us', team: 'Our Team', faq: 'Questions', contact: 'Contact', menu: 'Menu', close: 'Close', nav: 'Main menu', lang: 'Language', dark: 'Dark mode', light: 'Light mode', h1: 'Real Estate\nAgency\nIn Tbilisi', lead: 'Buying, selling and renting apartments, homes and investment property', write: 'Message us on WhatsApp', source: 'Map data © OpenStreetMap contributors',
     sales: 'Sales & Rentals', salesText: 'Buying, selling and renting apartments, houses and commercial property, from search to closing',
     renovation: 'Renovation & Interior Design', renovationText: 'Full renovation, repairs and interior design, turning any space into a ready-to-live or ready-to-rent home',
@@ -18,7 +18,7 @@ const T = {
     tax: 'Tax & Business Setup', taxText: 'Tax residency, Small Business (1%) status, company registration and accounting',
     invest: 'Investment Consulting', investText: 'Off-plan and rental investment opportunities, with expert market advice',
     story: 'You bought the apartment from one person, a second did the renovation, a third handled the paperwork, and nobody answered for the result. We started Velar Estate to bring all of it into one team. Today three people lead our three departments, and another 30 work alongside them.',
-    salesHead: 'Zaur Vashakidze', salesHeadJob: 'Head of Sales', renovationHead: 'Nino Lomidze', renovationHeadJob: 'Head of Renovation & Management', legalHead: 'Luka Gelashvili', legalHeadJob: 'Head of Legal' },
+    partner: 'Co-Founder & Managing Partner', zaur: 'Zaur Vashakidze', zaurArea: 'Private Residences', irakli: 'Irakli', irakliArea: 'Commercial Investments', rezi: 'Rezi Arevadze', reziArea: 'Land & Development' },
   ru: { code: 'Рус', services: 'Услуги', about: 'О нас', team: 'Наша команда', faq: 'Вопросы', contact: 'Контакты', menu: 'Меню', close: 'Закрыть', nav: 'Главное меню', lang: 'Язык', dark: 'Тёмная тема', light: 'Светлая тема', h1: 'Агентство\nнедвижимости\nв Тбилиси', lead: 'Покупка, продажа и аренда квартир, домов и инвестиционной недвижимости', write: 'Написать в WhatsApp', source: 'Данные карты © участники OpenStreetMap',
     sales: 'Продажа и аренда', salesText: 'Квартиры, дома и коммерческая недвижимость, от поиска до сделки',
     renovation: 'Ремонт и интерьер', renovationText: 'Полный и текущий ремонт, дизайн интерьера: жильё будет готово для жизни или сдачи',
@@ -28,7 +28,7 @@ const T = {
     tax: 'Налоги и бизнес', taxText: 'Налоговое резидентство, статус малого бизнеса 1%, регистрация компании и бухгалтерия',
     invest: 'Инвестиции', investText: 'Строящиеся объекты и жильё под аренду, с советом эксперта рынка',
     story: 'Квартиру покупали у одних, ремонт делали другие, документами занимались третьи, а за результат не отвечал никто. Мы создали Velar Estate, чтобы всем этим занималась одна команда. Сегодня тремя направлениями руководят три человека, а вместе с ними работают ещё 30 сотрудников.',
-    salesHead: 'Заур Вашакидзе', salesHeadJob: 'Руководитель направления продаж', renovationHead: 'Нино Ломидзе', renovationHeadJob: 'Руководитель ремонта и управления', legalHead: 'Лука Гелашвили', legalHeadJob: 'Руководитель юридического отдела' }
+    partner: 'Сооснователь и управляющий партнёр', zaur: 'Заур Вашакидзе', zaurArea: 'Частные резиденции', irakli: 'Ираклий', irakliArea: 'Коммерческие инвестиции', rezi: 'Рези Аревадзе', reziArea: 'Земля и девелопмент' }
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
