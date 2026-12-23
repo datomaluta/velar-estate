@@ -1,5 +1,5 @@
 /* ---------- first screen: the Mtkvari ----------
-   Opening: the river runs down from under the header, streets spread from it, each district is named as the river passes.
+   Opening: the river runs down from the top of the screen, seen through the glass of the header, streets spread from it, each district is named as the river passes.
    Scroll: the map goes slowly pale. On wide screens it stays where it is meanwhile. On phones it lies under the text, leaves with the page and goes pale only when it reaches the header. */
 (() => {
   const hero = $('#top'), stage = $('.stage'), text = $('.hero-text'), h1 = $('h1', hero);
@@ -32,7 +32,7 @@
     }
     hero.style.setProperty('--shore', shore + 'px');
     const all = RIVER.map(([x, y]) => [ox + x * s, oy + y * s]);
-    const a = Math.max(0, all.findIndex(q => q[1] > top - 12) - 1), b = all.findIndex(q => q[0] > w + 30);
+    const a = Math.max(0, all.findIndex(q => q[1] > -40) - 1), b = all.findIndex(q => q[0] > w + 30);
     pts = all.slice(a, b < 0 ? undefined : b + 1);
     placeNames(); drawNet(); drawRiver(); flow.set(pts, wide ? 11 : 9, w, h); paint(); reveal();
   }
