@@ -1,8 +1,8 @@
 /* ---------- about ----------
    In reading order: the title (titles.js), the story, the small heading, then the cards.
    Each card opens from its lower edge up, one after another, and the person settles into place in the photo; the words come last.
-   Under the mouse the photo opens out to the edges of its card, the person follows the mouse softly, the signs turn over one after another
-   and the other two people step back (all but the following is in site.css). No text unfolds (user). */
+   Under the mouse the photo opens out to the edges of its card and comes a little closer, the signs turn over one after another
+   and the other two people step back (mostly in site.css). The photo does not follow the mouse and no text unfolds (user). */
 (() => {
   const people = $$('.person'), wide = matchMedia('(hover: hover) and (min-width: 900px)'), story = $('.story');
   $$('.nets a').forEach((a, i) => { a.style.setProperty('--i', i % 3); a.append($('svg', a).cloneNode(true)); }); // the second one waits below and comes up white
@@ -33,13 +33,9 @@
     people.forEach(card => { card.classList.add('waiting'); eye.observe(card); });
 
     people.forEach(card => {
-      const img = $('img', card), o = { duration: .8, ease: 'power3.out' }; let to;
-      const go = (x, y, s) => { to ??= ['xPercent', 'yPercent', 'scaleX', 'scaleY'].map(p => gsap.quickTo(img, p, o)); to[0](x); to[1](y); to[2](s); to[3](s); };
-      card.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || !wide.matches || !('in' in card.dataset)) return;
-        const b = card.getBoundingClientRect(); go((.5 - (e.clientX - b.x) / b.width) * 5, (.5 - (e.clientY - b.y) / b.height) * 5, 1.06);
-      });
-      card.addEventListener('pointerleave', () => { if (to) go(0, 0, 1); });
+      const near = s => gsap.to($('img', card), { scale: s, duration: .8, ease: 'power3.out', overwrite: 'auto' });
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && wide.matches && 'in' in card.dataset) near(1.05); });
+      card.addEventListener('pointerleave', () => { if ('in' in card.dataset) near(1); });
     });
   }
   // screen readers get the ordinary letters, not Mtavruli
