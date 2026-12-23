@@ -303,6 +303,45 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
   .person { --in: 14px; } .pic { --tall: min(77vw, 380px); } .person div { padding-top: 18px; } html[lang="ka"] .person h4 { font-size: 16px; }
 }
 
+/* ---------- contact: a business card and the ways to reach us (contact.js) ----------
+   User chose the card of the two sketches. The field for typing stays in the first screen only; here WhatsApp is an ordinary row. */
+#contact { --glass: linear-gradient(150deg, #ffffff26, #ffffff0b 48%, #ffffff12); position: relative; isolation: isolate; min-height: calc(100svh - 56px); padding-top: calc(var(--head) + 7vh); padding-bottom: 9vh; border: 0; }
+#contact::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -56px; background: linear-gradient(200deg in oklab, var(--bg) 8%, #00291f 46%, #0a5140); -webkit-mask: linear-gradient(transparent, #000 240px); mask: linear-gradient(transparent, #000 240px); pointer-events: none; } /* goes on under the last line of the page */
+.sources { position: relative; }
+.reach { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(36px, 4.4vw, 72px); align-items: center; margin-top: 42px; }
+.vcard { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1.72; padding: clamp(28px, 3.1vw, 50px); border: 1px solid #ffffff2e; border-radius: 24px; background: var(--glass); box-shadow: inset 0 1px 0 #ffffff2e, 0 40px 80px -30px #00000080; }
+.vcard .logo { font-size: 4.6cqw; letter-spacing: .06em; -webkit-text-stroke: .02em currentColor; }
+.vcard small { display: block; font-size: max(13.5px, 2.5cqw); line-height: 1.4; color: var(--mute); }
+.num { display: block; width: fit-content; margin-top: 10px; font-weight: 600; font-size: 8cqw; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; } .num span { display: inline-block; }
+.ways { list-style: none; }
+.ways li { --ruled: 1; position: relative; }
+.ways li::before, .ways li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #ffffff24; transform: scaleX(var(--ruled)); transform-origin: 0 0; pointer-events: none; }
+.ways li:last-child::before, .copy::before { visibility: hidden; }
+.ways li::after { background: var(--go); transform: scaleX(0); transition: transform .45s var(--out); }
+.ways a, .ways button { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 76px; padding: 14px 2px; text-align: left; font-weight: 600; font-size: 19px; line-height: 1.3; }
+.ways svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ways .wapp { fill: #25d366; stroke: none; } .ways .full { fill: currentColor; stroke: none; }
+.ways li > * > span { transition: transform .45s var(--out); }
+.ways :focus-visible, .num:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+.ways .ok { stroke: var(--go); stroke-width: 2.2; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.ways .done .ok { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .35s var(--out); } .done .two { opacity: 0; }
+.vcard.waiting, .ways li.waiting { opacity: 0; }
+/* a computer copies the number, a phone keeps it */
+.copy { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .copy { display: block; } .save { display: none; }
+  .ways li:hover::after, .reach:has(.num:hover) .copy::after { transform: none; } /* pointing at the number shows what a click does */
+  .ways li:hover > * > span, .reach:has(.num:hover) .copy span { transform: translateX(6px); }
+}
+@media (max-width: 899px) {
+  #contact { padding-top: 56px; padding-bottom: 48px; }
+  .reach { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 24px; }
+  .vcard { max-width: 560px; padding: clamp(20px, 6.4vw, 36px); border-radius: 20px; box-shadow: inset 0 1px 0 #ffffff2e, 0 28px 50px -26px #00000080; }
+  .vcard .logo { font-size: 6.6cqw; } .vcard small { font-size: clamp(12px, 5.1cqw, 14px); } .num { margin-top: 6px; font-size: 10cqw; }
+  .ways a, .ways button { min-height: 64px; padding: 12px 2px; font-size: 17px; }
+}
+@media (max-width: 359px) { .ways a, .ways button { gap: 14px; font-size: 15px; } }
+
 /* ---------- stand-ins ---------- */
 section { min-height: 100svh; padding: calc(var(--head) + 9vh) var(--pad) 0; border-bottom: 1px solid var(--line); }
 h1, h2 { font-weight: 700; line-height: 1.12; text-wrap: balance; }
@@ -312,5 +351,5 @@ h2 { font-size: clamp(28px, 2.8vw, 40px); max-width: 20em; } /* one size for eve
   .hero { height: 100svh; min-height: 560px; }
   .map { position: absolute; inset: 0 0 auto; }
   html { scroll-behavior: auto; }
-  .langs, .half, .burger i, .cards *, .person, .person *, .sheet::before, .sheet-nav span, .sheet-nav p, .sheet-foot, .names span, .wa button, .wa button svg { transition: none !important; }
+  .langs, .half, .burger i, .cards *, .person, .person *, .sheet::before, .sheet-nav span, .sheet-nav p, .sheet-foot, .names span, .wa button, .wa button svg, .ways *, .ways li::after { transition: none !important; }
 }
