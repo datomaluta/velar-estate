@@ -185,8 +185,16 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .wa button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (hover: hover) { .wa button svg { transition: transform .2s var(--out); } .wa button:hover svg { transform: translateX(2px); } }
 /* the source of the map: the licence of the data asks for it, so this line stays */
-.sources { padding: 18px var(--pad); font-size: 13px; color: var(--mute); }
-.sources a:hover { text-decoration: underline; }
+/* the end of the page: one line; the only place with social links (user) */
+.foot { position: relative; display: flex; align-items: center; gap: 34px; margin: 0 var(--pad); padding: 26px 0 28px; border-top: 1px solid #ffffff1f; }
+.foot small { font-size: 14px; color: var(--mute); }
+.soc { display: flex; gap: 10px; margin-left: auto; }
+.soc a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff14; transition: transform .16s var(--out), background-color .25s, border-color .25s; -webkit-tap-highlight-color: transparent; }
+.soc svg { width: 20px; height: 20px; fill: currentColor; }
+.soc a:active { transform: scale(.92); background: #ffffff33; }
+.soc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .soc a:hover { border-color: #ffffff66; background: #ffffff26; } }
+@media (max-width: 899px) { .foot { gap: 16px; padding: 20px 0 22px; } .foot small { font-size: 13px; } }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } /* ends as softly as the streets */
 }
@@ -305,9 +313,8 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 
 /* ---------- contact: a business card and the ways to reach us (contact.js) ----------
    User chose the card of the two sketches. The field for typing stays in the first screen only; here WhatsApp is an ordinary row. */
-#contact { --glass: linear-gradient(150deg, #ffffff26, #ffffff0b 48%, #ffffff12); position: relative; isolation: isolate; min-height: calc(100svh - 56px); padding-top: calc(var(--head) + 7vh); padding-bottom: 9vh; border: 0; }
-#contact::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -56px; background: linear-gradient(200deg in oklab, var(--bg) 8%, #00291f 46%, #0a5140); -webkit-mask: linear-gradient(transparent, #000 240px); mask: linear-gradient(transparent, #000 240px); pointer-events: none; } /* goes on under the last line of the page */
-.sources { position: relative; }
+#contact { --glass: linear-gradient(150deg, #ffffff26, #ffffff0b 48%, #ffffff12); position: relative; isolation: isolate; min-height: calc(100svh - 99px - var(--head)); padding-top: calc(var(--head) + 7vh); padding-bottom: 9vh; border: 0; }
+#contact::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -99px; background: linear-gradient(200deg in oklab, var(--bg) 8%, #00291f 46%, #0a5140); -webkit-mask: linear-gradient(transparent, #000 240px); mask: linear-gradient(transparent, #000 240px); pointer-events: none; } /* goes on under the footer, which is 99px high (87px on phones) */
 .reach { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(36px, 4.4vw, 72px); align-items: center; margin-top: 42px; }
 .vcard { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1.72; padding: clamp(28px, 3.1vw, 50px); border: 1px solid #ffffff2e; border-radius: 24px; background: var(--glass); box-shadow: inset 0 1px 0 #ffffff2e, 0 40px 80px -30px #00000080; }
 .vcard .logo { font-size: 4.6cqw; letter-spacing: .06em; -webkit-text-stroke: .02em currentColor; }
@@ -325,7 +332,7 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .ways svg.next { width: 16px; height: 16px; margin: 0 4px 0 auto; stroke: var(--mute); stroke-width: 1.8; transition: transform .35s var(--out), stroke .25s; }
 .ways :active > .knob { transform: scale(.92); } .ways :active > .knob:not(:has(.wapp)) { background: #ffffff33; }
 .ways svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.ways .wapp { width: 26px; height: 26px; fill: #fff; stroke: none; } .ways .full { fill: currentColor; stroke: none; }
+.ways .wapp { width: 26px; height: 26px; fill: #fff; stroke: none; }
 .ways :focus-visible, .num:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 .vcard.waiting, .ways li.waiting { opacity: 0; }
 @media (hover: hover) and (pointer: fine) {
@@ -334,7 +341,8 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
   .ways li:hover .knob:not(:has(.wapp)) { border-color: #ffffff66; background: #ffffff26; }
 }
 @media (max-width: 899px) {
-  #contact { padding-top: 56px; padding-bottom: 48px; }
+  #contact { min-height: calc(100svh - 87px - var(--head)); padding-top: 56px; padding-bottom: 48px; }
+  #contact::before { bottom: -87px; }
   .reach { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 24px; }
   .vcard { max-width: 560px; padding: clamp(20px, 6.4vw, 36px); border-radius: 20px; box-shadow: inset 0 1px 0 #ffffff2e, 0 28px 50px -26px #00000080; }
   .vcard .logo { font-size: 6.6cqw; } .vcard small { font-size: clamp(12px, 5.1cqw, 14px); } .num { margin-top: 6px; font-size: 10cqw; }
@@ -345,7 +353,9 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
   .ways a:active { transform: scale(.98); background: #ffffff24; }
   .knob { width: 46px; height: 46px; border-color: transparent; }
 }
-@media (max-width: 359px) { .ways a { gap: 9px; padding-right: 8px; font-size: 15px; } }
+@media (min-width: 900px) and (max-width: 1023px) { .ways a { gap: 14px; font-size: 17px; } }
+@media (max-width: 379px) { .ways a { gap: 10px; padding-right: 10px; font-size: 16px; } }
+@media (max-width: 359px) { .ways a { gap: 9px; padding-right: 6px; font-size: 14px; } .ways svg.next { margin-right: 0; } }
 
 /* ---------- stand-ins ---------- */
 section { min-height: 100svh; padding: calc(var(--head) + 9vh) var(--pad) 0; border-bottom: 1px solid var(--line); }
