@@ -3,7 +3,7 @@
    No green backgrounds or blocks anywhere: the user turned them down. */
 [data-mode="light"] { color-scheme: light; --bg: #f3f9f5; --raise: #e4f0e9; --ink: #00523d; --mute: #3d6a5c; --line: #c9ddd2; --far: #d3ebdf; --name: #446f61; --street: #00523d30; --field: #ffffff; --edge: #a9c6b9; --water: #00d873; --foam: #ffffff; --deep: #00a658; }
 [data-mode="dark"]  { color-scheme: dark;  --bg: #00382b; --raise: #0a4637; --ink: #ffffff; --mute: #a9cdbf; --line: #22594a; --far: #001f17; --name: #7ba394; --street: #ffffff26; --field: #0a4637; --edge: #3c7465; --water: #009a56; --foam: #b9ffdc; --deep: #006a3c; } /* the water is deeper here: on a dark ground pale streaks do not show against the bright green */
-:root { --go: #00d873; --head: 72px; --bed: 11px; --pad: max(clamp(18px, 3.4vw, 56px), (100% - 1300px) / 2); /* the content is never wider than 1300px */ --out: cubic-bezier(.2, .8, .2, 1); }
+:root { --go: #00d873; --head: 72px; --bed: 11px; --pad: max(clamp(18px, 3.4vw, 56px), (100% - 1500px) / 2); /* the content is never wider than 1500px (1300 left too much empty room on wide screens) */ --out: cubic-bezier(.2, .8, .2, 1); }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -18,7 +18,19 @@ ul { list-style: none; }
 /* ---------- header ---------- */
 .head { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--head); }
 .plate { position: absolute; inset: 0; background: var(--bg); }
-.plate::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
+.plate::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--hair, var(--line)); }
+/* glass (user): the page passes under the header, softened. The layer is twice as tall as the header and only its upper half shows,
+   so a card is felt in the glass a little before it gets there and nothing blinks at the edge. No glass where it is not supported or not wanted: then the solid ground stays */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not all and (prefers-reduced-transparency: reduce) {
+    @media not all and (prefers-contrast: more) {
+      :root { --hair: color-mix(in srgb, var(--ink) 8%, transparent); } /* the line under the glass is only a trace (user: the solid one was too sharp) */
+      .plate { background: none; }
+      .plate .wash { display: none; }
+      .plate::before { content: ""; position: absolute; inset: 0 0 -100%; background: color-mix(in srgb, var(--bg) 58%, transparent); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); -webkit-mask: linear-gradient(#000 50%, transparent 50%); mask: linear-gradient(#000 50%, transparent 50%); pointer-events: none; }
+    }
+  }
+}
 /* over the first screen the header carries the same change of green as the ground under it */
 .wash { position: absolute; inset: 0; background: var(--wash) top / 100% 135svh no-repeat; pointer-events: none; }
 .strip { position: relative; display: flex; height: 100%; }
@@ -67,10 +79,19 @@ html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spa
    Everything hangs on .on, so a tap halfway turns it round from where it is. Closing is one move: the words go, the ground lifts (its time is also in site.js) */
 .sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: none; color: var(--ink); padding: 0 var(--pad) max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
 .sheet::before { content: ""; position: fixed; inset: 0 0 auto; z-index: -1; height: 150lvh; background: linear-gradient(in oklab, var(--bg) 30lvh, var(--far) 100lvh, color-mix(in srgb, var(--far) 72%, transparent) 115lvh, color-mix(in srgb, var(--far) 26%, transparent) 133lvh, transparent); transform: translateY(-100%); transition: transform .4s cubic-bezier(.45, 0, .25, 1); will-change: transform; }
+/* the same glass as the header, only denser. Keep the blur equal to the header's: with another radius the first opening stopped for ~130ms while the browser prepared it. The page stays behind it as soft light. The melting lower end is a mask here, so the blur melts with the colour */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not all and (prefers-reduced-transparency: reduce) {
+    @media not all and (prefers-contrast: more) {
+      .sheet::before { background: linear-gradient(in oklab, color-mix(in srgb, var(--bg) 72%, transparent) 30lvh, color-mix(in srgb, var(--far) 72%, transparent) 100lvh); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); -webkit-mask: linear-gradient(#000 100lvh, #000000b8 115lvh, #00000042 133lvh, transparent); mask: linear-gradient(#000 100lvh, #000000b8 115lvh, #00000042 133lvh, transparent); }
+    }
+  }
+}
 .sheet.on::before { transform: none; transition: transform .8s cubic-bezier(.35, .6, .12, 1); }
 .sheet[open] { display: flex; flex-direction: column; }
 .sheet::backdrop { background: none; }
-.sheet-top { display: flex; justify-content: space-between; align-items: center; height: var(--head); flex: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); background: var(--bg); box-shadow: inset 0 -1px var(--line); } /* not a border: that would lift the logo by half a pixel */
+.sheet-top { display: flex; justify-content: space-between; align-items: center; height: var(--head); flex: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); box-shadow: inset 0 -1px var(--hair, var(--line)); } /* not a border: that would lift the logo by half a pixel */
+:root:has(.sheet[open]) .head .strip, :root:has(.sheet[open]) .plate::after { visibility: hidden; } /* the open menu has its own logo and cross in the same place; the glass stays under them until the ground comes down over it */
 .close { height: 100%; padding: 0 var(--pad); margin-right: calc(-1 * var(--pad)); }
 .sheet-nav { margin: auto 0; padding: 20px 0; text-align: center; }
 .sheet-nav p { margin-bottom: 10px; font-weight: 450; font-size: 16px; color: var(--mute); opacity: 0; transition: opacity .14s; }
@@ -107,6 +128,13 @@ html[lang="ka"] .sheet-nav a { font-size: 22px; letter-spacing: .04em; }
 /* wide screens: the map stays while the text scrolls off and goes pale (hero.js); the extra height is what it stays for, and the services lie over it. Phones: it leaves with the page */
 .hero { position: relative; height: calc(max(100svh, 560px) + 60svh); min-height: 0; padding: 0; border: 0; }
 .map::before { content: ""; position: absolute; inset: 0; background: var(--wash) top / 100% 135svh no-repeat; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+/* wide screens: the same dark comes up softly from the lower left corner too, across from the dark on the right (user) */
+@media (min-width: 900px) {
+  .map::before, .map::after { z-index: -1; }
+  .map::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 92% at 0% 100% in oklab, var(--far), color-mix(in srgb, var(--far) 82%, transparent) 22%, color-mix(in srgb, var(--far) 48%, transparent) 48%, color-mix(in srgb, var(--far) 16%, transparent) 75%, transparent); pointer-events: none; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .map::after { -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); } } /* here the map leaves with the page, so it must end without an edge */
+.map, .wash { will-change: opacity; } /* ready for the fade beforehand: without this the first scroll stopped for a moment when it began */
 .map { position: sticky; top: 0; overflow: hidden; }
 .stage { position: absolute; inset: 0 0 auto; }
 .map, .stage { height: 100svh; min-height: 560px; }
@@ -137,6 +165,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .intro .hero-text > * { visibility: hidden; animation: show 0s 4s forwards; }
 @keyframes show { to { visibility: visible; } }
 .hero-text p { margin-top: 18px; max-width: 30em; font-size: 17px; color: var(--mute); }
+.dawning { -webkit-mask: linear-gradient(#000 var(--seen), transparent calc(var(--seen) + 90%)); mask: linear-gradient(#000 var(--seen), transparent calc(var(--seen) + 90%)); }
 /* message field: the green is WhatsApp's own */
 .wa { display: flex; align-items: center; gap: 11px; width: clamp(330px, 31vw, 450px); height: 56px; margin-top: 28px; padding: 0 5px 0 17px; border: 1px solid var(--edge); border-radius: 28px; background: var(--field); transition: border-color .2s; }
 .wa:focus-within { border-color: #25d366; }
@@ -161,7 +190,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } /* ends as softly as the streets */
 }
-@media (min-width: 900px) and (max-width: 1199px) { .hero-text p { max-width: 34vw; } } /* the river passes close by */
+@media (min-width: 900px) and (max-width: 1199px) { .hero-text p { max-width: 34vw; font-size: 16px; } } /* the river passes close by */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { #services { position: relative; margin-top: -60svh; } }
 @media (max-width: 899px) {
   :root { --wash: linear-gradient(180deg in oklab, var(--bg) 34%, var(--far) 78%); }
@@ -177,17 +206,74 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
   .map, .stage { min-height: 620px; }
   .hero-text { display: block; top: calc(var(--head) + clamp(22px, 4.6svh, 40px)); right: var(--pad); bottom: auto; }
   .hero h1 { font-size: min(8.8vw, 52px); }
-  .hero-text p { margin-top: 12px; max-width: 24em; font-size: 16px; }
-  .wa { width: 100%; max-width: 420px; margin-top: 18px; }
+  .hero-text p { margin-top: 16px; max-width: 24em; font-size: 16px; }
+  .wa { width: 100%; max-width: 420px; margin-top: clamp(20px, 3.6svh, 32px); }
+}
+
+/* ---------- services ----------
+   Wide screens: a grid, the first service takes two places. Phones: one column that folds, one card open at a time (services.js).
+   Only outlines, no filled blocks. The icons are drawn for this site with the thin line of the map; one detail in each is bright green, and that detail is what moves */
+#services { position: relative; min-height: 0; padding-top: calc(var(--head) + 7vh); padding-bottom: 14vh; border: 0; isolation: isolate; }
+#services::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(in oklab, transparent, var(--far) 34%, var(--far) 62%, transparent); pointer-events: none; }
+.cards { --rim: color-mix(in srgb, var(--edge) 72%, transparent); display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(290px, auto); gap: 14px; margin-top: 42px; }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--rim); border-radius: 18px; transition: border-color .25s; }
+.card:first-child { grid-column: span 2; }
+.icon { display: block; flex: none; width: 76px; height: 76px; margin: -4px 0 0 -6px; overflow: visible; fill: none; stroke: #e3f3ec; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* no vector-effect: non-scaling-stroke here: it breaks pathLength and the lines cannot be drawn smoothly. The width is set for each size instead */
+.icon .go { stroke: var(--go); }
+.icon .floor { stroke-dasharray: 4 4; }
+.card h3 { margin-top: 46px; font-weight: 600; font-size: 18px; line-height: 1.3; }
+html[lang="ka"] .card h3 { font-size: 16px; letter-spacing: .03em; }
+.card p { margin-top: 8px; font-size: 15.5px; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.chev { display: none; }
+@media (min-width: 900px) {
+  .card:first-child .icon { width: 104px; height: 104px; stroke-width: 1.5; }
+  .card:first-child h3 { margin-top: 13px; font-size: 23px; } html[lang="ka"] .card:first-child h3 { margin-top: 11px; font-size: 23px; } /* its icon is larger; the names of a row stand on one line (user) */
+  .card:first-child p { max-width: 27em; font-size: 17px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) { .cards { gap: 10px; } .card { padding: 20px; } .card h3 { font-size: 17px; } html[lang="ka"] .card h3 { font-size: 14.5px; } .card p { font-size: 15px; } }
+@media (hover: hover) and (min-width: 900px) { .card:hover { border-color: color-mix(in srgb, var(--mute) 75%, transparent); } }
+/* a card waits until it comes on screen; then services.js draws its outline (.frame) and the real border takes over at the end */
+.card.waiting { opacity: 0; }
+.card.waiting, .card.entering { border-color: transparent !important; transition: none; } /* no transition: or else the real border shows for a moment and fades before the drawing begins */
+.entering h3 span { display: inline-block; }
+.frame { position: absolute; left: -.5px; top: -.5px; width: calc(100% + 1px); height: calc(100% + 1px); overflow: visible; fill: none; stroke: var(--rim); stroke-width: 1; pointer-events: none; }
+@media (max-width: 899px) {
+  #services { padding-top: 64px; padding-bottom: 72px; }
+  .cards { display: flex; flex-direction: column; gap: 9px; margin-top: 24px; overflow-anchor: none; }
+  .card { display: block; padding: 0 18px; }
+  .card h3 { margin: 0; font-size: 16.5px; }
+  html[lang="ka"] .card h3 { font-size: 14px; letter-spacing: .02em; }
+  .icon, .card .icon { width: 104px; height: 104px; margin: 20px 0 14px -6px; stroke-width: 1.5; }
+  .card p { margin: 0; padding: 7px 0 22px; font-size: 16px; }
+  /* folding. The name moves down out of the way first, the icon grows after it; closing goes the other way round */
+  .fold .card { -webkit-tap-highlight-color: transparent; }
+  .fold .icon { position: absolute; left: 18px; top: 15px; width: 42px; height: 42px; margin: 0; stroke-width: 3.4; transition: stroke-width .3s var(--out), left .3s var(--out), top .3s var(--out), width .3s var(--out), height .3s var(--out); }
+  .fold h3 { padding: 25px 26px 25px 56px; line-height: 22px; cursor: pointer; transition: padding .38s var(--out) .05s; }
+  .fold h3:focus-visible { outline-offset: -8px; border-radius: 18px; }
+  .fold .more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .38s var(--out) .05s, opacity .14s, visibility 0s .4s; }
+  .fold .more p { overflow: hidden; min-height: 0; padding: 0; }
+  .fold .more p::after { content: ""; display: block; height: 22px; }
+  .chev { position: absolute; right: 18px; top: 28px; width: 16px; height: 16px; fill: none; stroke: var(--mute); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--out); pointer-events: none; }
+  .cards:not(.fold) .chev { display: none; }
+  .fold .chev { display: block; }
+  .fold .open { border-color: color-mix(in srgb, var(--mute) 70%, transparent); }
+  .fold .open .frame { stroke: color-mix(in srgb, var(--mute) 70%, transparent); }
+  .fold .open .icon { left: 14px; top: 20px; width: 104px; height: 104px; stroke-width: 1.5; transition: stroke-width .55s var(--out) .06s, left .55s var(--out) .06s, top .55s var(--out) .06s, width .55s var(--out) .06s, height .55s var(--out) .06s; }
+  .fold .open h3 { padding: 138px 0 7px; transition: padding .45s var(--out); }
+  .fold .open .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .45s var(--out), opacity .35s .14s, visibility 0s; }
+  .fold .open .chev { transform: rotate(180deg); }
+  .fold.still, .fold.still * { transition: none !important; }
 }
 
 /* ---------- stand-ins ---------- */
 section { min-height: 100svh; padding: calc(var(--head) + 9vh) var(--pad) 0; border-bottom: 1px solid var(--line); }
-h1, h2 { font-weight: 700; font-size: clamp(2.3rem, 6.4vw, 5.6rem); line-height: 1.08; max-width: 11em; text-wrap: balance; }
+h1, h2 { font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: clamp(28px, 2.8vw, 40px); max-width: 20em; } /* one size for every section, always smaller than the headline of the first screen (user) */
 
 @media (prefers-reduced-motion: reduce) {
   .hero { height: 100svh; min-height: 560px; }
   .map { position: absolute; inset: 0 0 auto; }
   html { scroll-behavior: auto; }
-  .langs, .half, .burger i, .sheet::before, .sheet-nav span, .sheet-nav p, .sheet-foot, .names span, .wa button, .wa button svg { transition: none !important; }
+  .langs, .half, .burger i, .cards *, .sheet::before, .sheet-nav span, .sheet-nav p, .sheet-foot, .names span, .wa button, .wa button svg { transition: none !important; }
 }

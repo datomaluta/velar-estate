@@ -1,7 +1,28 @@
 const T = {
-  ka: { code: 'ქარ', services: 'სერვისები', about: 'ჩვენ შესახებ', history: 'ისტორია', team: 'გუნდი', faq: 'კითხვები', contact: 'კონტაქტი', menu: 'მენიუ', close: 'დახურვა', nav: 'მთავარი მენიუ', lang: 'ენა', dark: 'მუქი რეჟიმი', light: 'ღია რეჟიმი', h1: 'უძრავი ქონების\nსააგენტო\nთბილისში', lead: 'ყიდვა, რემონტი, მართვა და საბუთები ერთ გუნდთან.', write: 'მოგვწერეთ WhatsApp-ზე', source: 'რუკის მონაცემები: © OpenStreetMap-ის ავტორები' },
-  en: { code: 'Eng', services: 'Services', about: 'About Us', history: 'History', team: 'Team', faq: 'Questions', contact: 'Contact', menu: 'Menu', close: 'Close', nav: 'Main menu', lang: 'Language', dark: 'Dark mode', light: 'Light mode', h1: 'Real Estate\nAgency\nIn Tbilisi', lead: 'Buying, renovation, management and paperwork with one team.', write: 'Message us on WhatsApp', source: 'Map data © OpenStreetMap contributors' },
-  ru: { code: 'Рус', services: 'Услуги', about: 'О нас', history: 'История', team: 'Команда', faq: 'Вопросы', contact: 'Контакты', menu: 'Меню', close: 'Закрыть', nav: 'Главное меню', lang: 'Язык', dark: 'Тёмная тема', light: 'Светлая тема', h1: 'Агентство\nнедвижимости\nв Тбилиси', lead: 'Покупка, ремонт, управление и документы с одной командой.', write: 'Написать в WhatsApp', source: 'Данные карты © участники OpenStreetMap' }
+  ka: { code: 'ქარ', services: 'სერვისები', about: 'ჩვენ შესახებ', history: 'ისტორია', team: 'გუნდი', faq: 'კითხვები', contact: 'კონტაქტი', menu: 'მენიუ', close: 'დახურვა', nav: 'მთავარი მენიუ', lang: 'ენა', dark: 'მუქი რეჟიმი', light: 'ღია რეჟიმი', h1: 'უძრავი ქონების\nსააგენტო\nთბილისში', lead: 'ბინების, სახლებისა და საინვესტიციო ქონების ყიდვა, გაყიდვა და გაქირავება', write: 'მოგვწერეთ WhatsApp-ზე', source: 'რუკის მონაცემები: © OpenStreetMap-ის ავტორები',
+    sales: 'ყიდვა, გაყიდვა, გაქირავება', salesText: 'ბინები, სახლები და კომერციული ფართები, ძიებიდან გარიგების გაფორმებამდე',
+    renovation: 'რემონტი და ინტერიერი', renovationText: 'სრული რემონტი, შეკეთება და დიზაინი, რომ სახლი მზად იყოს საცხოვრებლად ან გასაქირავებლად',
+    management: 'ქონების მართვა', managementText: 'სანამ შორს ხართ, ჩვენ ვზრუნავთ მოიჯარეებზე, ქირასა და მოვლაზე',
+    legal: 'იურიდიული დახმარება', legalText: 'საბუთების შემოწმება, ხელშეკრულებები, რეგისტრაცია და მინდობილობა',
+    residency: 'ბინადრობა და გადმოსვლა', residencyText: 'ბინადრობის ნებართვა, თარგმანი, საბანკო ანგარიში და მოწყობა საქართველოში',
+    tax: 'გადასახადები და ბიზნესი', taxText: 'საგადასახადო რეზიდენტობა, მცირე ბიზნესის 1%-იანი სტატუსი, კომპანიის რეგისტრაცია და ბუღალტერია',
+    invest: 'ინვესტიცია', investText: 'მშენებარე და გასაქირავებელი ქონება, ბაზრის ექსპერტის რჩევით' },
+  en: { code: 'Eng', services: 'Services', about: 'About Us', history: 'History', team: 'Team', faq: 'Questions', contact: 'Contact', menu: 'Menu', close: 'Close', nav: 'Main menu', lang: 'Language', dark: 'Dark mode', light: 'Light mode', h1: 'Real Estate\nAgency\nIn Tbilisi', lead: 'Buying, selling and renting apartments, homes and investment property', write: 'Message us on WhatsApp', source: 'Map data © OpenStreetMap contributors',
+    sales: 'Sales & Rentals', salesText: 'Buying, selling and renting apartments, houses and commercial property, from search to closing',
+    renovation: 'Renovation & Interior Design', renovationText: 'Full renovation, repairs and interior design, turning any space into a ready-to-live or ready-to-rent home',
+    management: 'Property Management', managementText: 'Complete care of your property while you\'re away: tenants, rentals and maintenance',
+    legal: 'Legal Support', legalText: 'Due diligence, contracts, property registration and power of attorney, for safe and transparent deals',
+    residency: 'Residency & Relocation', residencyText: 'Residence permits, document translation, bank accounts and help settling into life in Georgia',
+    tax: 'Tax & Business Setup', taxText: 'Tax residency, Small Business (1%) status, company registration and accounting',
+    invest: 'Investment Consulting', investText: 'Off-plan and rental investment opportunities, with expert market advice' },
+  ru: { code: 'Рус', services: 'Услуги', about: 'О нас', history: 'История', team: 'Команда', faq: 'Вопросы', contact: 'Контакты', menu: 'Меню', close: 'Закрыть', nav: 'Главное меню', lang: 'Язык', dark: 'Тёмная тема', light: 'Светлая тема', h1: 'Агентство\nнедвижимости\nв Тбилиси', lead: 'Покупка, продажа и аренда квартир, домов и инвестиционной недвижимости', write: 'Написать в WhatsApp', source: 'Данные карты © участники OpenStreetMap',
+    sales: 'Продажа и аренда', salesText: 'Квартиры, дома и коммерческая недвижимость, от поиска до сделки',
+    renovation: 'Ремонт и интерьер', renovationText: 'Полный и текущий ремонт, дизайн интерьера: жильё будет готово для жизни или сдачи',
+    management: 'Управление недвижимостью', managementText: 'Пока вас нет, мы занимаемся арендаторами, оплатой и обслуживанием',
+    legal: 'Юридическая поддержка', legalText: 'Проверка документов, договоры, регистрация недвижимости и доверенности',
+    residency: 'ВНЖ и переезд', residencyText: 'Вид на жительство, переводы, банковские счета и обустройство в Грузии',
+    tax: 'Налоги и бизнес', taxText: 'Налоговое резидентство, статус малого бизнеса 1%, регистрация компании и бухгалтерия',
+    invest: 'Инвестиции', investText: 'Строящиеся объекты и жильё под аренду, с советом эксперта рынка' }
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;

@@ -31,21 +31,21 @@ const titles = (() => {
     playing.set(t.el, tl); return tl;
   }
 
-  /* opening: the title, then the sentence is wiped in and the field opens out of its icon */
+  /* opening: the title, then the sentence comes out of the ground from its first line down, soft as the dusk of the phone menu, and the field opens out of its icon. Three things, three movements: the sentence must not be wiped sideways like the field (user) */
   function open() {
     root.classList.remove('intro');
     const a = button.getBoundingClientRect(), b = $('svg', button).getBoundingClientRect(), mid = b.left + b.width / 2 - a.left, r = a.height / 2;
     const shut = `inset(0px ${Math.max(0, a.width - mid - r)}px 0px ${Math.max(0, mid - r)}px round ${r}px)`;
-    play(all.find(t => t.el === first));
+    play(all.find(t => t.el === first)); lead.classList.add('dawning');
     opening = gsap.timeline({ onComplete: finish })
-      .fromTo(lead, { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% 0% -10% 0%)', duration: .9, ease: 'power2.inOut' }, .45)
+      .fromTo(lead, { '--seen': '-90%' }, { '--seen': '100%', duration: 1.1, ease: 'sine.inOut' }, .35)
       .fromTo(button, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, .5)
       .fromTo(button, { clipPath: shut }, { clipPath: `inset(0px 0px 0px 0px round ${r}px)`, duration: .7, ease: 'power3.inOut' }, .6);
   }
   function finish() {
     root.classList.remove('intro'); opening?.kill(); opening = null;
     all.forEach(t => { if (t.el === first || calm.matches) { seen.add(t.el); rest(t); } });
-    lead.style.clipPath = button.style.clipPath = button.style.opacity = '';
+    lead.classList.remove('dawning'); lead.style.removeProperty('--seen'); button.style.clipPath = button.style.opacity = '';
     document.dispatchEvent(new Event('velar:ready'));
   }
   // another language: the new words come up quickly
