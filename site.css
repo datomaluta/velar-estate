@@ -271,7 +271,7 @@ html[lang="ka"] .card h3 { font-size: 16px; letter-spacing: .03em; }
 #about { position: relative; min-height: 0; padding-top: 5vh; padding-bottom: 14vh; border: 0; isolation: isolate; }
 #about h3 { margin-top: 40px; font-weight: 600; font-size: 21px; line-height: 1.3; color: var(--mute); }
 html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
-.story { margin-top: 22px; max-width: 54em; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; text-wrap: pretty; }
+.story { margin-top: 22px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; text-wrap: pretty; }
 .story + h3 { margin-top: 58px !important; }
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 26px; list-style: none; }
 .person { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--edge); border-radius: 22px; } /* only an outline, like the services */
