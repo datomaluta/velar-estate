@@ -26,7 +26,7 @@ const titles = (() => {
   }
   function play(t) {
     playing.get(t.el)?.kill(); hide(t);
-    const tl = gsap.timeline({ onComplete: rest, onCompleteParams: [t] });
+    const tl = gsap.timeline({ delay: +t.el.dataset.after || 0, onComplete: rest, onCompleteParams: [t] }); // data-after: seconds a smaller heading waits for what stands above it
     t.lines.forEach((words, i) => tl.to(words, { yPercent: 0, duration: .9, ease: 'power3.out', stagger: .09 }, [0, .14, .25][i] ?? .34));
     playing.set(t.el, tl); return tl;
   }
@@ -63,7 +63,7 @@ const titles = (() => {
   }), { rootMargin: '0px 0px -16% 0px' });
   function start() {
     playing.forEach(tl => tl.kill()); playing.clear();
-    all = $$('h1[data-title], h2[data-title]').map(split);
+    all = $$('h1[data-title], h2[data-title], #about h3[data-title]').map(split);
     all.forEach(t => { t.el.classList.remove('rising'); if (t.el === first || seen.has(t.el) || calm.matches) return; hide(t); eye.observe(t.el); });
   }
   document.addEventListener('velar:lang', () => { if (all.length) start(); });
