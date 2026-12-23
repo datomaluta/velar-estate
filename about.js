@@ -1,5 +1,5 @@
 /* ---------- about ----------
-   In reading order: the title (titles.js), the story line by line, the small heading, then the cards.
+   In reading order: the title (titles.js), the story, the small heading, then the cards.
    Each card opens from its lower edge up, one after another, and the person settles into place in the photo; the words come last.
    Under the mouse the photo opens out to the edges of its card, the person follows the mouse softly, the signs turn over one after another
    and the other two people step back (all but the following is in site.css). No text unfolds (user). */
@@ -7,18 +7,11 @@
   const people = $$('.person'), wide = matchMedia('(hover: hover) and (min-width: 900px)'), story = $('.story');
   $$('.nets a').forEach((a, i) => { a.style.setProperty('--i', i % 3); a.append($('svg', a).cloneNode(true)); }); // the second one waits below and comes up white
 
-  /* the lines are measured when they are needed; afterwards the story is plain text again and can wrap anew */
-  let rising = null;
+  // the story opens like the sentence of the first screen: soft as dusk, from its first line down (user chose it over lines that rise). A tall text on a phone takes a little longer
   function tell() {
-    const rows = [], words = story.textContent.split(' ').map(w => { const s = document.createElement('span'); s.textContent = w; return s; });
-    story.replaceChildren(...words.flatMap((w, i) => i ? [' ', w] : [w]));
-    let y = null; words.forEach(w => { if (y === null || w.offsetTop > y + 4) { rows.push([]); y = w.offsetTop; } rows.at(-1).push(w.textContent); });
-    const lines = rows.map(r => { const mask = document.createElement('span'), up = document.createElement('span'); mask.className = 'row'; up.textContent = r.join(' '); mask.append(up, ' '); return mask; });
-    story.replaceChildren(...lines); story.classList.remove('waiting');
-    rising = gsap.timeline({ delay: .16, onComplete: told }).fromTo(lines.map(l => l.firstChild), { yPercent: 118 }, { yPercent: 0, duration: 1.05, ease: 'power3.out', stagger: Math.min(.13, .5 / lines.length) });
+    story.classList.replace('waiting', 'dawning');
+    gsap.fromTo(story, { '--seen': '-90%' }, { '--seen': '100%', delay: .2, duration: story.offsetHeight > 100 ? 1.45 : 1.2, ease: 'sine.inOut', onComplete() { story.classList.remove('dawning'); story.style.removeProperty('--seen'); } });
   }
-  function told() { rising?.kill(); rising = null; story.textContent = T[lang].story; }
-  document.addEventListener('velar:lang', () => { if (rising) told(); });
 
   function enter(card, at) {
     const img = $('img', card);
@@ -30,7 +23,7 @@
   if (!calm.matches) {
     let next = 0;
     story.classList.add('waiting');
-    new IntersectionObserver((all, me) => all.forEach(e => { if (e.isIntersecting) { me.disconnect(); next = performance.now() / 1000 + .6; tell(); } }), { rootMargin: '0px 0px -14% 0px' }).observe(story);
+    new IntersectionObserver((all, me) => all.forEach(e => { if (e.isIntersecting) { me.disconnect(); next = performance.now() / 1000 + 1; tell(); } }), { rootMargin: '0px 0px -14% 0px' }).observe(story);
     const eye = new IntersectionObserver(all => all.forEach(e => {
       if (!e.isIntersecting) return;
       eye.unobserve(e.target);
