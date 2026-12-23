@@ -19,9 +19,9 @@
   const once = (el, margin, f) => new IntersectionObserver((all, me) => { if (all.some(e => e.isIntersecting)) { me.disconnect(); f(); } }, { rootMargin: `0px 0px ${margin} 0px` }).observe(el);
   card.classList.add('waiting'); rows.forEach(r => r.classList.add('waiting'));
 
-  let laid = 0;
+  const beside = matchMedia('(min-width: 900px)').matches;
   once(card, '-22%', () => {
-    laid = performance.now();
+    if (beside) rule(.6);
     card.classList.remove('waiting');
     gsap.timeline()
       .fromTo(card, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none', clearProps: 'opacity' }, 0)
@@ -29,11 +29,11 @@
       .fromTo($$('.logo, small', card), { opacity: 0 }, { opacity: 1, duration: .6, ease: 'none', stagger: .12, clearProps: 'opacity' }, .45);
     $$('span', num).forEach((g, i) => gsap.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: 'power2.out', delay: .75 + [0, .2, .42, .56, .7][i], clearProps: 'all' }));
   });
-  // beside the card the rows wait for it, under it (phones) they come when they are reached
-  once($('.ways'), '-8%', () => {
-    const at = Math.max(0, .6 - (laid ? (performance.now() - laid) / 1000 : 0));
+  // beside the card the rows follow it, under it (phones) they come when they are reached
+  function rule(at) {
     rows.forEach((r, i) => gsap.timeline({ delay: at + i * .13, onStart: () => r.classList.remove('waiting') })
       .fromTo(r, { '--ruled': 0 }, { '--ruled': 1, duration: .8, ease: 'power3.inOut', clearProps: '--ruled' }, 0)
       .fromTo(r.firstElementChild, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none', clearProps: 'opacity' }, .15));
-  });
+  }
+  if (!beside) once($('.ways'), '-8%', () => rule(0));
 })();
