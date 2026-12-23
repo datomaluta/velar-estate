@@ -190,11 +190,14 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .foot small { font-size: 14px; color: var(--mute); }
 .soc { display: flex; gap: 10px; margin-left: auto; }
 .soc a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff14; transition: transform .16s var(--out), background-color .25s, border-color .25s; -webkit-tap-highlight-color: transparent; }
-.soc svg { width: 20px; height: 20px; fill: currentColor; }
-.soc a:active { transform: scale(.92); background: #ffffff33; }
+.soc svg { width: 20px; height: 20px; fill: currentColor; } .soc .line { fill: none; stroke: currentColor; stroke-width: 1.7; } .soc .tt { width: 17px; height: 17px; }
+.soc a[href]:active { transform: scale(.92); background: #ffffff33; }
 .soc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) { .soc a:hover { border-color: #ffffff66; background: #ffffff26; } }
-@media (max-width: 899px) { .foot { gap: 16px; padding: 20px 0 22px; } .foot small { font-size: 13px; } }
+@media (hover: hover) and (pointer: fine) { .soc a[href]:hover { border-color: #ffffff66; background: #ffffff26; } }
+.foot .logo, .foot small { white-space: nowrap; }
+@media (max-width: 599px) { .foot { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; } .foot small { grid-row: 2; line-height: 1.3; } .soc { grid-area: 1 / 2 / 3; } } /* three icons leave no room beside the logo: the year goes under it */
+@media (max-width: 899px) { .foot { padding: 20px 0 22px; } .foot small { font-size: 13px; } }
+@media (max-width: 359px) { .foot { padding-bottom: 24px; } .soc { gap: 6px; } .soc a { width: 42px; height: 42px; } }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } /* ends as softly as the streets */
 }
