@@ -8,7 +8,9 @@
   card.classList.add('waiting'); rows.forEach(r => r.classList.add('waiting'));
 
   const beside = matchMedia('(min-width: 900px)').matches;
+  let laid = 0;
   once(card, '-22%', () => {
+    laid = gsap.globalTimeline.time();
     if (beside) rule(.6);
     card.classList.remove('waiting');
     gsap.timeline()
@@ -17,11 +19,17 @@
       .fromTo($$('.logo, small', card), { opacity: 0 }, { opacity: 1, duration: .6, ease: 'none', stagger: .12, clearProps: 'opacity' }, .45);
     $$('span', num).forEach((g, i) => gsap.fromTo(g, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .45, ease: 'power2.out', delay: .75 + [0, .2, .42, .56, .7][i], clearProps: 'all' }));
   });
-  // beside the card the rows follow it, under it (phones) they come when they are reached
+  // beside the card the rows are ruled after it. On phones they are whole buttons under it: each opens out of its icon when they are reached, like the field of the first screen
   function rule(at) {
     rows.forEach((r, i) => gsap.timeline({ delay: at + i * .13, onStart: () => r.classList.remove('waiting') })
       .fromTo(r, { '--ruled': 0 }, { '--ruled': 1, duration: .8, ease: 'power3.inOut', clearProps: '--ruled' }, 0)
       .fromTo(r.firstElementChild, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none', clearProps: 'opacity' }, .15));
   }
-  if (!beside) once($('.ways'), '-8%', () => rule(0));
+  if (!beside) once($('.ways'), '-14%', () => rows.forEach((r, i) => {
+    const at = Math.max(0, .6 - (laid && gsap.globalTimeline.time() - laid)); // both on screen at once (from the menu): the card lands first. The browser may report the buttons before the card, then laid is still 0
+    const a = r.firstElementChild, w = a.offsetWidth - 60;
+    gsap.timeline({ delay: at + i * .14, onStart: () => r.classList.remove('waiting') })
+      .fromTo(a, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none', clearProps: 'opacity' }, 0)
+      .fromTo(a, { clipPath: `inset(0px ${w}px 0px 0px round 30px)` }, { clipPath: 'inset(0px 0px 0px 0px round 30px)', duration: .75, ease: 'power3.inOut', clearProps: 'clipPath' }, .05);
+  }));
 })();
