@@ -20,16 +20,20 @@ ul { list-style: none; }
 .plate { position: absolute; inset: 0; background: var(--bg); }
 .plate::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--hair, var(--line)); }
 /* glass (user): the page passes under the header, softened. The layer is twice as tall as the header and only its upper half shows,
-   so a card is felt in the glass a little before it gets there and nothing blinks at the edge. No glass where it is not supported or not wanted: then the solid ground stays */
+   so a card is felt in the glass a little before it gets there and nothing blinks at the edge. No glass where it is not supported or not wanted: then the solid ground stays.
+   The wish for less transparency must be asked for as an exception, never as "not all and (…)": Safari does not know the question, and "not unknown" switched the glass off on every iPhone.
+   The lower half is cut off by the parent, not by a mask: Safari has trouble with a mask and a backdrop-filter on one element */
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media not all and (prefers-reduced-transparency: reduce) {
-    @media not all and (prefers-contrast: more) {
-      :root { --hair: color-mix(in srgb, var(--ink) 8%, transparent); } /* the line under the glass is only a trace (user: the solid one was too sharp) */
-      .plate { background: none; }
-      .plate .wash { display: none; }
-      .plate::before { content: ""; position: absolute; inset: 0 0 -100%; background: color-mix(in srgb, var(--bg) 58%, transparent); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); -webkit-mask: linear-gradient(#000 50%, transparent 50%); mask: linear-gradient(#000 50%, transparent 50%); pointer-events: none; }
-    }
-  }
+  :root { --hair: color-mix(in srgb, var(--ink) 8%, transparent); } /* the line under the glass is only a trace (user: the solid one was too sharp) */
+  .plate { background: none; overflow: hidden; }
+  .plate .wash { display: none; }
+  .plate::before { content: ""; position: absolute; inset: 0 0 -100%; background: color-mix(in srgb, var(--bg) 58%, transparent); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); pointer-events: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --hair: var(--line); }
+  .plate { background: var(--bg); }
+  .plate .wash { display: block; }
+  .plate::before { content: none; }
 }
 /* over the first screen the header carries the same change of green as the ground under it */
 .wash { position: absolute; inset: 0; background: var(--wash) top / 100% 135svh no-repeat; pointer-events: none; }
