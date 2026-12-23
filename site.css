@@ -212,11 +212,16 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 
 /* ---------- services ----------
    Wide screens: a grid, the first service takes two places. Phones: one column that folds, one card open at a time (services.js).
-   Only outlines, no filled blocks. The icons are drawn for this site with the thin line of the map; one detail in each is bright green, and that detail is what moves */
+   The icons are drawn for this site with the thin line of the map; one detail in each is bright green, and that detail is what moves */
 #services { position: relative; min-height: 0; padding-top: calc(var(--head) + 7vh); padding-bottom: 14vh; border: 0; isolation: isolate; }
-#services::before, #about::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(in oklab, transparent, var(--far) 34%, var(--far) 62%, transparent); pointer-events: none; }
-.cards { --rim: color-mix(in srgb, var(--edge) 72%, transparent); display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(290px, auto); gap: 14px; margin-top: 42px; }
-.card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--rim); border-radius: 18px; transition: border-color .25s; }
+/* one long gradient behind services and about (user chose it of three): dark by the services, slowly lighter towards the people. It fades in at the top, where the map ends */
+.ground { --glass: linear-gradient(160deg, #ffffff1c, #ffffff0a 45%, #ffffff0d); --rim: #ffffff26; position: relative; isolation: isolate; }
+.ground::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(152deg in oklab, var(--bg) 4%, var(--far) 34%, #00291f 52%, #0b5a46 82%, var(--bg)); -webkit-mask: linear-gradient(transparent, #000 260px, #000 calc(100% - 260px), transparent); mask: linear-gradient(transparent, #000 260px, #000 calc(100% - 260px), transparent); pointer-events: none; }
+/* the cards are panes of glass: a thin light fill and a lit upper edge. No backdrop-filter: behind them is only a smooth gradient, blurring it changes nothing and costs a lot */
+.card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 17px; background: var(--glass); box-shadow: inset 0 1px 0 #ffffff24; transition: opacity .9s calc(var(--at, 0s) + .35s); pointer-events: none; }
+.card.waiting::before { opacity: 0; transition: none; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(290px, auto); gap: 14px; margin-top: 42px; }
+.card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--rim); border-radius: 18px; transition: border-color .25s; }
 .card:first-child { grid-column: span 2; }
 .icon { display: block; flex: none; width: 76px; height: 76px; margin: -4px 0 0 -6px; overflow: visible; fill: none; stroke: #e3f3ec; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* no vector-effect: non-scaling-stroke here: it breaks pathLength and the lines cannot be drawn smoothly. The width is set for each size instead */
@@ -239,6 +244,7 @@ html[lang="ka"] .card h3 { font-size: 16px; letter-spacing: .03em; }
 .entering h3 span { display: inline-block; }
 .frame { position: absolute; left: -.5px; top: -.5px; width: calc(100% + 1px); height: calc(100% + 1px); overflow: visible; fill: none; stroke: var(--rim); stroke-width: 1; pointer-events: none; }
 @media (max-width: 899px) {
+  .ground::before { background-image: linear-gradient(170deg in oklab, var(--bg) 4%, var(--far) 34%, #00291f 52%, #0b5a46 82%, var(--bg)); -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 260px), transparent); mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 260px), transparent); }
   #services { padding-top: 64px; padding-bottom: 72px; }
   .cards { display: flex; flex-direction: column; gap: 9px; margin-top: 24px; overflow-anchor: none; }
   .card { display: block; padding: 0 18px; }
@@ -274,7 +280,7 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .story { margin-top: 22px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; text-wrap: pretty; }
 .story + h3 { margin-top: 58px !important; }
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 26px; list-style: none; }
-.person { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--edge); border-radius: 22px; } /* only an outline, like the services */
+.person { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--rim); border-radius: 22px; background: var(--glass); box-shadow: inset 0 1px 0 #ffffff24; } /* glass, like the services */
 .person.waiting { opacity: 0; }
 .pic { display: block; flex: none; height: clamp(240px, min(24vw, 100svh - 554px), 360px); border-radius: 10px; overflow: hidden; } /* from its title down the section fits one screen */
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
