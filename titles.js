@@ -24,9 +24,9 @@ const titles = (() => {
     playing.get(t.el)?.kill(); playing.delete(t.el); t.el.classList.remove('rising');
     t.lines.flat().forEach(w => { w.style.transform = ''; });
   }
-  function play(t) {
+  function play(t, wait = 0) {
     playing.get(t.el)?.kill(); hide(t);
-    const tl = gsap.timeline({ delay: +t.el.dataset.after || 0, onComplete: rest, onCompleteParams: [t] }); // data-after: seconds a smaller heading waits for what stands above it
+    const tl = gsap.timeline({ delay: wait, onComplete: rest, onCompleteParams: [t] });
     t.lines.forEach((words, i) => tl.to(words, { yPercent: 0, duration: .9, ease: 'power3.out', stagger: .09 }, [0, .14, .25][i] ?? .34));
     playing.set(t.el, tl); return tl;
   }
@@ -64,8 +64,9 @@ const titles = (() => {
   function start() {
     playing.forEach(tl => tl.kill()); playing.clear();
     all = $$('h1[data-title], h2[data-title], #about h3[data-title]').map(split);
-    all.forEach(t => { t.el.classList.remove('rising'); if (t.el === first || seen.has(t.el) || calm.matches) return; hide(t); eye.observe(t.el); });
+    all.forEach(t => { t.el.classList.remove('rising'); if (t.el === first || seen.has(t.el) || calm.matches) return; hide(t); if (!('held' in t.el.dataset)) eye.observe(t.el); }); // data-held: another script says when (about.js)
   }
   document.addEventListener('velar:lang', () => { if (all.length) start(); });
-  return { start, open, finish, again };
+  const show = (el, wait) => { if (!seen.has(el)) { seen.add(el); play(all.find(t => t.el === el), wait); } };
+  return { start, open, finish, again, show };
 })();

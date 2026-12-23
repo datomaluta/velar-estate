@@ -1,15 +1,15 @@
 /* ---------- about ----------
    In reading order: the title (titles.js), the story, the small heading, then the cards.
-   The faces come first and at once: a card must never leave an empty place on the page while it is scrolled to (user), so it starts as soon as it shows and waits for nothing but its neighbour.
+   The faces come first and at once: a card must never leave an empty place on the page while it is scrolled to (user), so it starts as soon as it shows.
    Under the mouse the photo opens out to the edges of its card and comes a little closer
    and the other two people step back (mostly in site.css). The photo does not follow the mouse and no text unfolds (user). */
 (() => {
   const people = $$('.person'), wide = matchMedia('(hover: hover) and (min-width: 900px)'), story = $('.story');
 
   // the story opens like the sentence of the first screen: soft as dusk, from its first line down (user chose it over lines that rise). A tall text on a phone takes a little longer
-  function tell() {
+  function tell(wait) {
     story.classList.replace('waiting', 'dawning');
-    gsap.fromTo(story, { '--seen': '-90%' }, { '--seen': '100%', delay: .05, duration: story.offsetHeight > 100 ? 1.45 : 1.2, ease: 'sine.inOut', onComplete() { story.classList.remove('dawning'); story.style.removeProperty('--seen'); } });
+    gsap.fromTo(story, { '--seen': '-90%' }, { '--seen': '100%', delay: wait, duration: story.offsetHeight > 100 ? 1.45 : 1.2, ease: 'sine.inOut', onComplete() { story.classList.remove('dawning'); story.style.removeProperty('--seen'); } });
   }
 
   // the hover played backwards: the photo is there at once over the whole width, then it draws back into its frame while the card opens out below it, and the name is written
@@ -24,16 +24,24 @@
       .fromTo($$('h4, p', card), { opacity: 0 }, { opacity: 1, duration: .45, ease: 'none', stagger: .1, clearProps: 'opacity' }, .85);
   }
   if (!calm.matches) {
-    let next = 0;
+    // each thing starts as soon as it is on screen, but never before the thing above it (user): title, story, small heading, cards
+    const h2 = $('#about h2'), h3 = $('#about h3'), now = () => performance.now() / 1000;
+    let next = 0, told = false;
     story.classList.add('waiting');
-    new IntersectionObserver((all, me) => all.forEach(e => { if (e.isIntersecting) { me.disconnect(); next = performance.now() / 1000 + .12; tell(); } }), { rootMargin: '0px 0px -5% 0px' }).observe(story);
-    const eye = new IntersectionObserver(all => all.forEach(e => {
+    function begin() {
+      const a = h2.getBoundingClientRect(), b = story.getBoundingClientRect(), above = a.bottom < 0; // above: come to from below, the title is already past
+      if (told || !(above ? b.bottom > 0 && b.top < innerHeight : a.top < innerHeight * .98)) return;
+      told = true; const wait = above ? 0 : .22; next = now() + wait + (story.offsetHeight > 100 ? .42 : .28); tell(wait);
+    }
+    const eye = new IntersectionObserver(all => (begin(), all).forEach(e => {
       if (!e.isIntersecting) return;
-      eye.unobserve(e.target);
-      const now = performance.now() / 1000, at = Math.max(0, next - now); next = now + at + .1;
-      $('img', e.target).decode().catch(() => {}).then(() => enter(e.target, at)); // an empty card must not open
+      eye.unobserve(e.target); if (e.target === story) return;
+      if (e.target === h2) return titles.show(h2, 0);
+      const at = Math.max(0, next - now()); next = now() + at + .1;
+      if (e.target === h3) titles.show(h3, at);
+      else $('img', e.target).decode().catch(() => {}).then(() => enter(e.target, at)); // an empty card must not open
     }), { rootMargin: '0px 0px -2% 0px' });
-    people.forEach(card => { card.classList.add('waiting'); eye.observe(card); });
+    [h2, story, h3].forEach(x => eye.observe(x)); people.forEach(card => { card.classList.add('waiting'); eye.observe(card); });
 
     people.forEach(card => {
       const near = s => gsap.to($('img', card), { scale: s, duration: .8, ease: 'power3.out', overwrite: 'auto' });
