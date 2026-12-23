@@ -279,7 +279,6 @@ html[lang="ka"] .card h3 { font-size: 16px; letter-spacing: .03em; }
 html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .story { margin-top: 22px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; text-wrap: pretty; }
 .story.waiting { opacity: 0; }
-.row, .row span { display: block; white-space: nowrap; } .row { clip-path: inset(0 -1em -.1em); } /* cut by clip-path, so the lines stand exactly where the plain text stands */
 .story + h3 { margin-top: 58px !important; }
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 26px; list-style: none; }
 .person { --in: 18px; display: flex; flex-direction: column; padding: var(--in); border: 1px solid var(--rim); border-radius: 22px; background: var(--glass); box-shadow: inset 0 1px 0 #ffffff24; } /* glass, like the services */
