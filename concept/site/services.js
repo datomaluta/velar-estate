@@ -27,7 +27,7 @@
     const frame = document.createElementNS(NS, 'svg'), rect = document.createElementNS(NS, 'rect');
     frame.setAttribute('class', 'frame'); frame.setAttribute('aria-hidden', 'true');
     for (const [k, v] of Object.entries({ pathLength: 100, width: '100%', height: '100%', rx: 17.5 })) rect.setAttribute(k, v);
-    frame.append(rect); card.append(frame); card.classList.replace('waiting', 'entering');
+    frame.append(rect); card.append(frame); card.style.setProperty('--at', at + 's'); card.classList.replace('waiting', 'entering');
     const lines = $$('.icon [pathLength]', card), white = lines.filter(l => !l.matches('.go')), green = lines.filter(l => l.matches('.go'));
     const name = $('h3 span', card), rest = [$('.more p', card), $('.chev', card)], floor = $('.floor', card), way = { v: 0 };
     const trace = () => { rect.style.strokeDasharray = way.v > 99.8 ? 'none' : `${way.v} ${100 - way.v}`; rect.style.strokeDashoffset = way.v / 2; };
