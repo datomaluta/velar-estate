@@ -316,29 +316,31 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .ways { list-style: none; }
 .ways li { --ruled: 1; position: relative; }
 .ways li::before, .ways li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #ffffff24; transform: scaleX(var(--ruled)); transform-origin: 0 0; pointer-events: none; }
-.ways li:last-child::before, .copy::before { visibility: hidden; }
+.ways li:last-child::before { visibility: hidden; }
 .ways li::after { background: var(--go); transform: scaleX(0); transition: transform .45s var(--out); }
-.ways a, .ways button { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 76px; padding: 14px 2px; text-align: left; font-weight: 600; font-size: 19px; line-height: 1.3; }
-.ways svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.ways .wapp { fill: #25d366; stroke: none; } .ways .full { fill: currentColor; stroke: none; }
-.ways li > * > span { transition: transform .45s var(--out); }
+.ways a, .ways button { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 80px; padding: 14px 2px; text-align: left; font-weight: 600; font-size: 19px; line-height: 1.3; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* round like the send button of the first screen: plain icons on a line did not look as if they could be pressed (user) */
+.knob { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff14; transition: transform .16s var(--out), background-color .25s, border-color .25s; }
+.knob:has(.wapp) { border-color: transparent; background: #25d366; }
+.ways svg.next { width: 16px; height: 16px; margin: 0 4px 0 auto; stroke: var(--mute); stroke-width: 1.8; transition: transform .35s var(--out), stroke .25s; }
+.ways :active > .knob { transform: scale(.92); } .ways :active > .knob:not(:has(.wapp)) { background: #ffffff33; }
+.ways svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ways .wapp { width: 26px; height: 26px; fill: #fff; stroke: none; } .ways .full { fill: currentColor; stroke: none; }
 .ways :focus-visible, .num:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
-.ways .ok { stroke: var(--go); stroke-width: 2.2; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
-.ways .done .ok { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .35s var(--out); } .done .two { opacity: 0; }
 .vcard.waiting, .ways li.waiting { opacity: 0; }
-/* a computer copies the number, a phone keeps it */
-.copy { display: none; }
+/* only a phone has contacts to save the number in; copying it on a computer was too much (user) */
 @media (hover: hover) and (pointer: fine) {
-  .copy { display: block; } .save { display: none; }
-  .ways li:hover::after, .reach:has(.num:hover) .copy::after { transform: none; } /* pointing at the number shows what a click does */
-  .ways li:hover > * > span, .reach:has(.num:hover) .copy span { transform: translateX(6px); }
+  .save { display: none; } .ways li:nth-last-child(2)::before { visibility: hidden; }
+  .ways li:hover::after { transform: none; }
+  .ways li:hover .next { transform: translateX(4px); stroke: var(--ink); }
+  .ways li:hover .knob:not(:has(.wapp)) { border-color: #ffffff66; background: #ffffff26; }
 }
 @media (max-width: 899px) {
   #contact { padding-top: 56px; padding-bottom: 48px; }
   .reach { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 24px; }
   .vcard { max-width: 560px; padding: clamp(20px, 6.4vw, 36px); border-radius: 20px; box-shadow: inset 0 1px 0 #ffffff2e, 0 28px 50px -26px #00000080; }
   .vcard .logo { font-size: 6.6cqw; } .vcard small { font-size: clamp(12px, 5.1cqw, 14px); } .num { margin-top: 6px; font-size: 10cqw; }
-  .ways a, .ways button { min-height: 64px; padding: 12px 2px; font-size: 17px; }
+  .ways a, .ways button { gap: 15px; min-height: 68px; padding: 11px 2px; font-size: 17px; } .knob { width: 46px; height: 46px; }
 }
 @media (max-width: 359px) { .ways a, .ways button { gap: 14px; font-size: 15px; } }
 

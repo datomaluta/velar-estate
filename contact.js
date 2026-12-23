@@ -1,20 +1,8 @@
 /* ---------- contact ----------
    The business card is laid down on the page: it comes in from below a little turned and comes to rest straight.
-   Then the number arrives in the groups people say it in (+995, 500, 09, 06, 59), and the ways to reach us are ruled one after another.
-   With a mouse the number is copied, because a computer rarely calls; on a phone the same number calls. */
+   Then the number arrives in the groups people say it in (+995, 500, 09, 06, 59), and the ways to reach us are ruled one after another. */
 (() => {
-  const card = $('.vcard'), num = $('.num'), rows = $$('.ways li'), copy = $('.copy button'), said = $('span', copy);
-  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-
-  let timer;
-  async function take() {
-    try { await navigator.clipboard.writeText('+995500090659'); } catch { return; }
-    say('copied'); clearTimeout(timer); timer = setTimeout(() => say('copy'), 2200);
-  }
-  function say(key) { said.dataset.t = key; said.textContent = T[lang][key]; copy.classList.toggle('done', key === 'copied'); }
-  copy.addEventListener('click', take);
-  num.addEventListener('click', e => { if (mouse.matches) { e.preventDefault(); take(); } });
-
+  const card = $('.vcard'), num = $('.num'), rows = $$('.ways li');
   if (calm.matches) return;
   const once = (el, margin, f) => new IntersectionObserver((all, me) => { if (all.some(e => e.isIntersecting)) { me.disconnect(); f(); } }, { rootMargin: `0px 0px ${margin} 0px` }).observe(el);
   card.classList.add('waiting'); rows.forEach(r => r.classList.add('waiting'));
