@@ -214,7 +214,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
    Wide screens: a grid, the first service takes two places. Phones: one column that folds, one card open at a time (services.js).
    Only outlines, no filled blocks. The icons are drawn for this site with the thin line of the map; one detail in each is bright green, and that detail is what moves */
 #services { position: relative; min-height: 0; padding-top: calc(var(--head) + 7vh); padding-bottom: 14vh; border: 0; isolation: isolate; }
-#services::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(in oklab, transparent, var(--far) 34%, var(--far) 62%, transparent); pointer-events: none; }
+#services::before, #about::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(in oklab, transparent, var(--far) 34%, var(--far) 62%, transparent); pointer-events: none; }
 .cards { --rim: color-mix(in srgb, var(--edge) 72%, transparent); display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(290px, auto); gap: 14px; margin-top: 42px; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--rim); border-radius: 18px; transition: border-color .25s; }
 .card:first-child { grid-column: span 2; }
@@ -264,6 +264,35 @@ html[lang="ka"] .card h3 { font-size: 16px; letter-spacing: .03em; }
   .fold .open .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .45s var(--out), opacity .35s .14s, visibility 0s; }
   .fold .open .chev { transform: rotate(180deg); }
   .fold.still, .fold.still * { transition: none !important; }
+}
+
+/* ---------- about: the story, then the three heads (about.js) ----------
+   One thing under another from the left edge (user): the story is white and stands right under the title, the small heading is pale like the second line of the first screen. */
+#about { position: relative; min-height: 0; padding-top: 5vh; padding-bottom: 14vh; border: 0; isolation: isolate; }
+#about h3 { margin-top: 40px; font-weight: 600; font-size: 21px; line-height: 1.3; color: var(--mute); }
+html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
+.story { margin-top: 28px; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.45; text-wrap: pretty; }
+.story + h3 { margin-top: 58px !important; }
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 26px; list-style: none; }
+.person { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--edge); border-radius: 22px; } /* only an outline, like the services */
+.person.waiting { opacity: 0; }
+.pic { display: block; flex: none; height: clamp(240px, min(24vw, 100svh - 591px), 360px); border-radius: 10px; overflow: hidden; } /* from its title down the section fits one screen */
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.person div { flex: 1; display: flex; flex-direction: column; padding: 20px 2px 0; }
+.person h4 { font-weight: 600; font-size: 19px; line-height: 1.3; } html[lang="ka"] .person h4 { font-size: 17px; letter-spacing: .02em; }
+.person p { margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--mute); }
+.nets { display: flex; gap: 6px; margin: auto 0 -4px -8px; padding-top: 12px; }
+.nets a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--mute); transition: color .2s; }
+.nets svg { width: 20px; height: 20px; }
+@media (hover: hover) { .nets a:hover { color: #fff; } }
+@media (min-width: 900px) and (max-width: 1199px) { .people { gap: 18px; } .person { padding: 14px; } }
+@media (max-width: 899px) {
+  #about { padding-top: 56px; padding-bottom: 72px; }
+  #about h3 { margin-top: 28px; font-size: 18px; } html[lang="ka"] #about h3 { font-size: 16.5px; }
+  .story { margin-top: 18px; font-size: 17px; line-height: 1.55; } .story + h3 { margin-top: 36px !important; }
+  .people { grid-template-columns: 1fr; gap: 22px; margin-top: 18px; }
+  .person { padding: 14px; } .pic { height: min(77vw, 380px); } .person div { padding-top: 18px; } html[lang="ka"] .person h4 { font-size: 16px; }
+  .nets { gap: 0; margin: auto 0 -10px -12px; padding-top: 6px; } .nets a { width: 44px; height: 44px; }
 }
 
 /* ---------- stand-ins ---------- */
