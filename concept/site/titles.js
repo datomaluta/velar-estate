@@ -15,18 +15,19 @@ const titles = (() => {
     playing.set(el, t); return t;
   }
 
-  /* opening: the title and then the sentence, one after the other like one wave; then the button opens out of its icon. The sentence must not be wiped sideways like the button (user) */
+  /* opening: the title and then the sentence, one after the other like one wave (site.css, .early: they start before the scripts are here); then the button opens out of its icon. The sentence must not be wiped sideways like the button (user) */
   function open() {
-    root.classList.remove('intro');
+    root.classList.add('early'); root.classList.remove('intro');
     const a = button.getBoundingClientRect(), b = $('svg', button).getBoundingClientRect(), mid = b.left + b.width / 2 - a.left, r = a.height / 2;
     const shut = `inset(0px ${Math.max(0, a.width - mid - r)}px 0px ${Math.max(0, mid - r)}px round ${r}px)`;
-    opening = gsap.timeline({ onComplete: finish })
-      .add(dawn(first, 1.2), 0).add(dawn(lead, 1.1), .45)
+    const gone = (first.getAnimations()[0]?.currentTime ?? 0) / 1000; // how far the title is
+    opening = gsap.timeline({ onComplete: finish, delay: -Math.min(gone, .9) })
+      .to({}, { duration: 1.6 }, 0) // the sentence ends at 1.55
       .fromTo(button, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, .9)
       .fromTo(button, { clipPath: shut }, { clipPath: `inset(0px 0px 0px 0px round ${r}px)`, duration: .7, ease: 'power3.inOut' }, 1);
   }
   function finish() {
-    root.classList.remove('intro'); opening?.kill(); opening = null;
+    root.classList.remove('intro', 'early'); opening?.kill(); opening = null;
     seen.add(first); rest(first); rest(lead); if (calm.matches) all.forEach(el => { seen.add(el); rest(el); });
     button.style.clipPath = button.style.opacity = '';
     document.dispatchEvent(new Event('velar:ready'));

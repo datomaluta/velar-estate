@@ -1,6 +1,7 @@
 /* Run after every change and before every publish: node concept/build.mjs
    Makes the pages of the site: every page in concept/pages/ x every language in site/texts.js -> site/ka/, site/en/, site/ru/.
    Never edit those by hand: words are in site/texts.js, the pages in concept/pages/.
+   The scripts of a page go together into one file, site/all/ (the sources stay in site/).
    It also fingerprints scripts and styles (site.css?v=1a2b3c4d; without it a visitor could get the new page with the old styles),
    and writes the front door (site/index.html, sends everyone to their language) and sitemap.xml. */
 import { createHash } from 'node:crypto';
@@ -18,6 +19,9 @@ const mtav = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.code
 const mark = f => createHash('sha256').update(readFileSync(at('site/' + f))).digest('hex').slice(0, 8); // pictures
 const icons = up => `<link rel="icon" type="image/png" sizes="96x96" href="${up}icon.png?v=${mark('icon.png')}">\n<link rel="apple-touch-icon" href="${up}icon-phone.png?v=${mark('icon-phone.png')}">`;
 const prints = {}, print = f => prints[f] ??= createHash('sha256').update(read('site/' + f)).digest('hex').slice(0, 8);
+const FONTS = { ka: ['commissioner-latin', 'noto-georgian'], en: ['commissioner-latin'], ru: ['commissioner-latin', 'commissioner-cyrillic'] }; // what the first screen is written with
+// the styles go into the page itself: as a separate file they kept a slow phone waiting for one more trip to the server. Edit site/site.css as before
+const style = read('site/site.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
 const url = (l, page) => BASE + l + '/' + PAGES[page];
 const others = page => [...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l, page)}">`), `<link rel="alternate" hreflang="x-default" href="${page === 'home' ? BASE : url('en', page)}">`].join('\n');
 // the picture of a sent link (brand/make.mjs); the fingerprint makes Facebook take a new one when it changes
@@ -59,6 +63,14 @@ ${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l
   h = h.replace(/<a data-lang="(\w+)"/g, (_, o) => `<a href="${up}${o}/${PAGES[page]}" hreflang="${o}"${o === l ? ' aria-current="true"' : ''} data-lang="${o}"`);
   // pages/ speaks of page:home and page:services#legal; files are named as they lie in site/
   h = h.replace(/href="page:(\w+)(#\w+)?"/g, (_, p, hash = '') => `href="${(PAGES[page] ? '../' : '') + PAGES[p] || './'}${hash}"`);
+  // the scripts of the page, in their order, as one file: it is asked for at once and runs when the page is read
+  const own = []; h = h.replace(/<!-- build.mjs puts .*?-->\n/, '').replace(/<script src="([\w.-]+\.js)"><\/script>\n?/g, (_, f) => { own.push(f); return ''; });
+  const all = own.map(f => read('site/' + f).trimEnd()).join('\n;\n') + '\n';
+  mkdirSync(at('site/all'), { recursive: true }); writeFileSync(at(`site/all/${page}.js`), all);
+  h = h.replace('</head>', `<script defer src="${up}all/${page}.js?v=${createHash('sha256').update(all).digest('hex').slice(0, 8)}"></script>\n</head>`);
+  if (!h.includes('<link rel="stylesheet" href="site.css">')) throw new Error('no place for the styles');
+  h = h.replace('<link rel="stylesheet" href="site.css">', () => FONTS[l].map(f => `<link rel="preload" as="font" type="font/woff2" href="${up}fonts/${f}.woff2" crossorigin>\n`).join('') + '<style>' + style.replaceAll('url(fonts/', `url(${up}fonts/`) + '</style>');
+  h = h.replace('<!-- title -->', (l === 'ka' ? mtav(t.h1) : t.h1).replace(/\n/g, ' '));
   h = h.replace(/(src|href)="([\w-]+\.(?:js|css))"/g, (_, a, f) => `${a}="${up}${f}?v=${print(f)}"`).replace(/src="(people\/)/g, `src="${up}$1`);
   if (missing.length) throw new Error(`${page} ${l}: no words for ${missing}`);
   if (h.includes('page:') || h.includes('build.mjs -->')) throw new Error(`${page} ${l}: something was not filled in`);

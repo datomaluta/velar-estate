@@ -78,7 +78,7 @@ function setLang(l) {
   document.title = t.pages[root.dataset.page].title;
   $$('[data-t]').forEach(el => {
     const s = t[el.dataset.t], caps = 'title' in el.dataset && l === 'ka';
-    el.textContent = caps ? mtav(s) : s;
+    const now = caps ? mtav(s) : s; if (el.textContent !== now) el.textContent = now; // the page already comes with its words
     const act = el.closest('a, button'); // screen readers get the ordinary letters
     if (act && !act.dataset.label) caps ? act.setAttribute('aria-label', s.replace(/\n/g, ' ')) : act.removeAttribute('aria-label');
   });
