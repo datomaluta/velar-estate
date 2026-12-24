@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ka" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Velar Estate (სამუშაო ვერსია)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400..700&family=Commissioner:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&text=VELARST%20&display=block"><!-- only the letters of the logo -->
+<link rel="stylesheet" href="site.css?v=47cf3d5f">
+<script>
+  // before first paint, so the Georgian text of this file does not flash
+  try { if (/^(en|ru)$/.test(localStorage.getItem('velar-lang'))) document.documentElement.classList.add('wait'); } catch {}
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+  // Light mode is put aside for now: the page is always dark. To bring it back, restore the next line and delete the .mode-btn rule marked "one mode" in site.css
+  // try { const m = localStorage.getItem('velar-mode'); if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.mode = 'dark'; } catch {}
+</script>
+</head>
+<body>
+
+<header class="head">
+  <i class="plate"><i class="wash"></i></i>
+  <div class="strip">
+    <a class="cell logo" href="#top" data-sec="top">VELAR ESTATE</a>
+    <nav class="nav" data-label="nav">
+      <a class="cell" href="#services" data-sec="services" data-t="services" data-title>ᲡᲔᲠᲕᲘᲡᲔᲑᲘ</a>
+      <a class="cell" href="#about" data-sec="about" data-t="about" data-title>ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ</a>
+      <a class="cell" href="#contact" data-sec="contact" data-t="contact" data-title>ᲙᲝᲜᲢᲐᲥᲢᲘ</a>
+    </nav>
+    <button class="cell lang-btn" type="button" aria-expanded="false" aria-controls="langs" data-label="lang"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path class="turn" d="M12 2.5A4.75 9.5 0 0 0 12 21.5M12 2.5A4.75 9.5 0 0 1 12 21.5"/></svg><span data-t="code" data-title>ᲥᲐᲠ</span></button>
+    <button class="cell mode-btn" type="button"><i class="half"></i></button>
+    <button class="cell menu-btn" type="button" aria-haspopup="dialog" data-label="menu"><i class="burger"><i></i><i></i><i></i></i></button>
+  </div>
+  <i class="mark"></i>
+  <ul class="langs" id="langs">
+    <li><button type="button" data-lang="ka" lang="ka">ქართული<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg></button></li>
+    <li><button type="button" data-lang="en" lang="en">English<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg></button></li>
+    <li><button type="button" data-lang="ru" lang="ru">Русский<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg></button></li>
+  </ul>
+</header>
+
+<dialog class="sheet" data-label="menu">
+  <div class="sheet-top"><span class="logo">VELAR ESTATE</span><button class="close" type="button" data-label="close"><i class="burger"><i></i><i></i><i></i></i></button></div>
+  <nav class="sheet-nav">
+    <p data-t="menu" data-title aria-hidden="true">ᲛᲔᲜᲘᲣ</p>
+    <a href="#services" data-sec="services"><span data-t="services" data-title>ᲡᲔᲠᲕᲘᲡᲔᲑᲘ</span></a>
+    <a href="#about" data-sec="about"><span data-t="about" data-title>ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ</span></a>
+    <a href="#contact" data-sec="contact"><span data-t="contact" data-title>ᲙᲝᲜᲢᲐᲥᲢᲘ</span></a>
+  </nav>
+  <div class="sheet-foot">
+    <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path class="turn" d="M12 2.5A4.75 9.5 0 0 0 12 21.5M12 2.5A4.75 9.5 0 0 1 12 21.5"/></svg>
+    <button type="button" data-lang="ka" lang="ka">ქართული</button>
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="ru" lang="ru">Русский</button>
+    <button type="button" class="mode-btn"><i class="half"></i></button>
+  </div>
+</dialog>
+
+<!-- Header and first screen. The sections below are empty stand-ins that make it scroll. -->
+<main>
+  <section id="top" class="hero">
+    <div class="map" aria-hidden="true"><canvas class="streets"></canvas><div class="lights"></div><div class="river"><svg><path pathLength="1"/></svg><canvas class="flow"></canvas></div><div class="names"></div></div>
+    <div class="stage">
+      <div class="hero-text">
+        <h1 data-t="h1" data-title>ᲣᲫᲠᲐᲕᲘ ᲥᲝᲜᲔᲑᲘᲡ
+ᲡᲐᲐᲒᲔᲜᲢᲝ
+ᲗᲑᲘᲚᲘᲡᲨᲘ</h1>
+        <p data-t="lead">ბინების, სახლებისა და საინვესტიციო ქონების ყიდვა, გაყიდვა და გაქირავება</p>
+        <a class="wa" href="https://wa.me/995568919135" target="_blank" rel="noopener" data-label="write">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span class="ghost" aria-hidden="true"><b></b><i></i></span>
+          <span class="send"><span class="fly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l-.01 6.53L15 12 3.39 13.87z"/></svg></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="ground"><!-- one gradient runs behind both sections -->
+  <section id="services">
+    <h2 data-t="services" data-title>ᲡᲔᲠᲕᲘᲡᲔᲑᲘ</h2>
+    <!-- four services and the way to all of them (+3: legal, tax, investment). Each card leads to its own place in services.html -->
+    <ul class="cards">
+      <li class="card" data-k="sales">
+        <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><g class="do"><circle pathLength="100" cx="33" cy="33" r="19"/><path pathLength="100" d="M46.500 46.500 82 82M64 64l8-8M74 74l8-8"/><circle pathLength="100" class="go" cx="27" cy="27" r="5"/></g></svg>
+        <h3><a href="services.html#sales"><span class="name" data-t="sales" data-title>ᲧᲘᲓᲕᲐ, ᲒᲐᲧᲘᲓᲕᲐ,
+ᲒᲐᲥᲘᲠᲐᲕᲔᲑᲐ</span></a></h3>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 3 10.500 8 5.500 13"/></svg>
+      </li>
+      <li class="card" data-k="renovation">
+        <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><g class="do"><rect pathLength="100" x="14" y="16" width="54" height="20" rx="5"/><path pathLength="100" d="M68 26h12v20H50v11"/><rect pathLength="100" x="45" y="57" width="10" height="26" rx="4"/></g><path pathLength="100" class="go" d="M20 45v24"/><path pathLength="100" class="go" d="M28 45v34"/><path pathLength="100" class="go" d="M36 45v14"/></svg>
+        <h3><a href="services.html#renovation"><span class="name" data-t="renovation" data-title>ᲠᲔᲛᲝᲜᲢᲘ ᲓᲐ
+ᲘᲜᲢᲔᲠᲘᲔᲠᲘ</span></a></h3>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 3 10.500 8 5.500 13"/></svg>
+      </li>
+      <li class="card" data-k="management">
+        <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="100" d="M20 74V12h56v62"/><path pathLength="100" d="M48 12v24M20 40h15M61 40h15"/><path pathLength="100" d="M11 74h74"/><path pathLength="100" d="M37 57h22l-3.500 17h-15z"/><g class="do"><path pathLength="100" class="go" d="M48 57V36"/><path pathLength="100" class="go leaf" d="M48 50c-11 0-15-7-15-16 10 0 15 6 15 16z"/><path pathLength="100" class="go leaf" d="M48 42c0-9 6-15 16-15 0 9-6 15-16 15z"/></g></svg>
+        <h3><a href="services.html#management"><span class="name" data-t="management" data-title>ᲥᲝᲜᲔᲑᲘᲡ
+ᲛᲐᲠᲗᲕᲐ</span></a></h3>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 3 10.500 8 5.500 13"/></svg>
+      </li>
+      <li class="card" data-k="residency">
+        <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><rect pathLength="100" x="14" y="30" width="68" height="50" rx="7"/><path pathLength="100" d="M36 30v-9a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v9"/><path pathLength="100" d="M27 30v50M69 30v50"/><g class="do"><path pathLength="100" class="go" d="M48 68c-7-8-10-12-10-17a10 10 0 0 1 20 0c0 5-3 9-10 17z"/><circle pathLength="100" class="go" cx="48" cy="51" r="2.500"/></g></svg>
+        <h3><a href="services.html#residency"><span class="name" data-t="residency" data-title>ᲑᲘᲜᲐᲓᲠᲝᲑᲐ ᲓᲐ
+ᲒᲐᲓᲛᲝᲡᲕᲚᲐ</span></a></h3>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 3 10.500 8 5.500 13"/></svg>
+      </li>
+      <li class="card all" data-k="all">
+        <b class="plus">+3</b>
+        <h3><a href="services.html"><span class="name" data-t="all" data-title>ᲧᲕᲔᲚᲐ
+ᲡᲔᲠᲕᲘᲡᲘ</span></a></h3>
+        <i class="knob"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></i>
+      </li>
+    </ul>
+  </section>
+  <!-- the three founders; everybody is in about.html. The story is a stand-in: the client's own takes its place before the launch (here, in about.html and in site.js) -->
+  <section id="about">
+    <h2 data-t="about" data-title data-held>ᲩᲕᲔᲜ ᲨᲔᲡᲐᲮᲔᲑ</h2>
+    <p class="story" data-t="story">მათთვის, ვინც თბილისში უძრავი ქონების სააგენტოსგან მეტს ელის. Velar Estate იმ კლიენტებისთვის შეიქმნა, ვინც ქონებაზე რთულ გადაწყვეტილებას იღებს: ბინისა და სახლის ყიდვიდან სტრატეგიულ გაყიდვამდე და გრძელვადიან ინვესტიციამდე. ბაზარს უბნების დონეზე ვიცნობთ და საქმეს მოწესრიგებულად მივყვებით, რომ ადგილობრივმა და უცხოელმა კლიენტებმა მკაფიოდ და დარწმუნებით იმოქმედონ.</p>
+    <h3 data-t="team" data-title data-held>ᲩᲕᲔᲜᲘ ᲒᲣᲜᲓᲘ</h3>
+    <ul class="people">
+      <li class="person"><span class="pic"><img src="people/zaur.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></span><div><h4 data-t="zaur" data-title>ᲖᲐᲣᲠ ᲕᲐᲨᲐᲙᲘᲫᲔ</h4><p class="area" data-t="zaurArea">კერძო რეზიდენციები</p><p class="founder" lang="en">Co-Founder</p></div></li>
+      <li class="person"><span class="pic"><img src="people/irakli.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></span><div><h4 data-t="irakli" data-title>ᲘᲠᲐᲙᲚᲘ ᲪᲘᲥᲣᲠᲘᲨᲕᲘᲚᲘ</h4><p class="area" data-t="irakliArea">კომერციული ინვესტიციები</p><p class="founder" lang="en">Co-Founder</p></div></li>
+      <li class="person"><span class="pic"><img src="people/rezi.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></span><div><h4 data-t="rezi" data-title>ᲠᲔᲖᲘ ᲐᲠᲔᲕᲐᲫᲔ</h4><p class="area" data-t="reziArea">მიწა და დეველოპმენტი</p><p class="founder" lang="en">Co-Founder</p></div></li>
+    </ul>
+    <a class="see" href="about.html"><span data-t="everyone">ყველას ნახვა</span><i class="knob"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></i></a>
+  </section>
+  </div>
+  <!-- questions come later (user, 2026-12-23): put <section id="faq"><h2 data-t="faq" data-title>ᲙᲘᲗᲮᲕᲔᲑᲘ</h2></section> back here -->
+  <section id="contact">
+    <h2 data-t="contact" data-title>ᲙᲝᲜᲢᲐᲥᲢᲘ</h2>
+    <div class="reach">
+      <div class="vcard">
+        <span class="logo" translate="no">VELAR ESTATE</span>
+        <div><small data-t="agency">უძრავი ქონების სააგენტო თბილისში</small><a class="num" href="tel:+995568919135"><span>+995</span> <span>568</span> <span>91</span> <span>91</span> <span>35</span></a></div>
+      </div>
+      <ul class="ways">
+        <li><a href="https://wa.me/995568919135" target="_blank" rel="noopener"><i class="knob"><svg class="wapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i><span data-t="write">მოგვწერეთ WhatsApp-ზე</span><svg class="next" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3 10.5 8 5.5 13"/></svg></a></li>
+        <li><a href="tel:+995568919135"><i class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3.3l1.6 4.3L8 9.3a12.5 12.5 0 0 0 6.700 6.700l1.500-2.100 4.300 1.600v3.300c0 1-.8 1.700-1.800 1.700C11 20.500 3.500 13 3.500 5.300c0-1 .7-1.800 1.700-1.800z"/></svg></i><span data-t="call">დაგვირეკეთ</span><svg class="next" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3 10.5 8 5.5 13"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<!-- map data: © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright -->
+<footer class="foot">
+  <span class="logo" translate="no">VELAR ESTATE</span>
+  <small>© 2026</small>
+  <div class="soc">
+    <!-- Instagram and TikTok: the pages are not known yet, put href="…" target="_blank" rel="noopener" on them when they are -->
+    <a href="https://www.facebook.com/VashakidzeEstate/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-8.100h2.800l.5-3.300h-3.300V7.500c0-1 .4-1.700 1.800-1.700h1.600V2.900c-.6-.1-1.500-.2-2.400-.2-2.700 0-4.400 1.600-4.400 4.400v2.500H7.300v3.300h2.900V21z"/></svg></a>
+    <a aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" class="line"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.7" cy="7.3" r=".6" fill="currentColor"/></svg></a>
+    <a aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" class="tt"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+  </div>
+</footer>
+
+<div class="spark" aria-hidden="true"><i></i></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="map.js?v=2a8d0272"></script>
+<script src="site.js?v=4ebffa4e"></script>
+<script src="chat.js?v=0b5f2372"></script>
+<script src="titles.js?v=5ed8df79"></script>
+<script src="flow.js?v=5cbdc60d"></script>
+<script src="lights.js?v=4d9313aa"></script>
+<script src="lines.js?v=eff07f04"></script>
+<script src="services.js?v=08a15401"></script>
+<script src="about.js?v=fa1039ee"></script>
+<script src="contact.js?v=4a8e6063"></script>
+<script src="hero.js?v=f8a8d152"></script>
+</body>
+</html>

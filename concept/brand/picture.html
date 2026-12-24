@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- One picture of the brand: the logo on our green. make.mjs opens it for every size.
+     When the final logo is ready, change draw() (or put the SVG in its place) and run node concept/brand/make.mjs: every picture follows -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&display=block">
+<style>* { margin: 0 } body { width: 100vw; height: 100vh; overflow: hidden; background: linear-gradient(152deg in oklab, #00382b 2%, #001f17 36%, #00291f 54%, #0b5a46 92%, #0d6049) } canvas { position: absolute; inset: 0 }</style>
+<body><script>
+const q = new URLSearchParams(location.search), text = q.get('text'), share = +q.get('share'); // share: how much of the width the letters take
+const W = innerWidth, H = innerHeight, c = document.createElement('canvas'), g = c.getContext('2d');
+c.width = W; c.height = H; document.body.append(c);
+const set = size => { g.font = `${size}px Federo`; g.letterSpacing = text.length > 1 ? .07 * size + 'px' : '0px'; };
+const ink = () => { const m = g.measureText(text); return { left: -m.actualBoundingBoxLeft, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, height: g.measureText('E').actualBoundingBoxAscent }; };
+function draw() { // centred by the letters themselves, not by their boxes
+  set(100); const size = 100 * W * share / ink().width; set(size);
+  const b = ink(), x = (W - b.width) / 2 - b.left, y = (H + b.height) / 2;
+  g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = size * .03; g.lineJoin = 'round';
+  g.fillText(text, x, y); g.strokeText(text, x, y);
+}
+function grain() { // hardly there: without it the dark gradient breaks into stripes once a network squeezes the picture
+  const d = g.createImageData(W, H); let s = 7;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; d.data[i] = d.data[i + 1] = d.data[i + 2] = 255; d.data[i + 3] = s % 4; }
+  g.putImageData(d, 0, 0);
+}
+document.fonts.load('100px Federo', text).then(f => { if (!f.length) throw new Error('no font'); grain(); draw(); document.title = 'ready'; });
+</script>

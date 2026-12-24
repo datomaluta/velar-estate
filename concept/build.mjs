@@ -1,0 +1,99 @@
+/* Run after every change and before every publish: node concept/build.mjs
+   Makes the pages of the site: every page in concept/pages/ x every language in site/texts.js -> site/ka/, site/en/, site/ru/.
+   Never edit those by hand: words are in site/texts.js, the pages in concept/pages/.
+   It also fingerprints scripts and styles (site.css?v=1a2b3c4d; without it a visitor could get the new page with the old styles),
+   and writes the front door (site/index.html, sends everyone to their language) and sitemap.xml. */
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+// when the domain is known: put it here (with the slash at the end). When the client approves the site: LIVE = true, and Google may show it
+const BASE = 'https://datomaluta.github.io/velar-estate/';
+const LIVE = false;
+
+const at = p => new URL(p, import.meta.url), read = p => readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n');
+const T = new Function(read('site/texts.js') + '\nreturn T;')();
+const LANGS = Object.keys(T), PAGES = { home: '', services: 'services/' }; // page: its address after the language
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), attr = s => esc(s).replace(/"/g, '&quot;').replace(/\n/g, ' ');
+const mtav = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0)); // the same as in site.js
+const prints = {}, print = f => prints[f] ??= createHash('sha256').update(read('site/' + f)).digest('hex').slice(0, 8);
+const url = (l, page) => BASE + l + '/' + PAGES[page];
+const others = page => [...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l, page)}">`), `<link rel="alternate" hreflang="x-default" href="${page === 'home' ? BASE : url('en', page)}">`].join('\n');
+// the picture of a sent link (brand/make.mjs); the fingerprint makes Facebook take a new one when it changes
+const picture = `<meta property="og:image" content="${BASE}share.jpg?v=${createHash('sha256').update(readFileSync(at('site/share.jpg'))).digest('hex').slice(0, 8)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Velar Estate">
+<meta name="twitter:card" content="summary_large_image">`;
+const robots = LIVE ? '' : '<meta name="robots" content="noindex">\n';
+
+const agency = l => JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': BASE + '#agency', name: 'Velar Estate', url: url(l, 'home'),
+  description: T[l].pages.home.desc, telephone: '+995568919135',
+  address: { '@type': 'PostalAddress', ...T[l].place, postalCode: '0108', addressCountry: 'GE' },
+  knowsLanguage: LANGS,
+  sameAs: ['https://www.facebook.com/VashakidzeEstate/', 'https://www.instagram.com/z_vashakidze21/', 'https://www.tiktok.com/@zaur.vashakidze'],
+}).replace(/</g, '\\u003c');
+
+function make(page, l) {
+  const t = T[l], me = t.pages[page], up = '../'.repeat(1 + PAGES[page].split('/').length - 1), missing = [];
+  const word = k => { if (typeof t[k] !== 'string') missing.push(k); return t[k] ?? ''; };
+  let h = read(`pages/${page}.html`);
+  h = h.replace('<html ', `<html lang="${l}" data-page="${page}" `);
+  h = h.replace('<!-- head: build.mjs -->', `${robots}<title>${esc(me.title)}</title>
+<meta name="description" content="${attr(me.desc)}">
+<link rel="canonical" href="${url(l, page)}">
+${others(page)}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Velar Estate">
+<meta property="og:title" content="${attr(me.title)}">
+<meta property="og:description" content="${attr(me.desc)}">
+<meta property="og:url" content="${url(l, page)}">
+${picture}${page === 'home' ? `\n<script type="application/ld+json">${agency(l)}</script>` : ''}`);
+  // the words, as setLang in site.js puts them
+  h = h.replace(/(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, k, close) => open + esc(l === 'ka' && /\bdata-title\b/.test(open) ? mtav(word(k)) : word(k)) + close);
+  h = h.replace(/<[a-z]+\b[^>]*\bdata-label="(\w+)"[^>]*>/g, (tag, k) => tag.replace(/ aria-label="[^"]*"/, '').replace(/>$/, ` aria-label="${attr(k === 'lang' ? `${t.lang}: ${t.code}` : word(k))}">`));
+  // the languages are real links, so Google finds them
+  h = h.replace(/<a data-lang="(\w+)"/g, (_, o) => `<a href="${up}${o}/${PAGES[page]}" hreflang="${o}"${o === l ? ' aria-current="true"' : ''} data-lang="${o}"`);
+  // pages/ speaks of page:home and page:services#legal; files are named as they lie in site/
+  h = h.replace(/href="page:(\w+)(#\w+)?"/g, (_, p, hash = '') => `href="${(PAGES[page] ? '../' : '') + PAGES[p] || './'}${hash}"`);
+  h = h.replace(/(src|href)="([\w-]+\.(?:js|css))"/g, (_, a, f) => `${a}="${up}${f}?v=${print(f)}"`).replace(/src="(people\/)/g, `src="${up}$1`);
+  if (missing.length) throw new Error(`${page} ${l}: no words for ${missing}`);
+  if (h.includes('page:') || h.includes('build.mjs -->')) throw new Error(`${page} ${l}: something was not filled in`);
+  mkdirSync(at(`site/${l}/${PAGES[page]}`), { recursive: true });
+  writeFileSync(at(`site/${l}/${PAGES[page]}index.html`), h.replace(/^<!doctype html>\n<!--.*-->\n/, '<!doctype html>\n<!-- made by concept/build.mjs, do not edit -->\n'));
+}
+for (const page in PAGES) for (const l of LANGS) make(page, l);
+
+// the front door: the language chosen before, or the browser's, or English
+writeFileSync(at('site/index.html'), `<!doctype html>
+<!-- made by concept/build.mjs, do not edit -->
+<html lang="en" style="background:#00382b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${robots}<title>${esc(T.en.pages.home.title)}</title>
+<meta name="description" content="${attr(T.en.pages.home.desc)}">
+${others('home')}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Velar Estate">
+<meta property="og:title" content="${attr(T.en.pages.home.title)}">
+<meta property="og:description" content="${attr(T.en.pages.home.desc)}">
+<meta property="og:url" content="${BASE}">
+${picture}
+<script>
+  let l; try { l = localStorage.getItem('velar-lang'); } catch {}
+  const all = ${JSON.stringify(LANGS)}, own = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase());
+  if (!all.includes(l)) l = own.find(x => all.includes(x)) || 'en';
+  location.replace(l + '/' + location.search + location.hash);
+</script>
+</head>
+<body style="font:18px/2 sans-serif;padding:24px"><noscript>${LANGS.map(l => `<a style="color:#fff" href="${l}/" hreflang="${l}">${{ ka: 'ქართული', en: 'English', ru: 'Русский' }[l]}</a>`).join('<br>')}</noscript></body>
+</html>
+`);
+writeFileSync(at('site/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.keys(PAGES).flatMap(p => LANGS.map(l => `  <url><loc>${url(l, p)}</loc>${LANGS.map(o => `<xhtml:link rel="alternate" hreflang="${o}" href="${url(o, p)}"/>`).join('')}</url>`)).join('\n')}
+</urlset>
+`);
+writeFileSync(at('site/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+console.log(Object.keys(PAGES).length * LANGS.length, 'pages in', LANGS.join(', '), '|', LIVE ? 'Google may show them' : 'hidden from Google (noindex)');

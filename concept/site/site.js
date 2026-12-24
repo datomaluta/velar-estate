@@ -1,35 +1,3 @@
-const T = {
-  ka: { code: 'ქარ', services: 'სერვისები', about: 'ჩვენ შესახებ', founders: 'დამფუძნებლები', faq: 'კითხვები', agency: 'უძრავი ქონების სააგენტო თბილისში', call: 'დაგვირეკეთ', contact: 'კონტაქტი', menu: 'მენიუ', close: 'დახურვა', nav: 'მთავარი მენიუ', lang: 'ენა', dark: 'მუქი რეჟიმი', light: 'ღია რეჟიმი', h1: 'უძრავი ქონების\nსააგენტო\nთბილისში', lead: 'ბინების, სახლებისა და საინვესტიციო ქონების ყიდვა, გაყიდვა და გაქირავება', write: 'მოგვწერეთ WhatsApp-ზე',
-    sales: 'ყიდვა, გაყიდვა, გაქირავება', salesText: 'ბინები, სახლები და კომერციული ფართები, ძიებიდან გარიგების გაფორმებამდე',
-    renovation: 'რემონტი და ინტერიერი', renovationText: 'სრული რემონტი, შეკეთება და დიზაინი, რომ სახლი მზად იყოს საცხოვრებლად ან გასაქირავებლად',
-    management: 'ქონების მართვა', managementText: 'სანამ შორს ხართ, ჩვენ ვზრუნავთ მოიჯარეებზე, ქირასა და მოვლაზე',
-    legal: 'იურიდიული დახმარება', legalText: 'საბუთების შემოწმება, ხელშეკრულებები, რეგისტრაცია და მინდობილობა',
-    residency: 'ბინადრობა და გადმოსვლა', residencyText: 'ბინადრობის ნებართვა, თარგმანი, საბანკო ანგარიში და მოწყობა საქართველოში',
-    tax: 'გადასახადები და ბიზნესი', taxText: 'საგადასახადო რეზიდენტობა, მცირე ბიზნესის 1%-იანი სტატუსი, კომპანიის რეგისტრაცია და ბუღალტერია',
-    invest: 'ინვესტიცია', investText: 'მშენებარე და გასაქირავებელი ქონება, ბაზრის ექსპერტის რჩევით',
-    story: 'ბინას ერთთან ყიდულობდი, რემონტს მეორე აკეთებდა, საბუთებს მესამე, პასუხს კი არავინ აგებდა. Velar Estate იმიტომ შევქმენით, რომ ეს ყველაფერი ერთ გუნდში ყოფილიყო. დღეს სამ მიმართულებას სამი ადამიანი უძღვება, მათთან ერთად კი კიდევ 30 თანამშრომელი მუშაობს.',
-    zaur: 'ზაურ ვაშაკიძე', zaurArea: 'კერძო რეზიდენციები', irakli: 'ირაკლი წიქურიშვილი', irakliArea: 'კომერციული ინვესტიციები', rezi: 'რეზი არევაძე', reziArea: 'მიწა და დეველოპმენტი' },
-  en: { code: 'Eng', services: 'Services', about: 'About Us', founders: 'Founders', faq: 'Questions', agency: 'Real estate agency in Tbilisi', call: 'Call us', contact: 'Contact', menu: 'Menu', close: 'Close', nav: 'Main menu', lang: 'Language', dark: 'Dark mode', light: 'Light mode', h1: 'Real Estate\nAgency\nIn Tbilisi', lead: 'Buying, selling and renting apartments, homes and investment property', write: 'Message us on WhatsApp',
-    sales: 'Sales & Rentals', salesText: 'Buying, selling and renting apartments, houses and commercial property, from search to closing',
-    renovation: 'Renovation & Interior Design', renovationText: 'Full renovation, repairs and interior design, turning any space into a ready-to-live or ready-to-rent home',
-    management: 'Property Management', managementText: 'Complete care of your property while you\'re away: tenants, rentals and maintenance',
-    legal: 'Legal Support', legalText: 'Due diligence, contracts, property registration and power of attorney, for safe and transparent deals',
-    residency: 'Residency & Relocation', residencyText: 'Residence permits, document translation, bank accounts and help settling into life in Georgia',
-    tax: 'Tax & Business Setup', taxText: 'Tax residency, Small Business (1%) status, company registration and accounting',
-    invest: 'Investment Consulting', investText: 'Off-plan and rental investment opportunities, with expert market advice',
-    story: 'You bought the apartment from one person, a second did the renovation, a third handled the paperwork, and nobody answered for the result. We started Velar Estate to bring all of it into one team. Today three people lead our three departments, and another 30 work alongside them.',
-    zaur: 'Zaur Vashakidze', zaurArea: 'Private Residences', irakli: 'Irakli Tsikurishvili', irakliArea: 'Commercial Investments', rezi: 'Rezi Arevadze', reziArea: 'Land & Development' },
-  ru: { code: 'Рус', services: 'Услуги', about: 'О нас', founders: 'Основатели', faq: 'Вопросы', agency: 'Агентство недвижимости в Тбилиси', call: 'Позвонить', contact: 'Контакты', menu: 'Меню', close: 'Закрыть', nav: 'Главное меню', lang: 'Язык', dark: 'Тёмная тема', light: 'Светлая тема', h1: 'Агентство\nнедвижимости\nв Тбилиси', lead: 'Покупка, продажа и аренда квартир, домов и инвестиционной недвижимости', write: 'Написать в WhatsApp',
-    sales: 'Продажа и аренда', salesText: 'Квартиры, дома и коммерческая недвижимость, от поиска до сделки',
-    renovation: 'Ремонт и интерьер', renovationText: 'Полный и текущий ремонт, дизайн интерьера: жильё будет готово для жизни или сдачи',
-    management: 'Управление недвижимостью', managementText: 'Пока вас нет, мы занимаемся арендаторами, оплатой и обслуживанием',
-    legal: 'Юридическая поддержка', legalText: 'Проверка документов, договоры, регистрация недвижимости и доверенности',
-    residency: 'ВНЖ и переезд', residencyText: 'Вид на жительство, переводы, банковские счета и обустройство в Грузии',
-    tax: 'Налоги и бизнес', taxText: 'Налоговое резидентство, статус малого бизнеса 1%, регистрация компании и бухгалтерия',
-    invest: 'Инвестиции', investText: 'Строящиеся объекты и жильё под аренду, с советом эксперта рынка',
-    story: 'Квартиру покупали у одних, ремонт делали другие, документами занимались третьи, а за результат не отвечал никто. Мы создали Velar Estate, чтобы всем этим занималась одна команда. Сегодня тремя направлениями руководят три человека, а вместе с ними работают ещё 30 сотрудников.',
-    zaur: 'Заур Вашакидзе', zaurArea: 'Частные резиденции', irakli: 'Ираклий Цикуришвили', irakliArea: 'Коммерческие инвестиции', rezi: 'Рези Аревадзе', reziArea: 'Земля и девелопмент' }
-};
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,13 +7,13 @@ const read = k => { try { return localStorage.getItem(k); } catch { return null;
 const mtav = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0));
 
 const head = $('.head'), strip = $('.strip'), sheet = $('.sheet'), langs = $('.langs'), langBtn = $('.lang-btn');
-let lang = T[read('velar-lang')] ? read('velar-lang') : 'ka';
+let lang = root.lang; // every language has its own address: /ka/ /en/ /ru/ (build.mjs)
 
 /* ---------- the green line ----------
    Stands under the section you are in, goes to whatever you point at, then returns. At the top there is none.
    The front end arrives before the back end, so it stretches across the gap instead of sliding like a tab. */
-// four sections, three words: each word stands for everything under it
-const WORD = { faq: 'contact' };
+// each word stands for everything under it; offer is the page of the services
+const WORD = { reviews: 'about', faq: 'contact', offer: 'services' };
 const edge = { l: 0, r: 0 };
 let current = null, pointed = null, jumping = false;
 const cellOf = sec => $(`.cell[data-sec="${sec}"]`, strip);
@@ -95,8 +63,9 @@ let jumpTimer;
 const land = () => { clearTimeout(jumpTimer); jumping = false; track(); };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const sec = a.hash.slice(1); if (!cellOf(WORD[sec] || sec)) return; // the list of the services: not the header's business
   jumping = true; clearTimeout(jumpTimer); jumpTimer = setTimeout(land, 1600);
-  setCurrent(a.hash.slice(1));
+  setCurrent(sec);
 });
 addEventListener('scrollend', land);
 // taking over the scroll by hand cancels the jump
@@ -104,13 +73,14 @@ addEventListener('scrollend', land);
 
 /* ---------- language ---------- */
 function setLang(l) {
-  lang = l; root.lang = l; store('velar-lang', l); root.classList.remove('wait');
+  lang = l; root.lang = l;
   const t = T[l];
+  document.title = t.pages[root.dataset.page].title;
   $$('[data-t]').forEach(el => {
     const s = t[el.dataset.t], caps = 'title' in el.dataset && l === 'ka';
     el.textContent = caps ? mtav(s) : s;
     const act = el.closest('a, button'); // screen readers get the ordinary letters
-    if (act && !act.dataset.label) caps ? act.setAttribute('aria-label', s) : act.removeAttribute('aria-label');
+    if (act && !act.dataset.label) caps ? act.setAttribute('aria-label', s.replace(/\n/g, ' ')) : act.removeAttribute('aria-label');
   });
   $$('[data-label]').forEach(el => el.setAttribute('aria-label', el === langBtn ? `${t.lang}: ${t.code}` : t[el.dataset.label]));
   $$('[data-lang]').forEach(b => b.dataset.lang === l ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
@@ -145,16 +115,29 @@ head.addEventListener('keydown', e => {
   if (e.key === 'Escape') { openLangs(false, true); langBtn.focus(); }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
-    const items = $$('button', langs), i = items.indexOf(document.activeElement), n = items.length;
+    const items = $$('a', langs), i = items.indexOf(document.activeElement), n = items.length;
     items[e.key === 'ArrowDown' ? (i + 1) % n : (i - 1 + n) % n].focus();
   }
 });
 langs.addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.langs, .lang-btn')) openLangs(false); });
+// The languages are links to the same page in another language. A plain click changes the words in place, so you stay where you were reading, and the address follows
+function changeLang(l) {
+  const to = $(`[data-lang="${l}"]`, langs).href;
+  history.replaceState(history.state, '', to + location.hash);
+  setLang(l);
+}
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-lang]'); if (!b) return;
-  if (b.dataset.lang !== lang) turnGlobe(180);
-  openLangs(false, !e.detail); setLang(b.dataset.lang);
+  const b = e.target.closest('[data-lang]'); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const l = b.dataset.lang; store('velar-lang', l); // remembered for the front door (site/index.html)
+  if (l !== lang) { turnGlobe(180); changeLang(l); }
+  openLangs(false, !e.detail);
   if (!sheet.open) langBtn.focus({ preventScroll: true });
+});
+// Back to a page left in another language: it takes the language chosen since
+addEventListener('pageshow', e => {
+  const l = read('velar-lang');
+  if (T[l] && l !== lang && (e.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward')) changeLang(l);
 });
 
 /* ---------- light and dark ---------- */
