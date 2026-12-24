@@ -21,6 +21,20 @@ const icons = up => `<link rel="icon" type="image/png" sizes="96x96" href="${up}
 const prints = {}, print = f => prints[f] ??= createHash('sha256').update(read('site/' + f)).digest('hex').slice(0, 8);
 const FONTS = { ka: ['commissioner-latin', 'noto-georgian'], en: ['commissioner-latin'], ru: ['commissioner-latin', 'commissioner-cyrillic'] }; // what the first screen is written with
 // the styles go into the page itself: as a separate file they kept a slow phone waiting for one more trip to the server. Edit site/site.css as before
+// touch screens: the height of the screen is measured once and kept, so the page stays still when the bar of an in-app browser (Messenger, Facebook, Instagram) hides or comes back.
+// It is measured again when the width changes (the phone is turned), and until the first touch or scroll, while the window may still be settling
+const HOLD = `<script>
+  if (matchMedia('(pointer: coarse)').matches) {
+    const r = document.documentElement, units = ['--svh', '--vh']; let w, still = true;
+    const hold = () => {
+      if (!still && w === r.clientWidth) return;
+      w = r.clientWidth; units.forEach(u => r.style.removeProperty(u));
+      const c = getComputedStyle(r); units.map(u => [u, c.getPropertyValue(u)]).forEach(([u, v]) => r.style.setProperty(u, v));
+    };
+    hold(); addEventListener('resize', hold);
+    for (const e of ['touchstart', 'scroll']) addEventListener(e, () => still = false, { once: true, passive: true });
+  }
+</script>`;
 const style = read('site/site.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
 /* the few letters of the header (three words and the code of the language) lie in the page itself, so on a slow connection the menu never shows in another font and never moves.
    They are kept in header-font.json; when the words change they are taken anew from Google Fonts, for that one run the internet is needed */
@@ -85,7 +99,7 @@ ${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l
   mkdirSync(at('site/all'), { recursive: true }); writeFileSync(at(`site/all/${page}.js`), all);
   h = h.replace('</head>', `<script defer src="${up}all/${page}.js?v=${createHash('sha256').update(all).digest('hex').slice(0, 8)}"></script>\n</head>`);
   if (!h.includes('<link rel="stylesheet" href="site.css">')) throw new Error('no place for the styles');
-  h = h.replace('<link rel="stylesheet" href="site.css">', () => FONTS[l].map(f => `<link rel="preload" as="font" type="font/woff2" href="${up}fonts/${f}.woff2" crossorigin>\n`).join('') + '<style>' + header(l) + style.replaceAll('url(fonts/', `url(${up}fonts/`) + '</style>');
+  h = h.replace('<link rel="stylesheet" href="site.css">', () => FONTS[l].map(f => `<link rel="preload" as="font" type="font/woff2" href="${up}fonts/${f}.woff2" crossorigin>\n`).join('') + '<style>' + header(l) + style.replaceAll('url(fonts/', `url(${up}fonts/`) + '</style>\n' + HOLD);
   h = h.replace('<!-- title -->', (l === 'ka' ? mtav(t.h1) : t.h1).replace(/\n/g, ' '));
   h = h.replace(/(src|href)="([\w-]+\.(?:js|css))"/g, (_, a, f) => `${a}="${up}${f}?v=${print(f)}"`).replace(/src="(people\/)/g, `src="${up}$1`);
   if (missing.length) throw new Error(`${page} ${l}: no words for ${missing}`);
