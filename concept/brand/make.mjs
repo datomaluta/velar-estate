@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const PICTURES = [
   ['../site/share.jpg', 1200, 630, 'VELAR ESTATE', .49], // the letters fit into the middle square too: some apps cut the picture to it
-  ['ready/profile.jpg', 1080, 1080, 'V', .42],
+  ['ready/profile.jpg', 1080, 1080, 'VELAR/ESTATE', .6],
   ['ready/facebook-cover.jpg', 1640, 720, 'VELAR ESTATE', .44], // computers cut the top and bottom, phones the sides: the logo stays clear of both
 ];
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';

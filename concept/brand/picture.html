@@ -8,18 +8,26 @@
 const q = new URLSearchParams(location.search), text = q.get('text'), share = +q.get('share'); // share: how much of the width the letters take
 const W = innerWidth, H = innerHeight, c = document.createElement('canvas'), g = c.getContext('2d');
 c.width = W; c.height = H; document.body.append(c);
-const set = size => { g.font = `${size}px Federo`; g.letterSpacing = text.length > 1 ? .07 * size + 'px' : '0px'; };
-const ink = () => { const m = g.measureText(text); return { left: -m.actualBoundingBoxLeft, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, height: g.measureText('E').actualBoundingBoxAscent }; };
-function draw() { // centred by the letters themselves, not by their boxes
-  set(100); const size = 100 * W * share / ink().width; set(size);
-  const b = ink(), x = (W - b.width) / 2 - b.left, y = (H + b.height) / 2;
+const set = (size, track) => { g.font = `${size}px Federo`; g.letterSpacing = track * size + 'px'; };
+const ink = t => { const m = g.measureText(t); return { left: -m.actualBoundingBoxLeft, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, height: g.measureText('E').actualBoundingBoxAscent }; };
+function write(t, y, size, track) { // centred by the letters themselves, not by their boxes; y is the middle of the letters
+  set(size, track); const b = ink(t), x = (W - b.width) / 2 - b.left;
   g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = size * .03; g.lineJoin = 'round';
-  g.fillText(text, x, y); g.strokeText(text, x, y);
+  g.fillText(t, x, y + b.height / 2); g.strokeText(t, x, y + b.height / 2);
+}
+function draw() { // one line, or two of the same width (text=VELAR/ESTATE)
+  const lines = text.split('/'), last = lines.at(-1), track = lines.length > 1 ? .05 : .07, wide = W * share;
+  set(100, track); const size = 100 * wide / ink(last).width;
+  if (lines.length === 1) return write(last, H / 2, size, track);
+  let a = -.05, b = .6; // the shorter word is spaced out to the width of the longer
+  for (let i = 0; i < 40; i++) { const m = (a + b) / 2; set(size, m); ink(lines[0]).width < wide ? a = m : b = m; }
+  const step = ink(last).height * .76;
+  write(lines[0], H / 2 - step, size, a); write(last, H / 2 + step, size, track);
 }
 function grain() { // hardly there: without it the dark gradient breaks into stripes once a network squeezes the picture
   const d = g.createImageData(W, H); let s = 7;
   for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; d.data[i] = d.data[i + 1] = d.data[i + 2] = 255; d.data[i + 3] = s % 4; }
   g.putImageData(d, 0, 0);
 }
-document.fonts.load('100px Federo', text).then(f => { if (!f.length) throw new Error('no font'); grain(); draw(); document.title = 'ready'; });
+document.fonts.load('100px Federo', 'VELARSTATE').then(f => { if (!f.length) throw new Error('no font'); grain(); draw(); document.title = 'ready'; });
 </script>
