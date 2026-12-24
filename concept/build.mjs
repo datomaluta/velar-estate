@@ -15,11 +15,13 @@ const T = new Function(read('site/texts.js') + '\nreturn T;')();
 const LANGS = Object.keys(T), PAGES = { home: '', services: 'services/' }; // page: its address after the language
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), attr = s => esc(s).replace(/"/g, '&quot;').replace(/\n/g, ' ');
 const mtav = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0)); // the same as in site.js
+const mark = f => createHash('sha256').update(readFileSync(at('site/' + f))).digest('hex').slice(0, 8); // pictures
+const icons = up => `<link rel="icon" type="image/png" sizes="96x96" href="${up}icon.png?v=${mark('icon.png')}">\n<link rel="apple-touch-icon" href="${up}icon-phone.png?v=${mark('icon-phone.png')}">`;
 const prints = {}, print = f => prints[f] ??= createHash('sha256').update(read('site/' + f)).digest('hex').slice(0, 8);
 const url = (l, page) => BASE + l + '/' + PAGES[page];
 const others = page => [...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l, page)}">`), `<link rel="alternate" hreflang="x-default" href="${page === 'home' ? BASE : url('en', page)}">`].join('\n');
 // the picture of a sent link (brand/make.mjs); the fingerprint makes Facebook take a new one when it changes
-const picture = `<meta property="og:image" content="${BASE}share.jpg?v=${createHash('sha256').update(readFileSync(at('site/share.jpg'))).digest('hex').slice(0, 8)}">
+const picture = `<meta property="og:image" content="${BASE}share.jpg?v=${mark('share.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Velar Estate">
@@ -48,7 +50,8 @@ ${others(page)}
 <meta property="og:title" content="${attr(me.title)}">
 <meta property="og:description" content="${attr(me.desc)}">
 <meta property="og:url" content="${url(l, page)}">
-${picture}${page === 'home' ? `\n<script type="application/ld+json">${agency(l)}</script>` : ''}`);
+${picture}
+${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l)}</script>` : ''}`);
   // the words, as setLang in site.js puts them
   h = h.replace(/(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, k, close) => open + esc(l === 'ka' && /\bdata-title\b/.test(open) ? mtav(word(k)) : word(k)) + close);
   h = h.replace(/<[a-z]+\b[^>]*\bdata-label="(\w+)"[^>]*>/g, (tag, k) => tag.replace(/ aria-label="[^"]*"/, '').replace(/>$/, ` aria-label="${attr(k === 'lang' ? `${t.lang}: ${t.code}` : word(k))}">`));
@@ -80,6 +83,7 @@ ${others('home')}
 <meta property="og:description" content="${attr(T.en.pages.home.desc)}">
 <meta property="og:url" content="${BASE}">
 ${picture}
+${icons('')}
 <script>
   let l; try { l = localStorage.getItem('velar-lang'); } catch {}
   const all = ${JSON.stringify(LANGS)}, own = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase());
