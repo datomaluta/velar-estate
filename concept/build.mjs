@@ -5,7 +5,7 @@
    It also fingerprints scripts and styles (site.css?v=1a2b3c4d; without it a visitor could get the new page with the old styles),
    and writes the front door (site/index.html, sends everyone to their language) and sitemap.xml. */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 // when the domain is known: put it here (with the slash at the end). When the client approves the site: LIVE = true, and Google may show it
 const BASE = 'https://datomaluta.github.io/velar-estate/';
@@ -22,6 +22,22 @@ const prints = {}, print = f => prints[f] ??= createHash('sha256').update(read('
 const FONTS = { ka: ['commissioner-latin', 'noto-georgian'], en: ['commissioner-latin'], ru: ['commissioner-latin', 'commissioner-cyrillic'] }; // what the first screen is written with
 // the styles go into the page itself: as a separate file they kept a slow phone waiting for one more trip to the server. Edit site/site.css as before
 const style = read('site/site.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
+/* the few letters of the header (three words and the code of the language) lie in the page itself, so on a slow connection the menu never shows in another font and never moves.
+   They are kept in header-font.json; when the words change they are taken anew from Google Fonts, for that one run the internet is needed */
+const HEADER = { ka: 'Noto Sans Georgian:wght@500', en: 'Commissioner:wght@450', ru: 'Commissioner:wght@450' };
+const kept = existsSync(at('header-font.json')) ? JSON.parse(read('header-font.json')) : {};
+for (const l of LANGS) {
+  const t = T[l], words = ['services', 'about', 'contact', 'code'].map(k => t[k]).join(' ');
+  const letters = [...new Set(l === 'ka' ? mtav(words) : words)].sort().join('');
+  if (kept[l]?.letters === letters && kept[l].font === HEADER[l]) continue;
+  const chrome = { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' } }; // or else Google sends the old, heavy format
+  const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(HEADER[l]).replace(/%20/g, '+')}&text=${encodeURIComponent(letters)}`, chrome)).text();
+  const from = css.match(/url\((https:[^)]+)\) format\('woff2'\)/)?.[1], range = css.match(/unicode-range: ([^;]+)/)?.[1];
+  if (!from || !range) throw new Error(`no letters of the header for ${l}: ${css.slice(0, 200)}`);
+  kept[l] = { font: HEADER[l], letters, range, data: Buffer.from(await (await fetch(from)).arrayBuffer()).toString('base64') };
+  writeFileSync(at('header-font.json'), JSON.stringify(kept, null, 1) + '\n');
+}
+const header = l => `@font-face { font-family: Header; font-weight: ${HEADER[l].split('@')[1]}; font-display: block; src: url(data:font/woff2;base64,${kept[l].data}) format('woff2'); unicode-range: ${kept[l].range}; }\n`;
 const url = (l, page) => BASE + l + '/' + PAGES[page];
 const others = page => [...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url(l, page)}">`), `<link rel="alternate" hreflang="x-default" href="${page === 'home' ? BASE : url('en', page)}">`].join('\n');
 // the picture of a sent link (brand/make.mjs); the fingerprint makes Facebook take a new one when it changes
@@ -69,7 +85,7 @@ ${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l
   mkdirSync(at('site/all'), { recursive: true }); writeFileSync(at(`site/all/${page}.js`), all);
   h = h.replace('</head>', `<script defer src="${up}all/${page}.js?v=${createHash('sha256').update(all).digest('hex').slice(0, 8)}"></script>\n</head>`);
   if (!h.includes('<link rel="stylesheet" href="site.css">')) throw new Error('no place for the styles');
-  h = h.replace('<link rel="stylesheet" href="site.css">', () => FONTS[l].map(f => `<link rel="preload" as="font" type="font/woff2" href="${up}fonts/${f}.woff2" crossorigin>\n`).join('') + '<style>' + style.replaceAll('url(fonts/', `url(${up}fonts/`) + '</style>');
+  h = h.replace('<link rel="stylesheet" href="site.css">', () => FONTS[l].map(f => `<link rel="preload" as="font" type="font/woff2" href="${up}fonts/${f}.woff2" crossorigin>\n`).join('') + '<style>' + header(l) + style.replaceAll('url(fonts/', `url(${up}fonts/`) + '</style>');
   h = h.replace('<!-- title -->', (l === 'ka' ? mtav(t.h1) : t.h1).replace(/\n/g, ' '));
   h = h.replace(/(src|href)="([\w-]+\.(?:js|css))"/g, (_, a, f) => `${a}="${up}${f}?v=${print(f)}"`).replace(/src="(people\/)/g, `src="${up}$1`);
   if (missing.length) throw new Error(`${page} ${l}: no words for ${missing}`);

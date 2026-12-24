@@ -42,7 +42,7 @@ ul { list-style: none; }
 /* over the first screen the header carries the same change of green as the ground under it */
 .wash { position: absolute; inset: 0; background: var(--wash) top / 100% 135svh no-repeat; pointer-events: none; }
 .strip { position: relative; display: flex; height: 100%; }
-.cell { display: flex; align-items: center; height: 100%; padding: 0 22px; font-weight: 450; font-size: 16px; white-space: nowrap; }
+.cell { display: flex; align-items: center; height: 100%; padding: 0 22px; font-family: Header, Commissioner, 'Noto Sans Georgian', system-ui, sans-serif; font-weight: 450; font-size: 16px; white-space: nowrap; } /* Header: the letters of the menu, put into the page by build.mjs */
 /* Mtavruli is taller and wider than Latin of the same size: smaller, with a little air */
 html[lang="ka"] .cell:not(.logo) { font-weight: 500; font-size: 14px; letter-spacing: .045em; }
 /* Federo has one weight; the outline makes the letters a little heavier */
