@@ -377,13 +377,14 @@ const lines = (() => {
   const list = $('.offer-list'), items = $$('.item', list), index = $('.index'), links = $$('a', index), here = $('.here', index), small = matchMedia('(max-width: 899px)');
   const asked = items.find(i => '#' + i.id === location.hash);
 
-  /* on screen for the first time: the icon is drawn, the name and the sentence come like the titles, then each line is ticked off */
+  /* on screen for the first time: the icon is drawn, the name and the sentence come like the titles, then each line is ticked off. On phones the card comes up softly around them */
   function enter(item, at) {
     item.classList.replace('waiting', 'drawing');
-    const ticks = $$('.in path', item), rows = $$('.in li', item);
-    lines.icon(gsap.timeline({ delay: at, onComplete() { gsap.set([...ticks, ...rows, ...$$('.icon *', item)], { clearProps: 'all' }); item.classList.remove('drawing'); } }), item, 0)
+    const ticks = $$('.in path', item), rows = $$('.in li', item), box = $('.box', item);
+    const t = lines.icon(gsap.timeline({ delay: at, onComplete() { gsap.set([box, ...ticks, ...rows, ...$$('.icon *', item)], { clearProps: 'all' }); item.classList.remove('drawing'); } }), item, 0)
       .fromTo(rows, { opacity: 0 }, { opacity: 1, duration: .4, ease: 'none', stagger: .09 }, .65)
       .fromTo(ticks, { strokeDasharray: '100 120', strokeDashoffset: 102 }, { strokeDashoffset: 0, duration: .38, ease: 'power2.inOut', stagger: .09 }, .75);
+    if (small.matches) t.fromTo(box, { opacity: 0 }, { opacity: 1, duration: .6, ease: 'none' }, .2);
     titles.dawn($('h2', item), .9, at + .1); titles.dawn($('p', item), 1, at + .35);
   }
 

@@ -285,7 +285,7 @@ html[lang="ka"] .card h3 { font-size: clamp(13px, 1.25vw, 18px); letter-spacing:
 /* ---------- the page of the services (pages/services.html, offer.js) ----------
    Everything is open and only read here; the short list of cards belongs to the main page (user, 2026-12-25: with folding cards here the two pages looked alike on phones).
    Wide screens: the names stay on the left, the services pass on the right with a line between them; each list is ticked off with thin green marks (user: no lines inside a service).
-   Phones: no list of names (user), the icon stands beside the name */
+   Phones: no list of names (user), the icon stands beside the name on the bare ground, the text and the list are in a glass card under it (user chose it of four) */
 #offer { position: relative; min-height: 0; padding-top: calc(var(--head) + 56px); padding-bottom: 96px; border: 0; }
 .intro #offer h1, .intro .two { visibility: hidden; animation: show 0s 4s forwards; } /* waits for offer.js; if it never comes the page shows by itself */
 .index a { display: block; padding: 12px 0 12px 24px; font-weight: 600; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.3; color: var(--mute); transition: color .25s; }
@@ -318,14 +318,13 @@ html[lang="ka"] .index a { font-size: clamp(14px, 1.25vw, 18px); letter-spacing:
 @media (max-width: 899px) {
   #offer { padding-top: calc(var(--head) + 44px); padding-bottom: 56px; }
   .index { display: none; }
-  .item { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 0 16px; padding: 38px 0 42px; }
-  .item:first-child { padding-top: 30px; scroll-margin-top: 90px; }
-  .item + .item { border-top: 1px solid #ffffff2b; }
+  .item { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 14px 16px; padding-bottom: 38px; scroll-margin-top: 26px; }
+  .item:first-child { padding-top: 28px; scroll-margin-top: 90px; }
   .item .icon { width: 60px; height: 60px; margin: 0 0 0 -4px; stroke-width: 2.4; }
   .item h2 { max-width: none; font-size: 21px; line-height: 1.3; text-wrap: balance; }
   html[lang="ka"] .item h2 { font-size: 18px; letter-spacing: .02em; }
-  .item p, .in { grid-column: 1 / -1; }
-  .item p { margin-top: 18px; font-size: 17px; line-height: 1.5; }
+  .box { grid-column: 1 / -1; padding: 17px 18px 16px; border: 1px solid var(--rim); border-radius: 18px; background: var(--glass); box-shadow: inset 0 1px 0 #ffffff24; }
+  .item p { font-size: 17px; line-height: 1.5; }
   .in { margin-top: 14px; }
   .in li { padding: 4px 0 4px 28px; font-size: 17px; } .in svg { top: 9px; width: 16px; height: 16px; }
   .ask { display: flex; max-width: 560px; margin-top: 8px; font-size: 17px; }
