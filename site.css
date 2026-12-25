@@ -318,8 +318,9 @@ html[lang="ka"] .index a { font-size: clamp(14px, 1.25vw, 18px); letter-spacing:
 @media (max-width: 899px) {
   #offer { padding-top: calc(var(--head) + 44px); padding-bottom: 56px; }
   .index { display: none; }
-  .item { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 14px 16px; padding-bottom: 38px; scroll-margin-top: 26px; }
+  .item { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 14px 16px; padding: 34px 0 40px; scroll-margin-top: -1px; }
   .item:first-child { padding-top: 28px; scroll-margin-top: 90px; }
+  .item + .item { border-top: 1px solid #ffffff2b; }
   .item .icon { width: 60px; height: 60px; margin: 0 0 0 -4px; stroke-width: 2.4; }
   .item h2 { max-width: none; font-size: 21px; line-height: 1.3; text-wrap: balance; }
   html[lang="ka"] .item h2 { font-size: 18px; letter-spacing: .02em; }
