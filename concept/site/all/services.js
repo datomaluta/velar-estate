@@ -19,7 +19,7 @@ const T = {
     },
     place: { streetAddress: 'ათონელის ქუჩა 18/22', addressLocality: 'თბილისი' },
     code: 'ქარ', address: 'ათონელის ქუჩა 18/22, 0108 თბილისი', hours: 'ღიაა 24 საათი', reviews: 'შეფასებები', revPrev: 'წინა შეფასება', revNext: 'შემდეგი შეფასება', allReviews: 'ყველა შეფასება Google-ზე', leave: 'დაგვიტოვეთ შეფასება', r1: '„ზაურთან ერთად ძველ თბილისში ბინა ვიყიდე. კარგი ვარიანტი შემომთავაზა, ჩემს ბიუჯეტში, და გარიგება ერთ კვირაში დავხურეთ. გირჩევთ.“', r2: '„თბილისში მცხოვრები უცხოელებისთვის სახლის ყიდვის ყველა ეტაპის მოგვარება ყოველთვის იოლი არ არის. ირაკლიმ ყოველი ნაბიჯი მოგვიგვარა: ბანკებთან კონტაქტი, ნოტარიუსი, სახლის ნახვა და ბევრი სხვა …“', r3: '„ბოლო ორი ბინა ამ სააგენტოს დახმარებით ვიქირავე და ყოველთვის შესანიშნავი გამოცდილება მქონდა. ნამდვილად გირჩევთ!“', r4: '„შესანიშნავი მომსახურება! ზაურის დახმარების გარეშე საცხოვრებელს ვერ ვიპოვიდი. სანდო და პატიოსანი, გულმოდგინე, შრომისმოყვარე, ინგლისურიც შესანიშნავი …“', r5: '„საუკეთესო მომსახურება, სანდო, სწრაფი და ხარისხიანი. მადლობა“', r6: '„… ინტუიციურად გრძნობს, რა გჭირდება, და ქაოსურ ბაზარზე ზუსტად ის ბინა იპოვა. ხელმოწერის შემდეგაც ზრუნავს, რომ ყველაფერი კარგად გქონდეს …“', r7: '„შესანიშნავი გამოცდილება! განსაკუთრებული მადლობა ირაკლის შრომისა და მხარდაჭერისთვის. იდეალური ადგილის პოვნაში დაგვეხმარა და მთელი პროცესი მარტივი და უსტრესო გახადა …“', r8: '„უცხოელი წყვილი ვართ, ახლახან გადმოვედით თბილისში. ოთხ სხვადასხვა აგენტთან ათზე მეტი ბინის ნახვის შემდეგ ძალიან გაგვიხარდა ზაურის გაცნობა. ზუსტად ის გვაპოვნინა, რასაც ვეძებდით …“', r9: '„სწრაფად და ზედმეტი თავის ტკივილის გარეშე მიპოვა იდეალური ბინა. ზუსტად ის იყო, რასაც ვეძებდი, და ფანტასტიკურ ადგილასაა. ნამდვილად გირჩევთ!“', services: 'სერვისები', about: 'ჩვენ შესახებ', team: 'ჩვენი გუნდი', faq: 'კითხვები', agency: 'უძრავი ქონების სააგენტო თბილისში', call: 'დაგვირეკეთ', contact: 'კონტაქტი', menu: 'მენიუ', close: 'დახურვა', nav: 'მთავარი მენიუ', lang: 'ენა', dark: 'მუქი რეჟიმი', light: 'ღია რეჟიმი', h1: 'უძრავი ქონების\nსააგენტო\nთბილისში', lead: 'ბინების, სახლებისა და საინვესტიციო ქონების ყიდვა, გაყიდვა და გაქირავება', write: 'მოგვწერეთ WhatsApp-ზე',
-    all: 'ყველა\nსერვისი', sales: 'ყიდვა, გაყიდვა,\nგაქირავება', salesText: 'ვეძებთ თქვენი პირობებით, გაჩვენებთ და გარიგებას ბოლომდე მივყვებით, ყიდულობთ, ყიდით თუ აქირავებთ.', sales1: 'ბინები', sales2: 'სახლები', sales3: 'კომერციული ფართები', sales4: 'გარიგების გაფორმება',
+    sales: 'ყიდვა, გაყიდვა,\nგაქირავება', salesText: 'ვეძებთ თქვენი პირობებით, გაჩვენებთ და გარიგებას ბოლომდე მივყვებით, ყიდულობთ, ყიდით თუ აქირავებთ.', sales1: 'ბინები', sales2: 'სახლები', sales3: 'კომერციული ფართები', sales4: 'გარიგების გაფორმება',
     renovation: 'რემონტი და\nინტერიერი', renovationText: 'ერთი გუნდი დიზაინიდან გასაღებამდე. სახლი მზადაა საცხოვრებლად ან გასაქირავებლად.', renovation1: 'სრული რემონტი', renovation2: 'შეკეთება', renovation3: 'ინტერიერის დიზაინი',
     management: 'ქონების\nმართვა', managementText: 'სანამ შორს ხართ, ბინას ჩვენ ვუვლით: ვპოულობთ მოიჯარეს, ვიღებთ ქირას და ვაგვარებთ, რაც გაფუჭდება.', management1: 'მოიჯარეები', management2: 'ქირა', management3: 'მოვლა და შეკეთება',
     legal: 'იურიდიული დახმარება', legalText: 'სანამ ხელს მოაწერთ, ვამოწმებთ, ვისია ქონება და რა ადევს. საბუთებს თქვენ ნაცვლად ვაგვარებთ.', legal1: 'საბუთების შემოწმება', legal2: 'ხელშეკრულებები', legal3: 'ქონების რეგისტრაცია', legal4: 'მინდობილობა',
@@ -36,7 +36,7 @@ const T = {
     },
     place: { streetAddress: 'Atoneli St 18/22', addressLocality: 'Tbilisi' },
     code: 'Eng', address: 'Atoneli St 18/22, 0108 Tbilisi', hours: 'Open 24 hours', reviews: 'Reviews', revPrev: 'Previous review', revNext: 'Next review', allReviews: 'All reviews on Google', leave: 'Leave us a review', r1: '“I worked with Zaur for purchasing apartment in Old Tbilisi. he offered good option, in my budget and we closed deal in a week. Recommended.”', r2: '“As expats in Tbilisi it\'s not always easy to organize all steps in buying a home in Tbilisi. Irakli organized every step for us, from contacts with banks, notary, visiting the house, and much more …”', r3: '“I’ve rented my last two apartments through this agency and have always had a great experience. Highly recommended!”', r4: '“Excellent service! I could NOT have found a place without Zaur\'s assistance. Trustworthy/Honest, diligent, hardworking, excellent English …”', r5: '“The best service: reliable, fast and high quality. Thank you”', r6: '“… he feels intuitevly what you need and was able to find the exact property in the chaotic market. He makes sure you are doing well even after you sign …”', r7: '“Great experience! Special thanks to Irakli for all the hard work and support. He helped us find the perfect location and made the whole process smooth and stress-free …”', r8: '“We’re an expat couple who recently moved to Tbilisi. After seeing 10+ flats with four different agents, we were so happy to come across Zaur. He helped us find exactly what we were looking for …”', r9: '“He found me the perfect apartment quickly and with no hassle. It matched exactly what I was looking for and is in a fantastic location. I can definitely recommend him!”', services: 'Services', about: 'About Us', team: 'Our Team', faq: 'Questions', agency: 'Real estate agency in Tbilisi', call: 'Call us', contact: 'Contact', menu: 'Menu', close: 'Close', nav: 'Main menu', lang: 'Language', dark: 'Dark mode', light: 'Light mode', h1: 'Real Estate\nAgency\nIn Tbilisi', lead: 'Buying, selling and renting apartments, homes and investment property', write: 'Message us on WhatsApp',
-    all: 'All\nServices', sales: 'Sales &\nRentals', salesText: 'We search to your terms, show you around and see the deal through to closing, whether you are buying, selling or renting.', sales1: 'Apartments', sales2: 'Houses', sales3: 'Commercial property', sales4: 'Closing the deal',
+    sales: 'Sales &\nRentals', salesText: 'We search to your terms, show you around and see the deal through to closing, whether you are buying, selling or renting.', sales1: 'Apartments', sales2: 'Houses', sales3: 'Commercial property', sales4: 'Closing the deal',
     renovation: 'Renovation &\nInterior Design', renovationText: 'One team from the design to the keys. The home is ready to live in or rent out.', renovation1: 'Full renovation', renovation2: 'Repairs', renovation3: 'Interior design',
     management: 'Property\nManagement', managementText: 'While you are away, we look after the apartment: we find tenants, collect the rent and fix what breaks.', management1: 'Tenants', management2: 'Rent', management3: 'Upkeep and repairs',
     legal: 'Legal Support', legalText: 'Before you sign, we check who owns the property and what is registered against it. We handle the paperwork for you.', legal1: 'Due diligence', legal2: 'Contracts', legal3: 'Property registration', legal4: 'Power of attorney',
@@ -53,7 +53,7 @@ const T = {
     },
     place: { streetAddress: 'ул. Атонели 18/22', addressLocality: 'Тбилиси' },
     code: 'Рус', address: 'ул. Атонели 18/22, 0108 Тбилиси', hours: 'Открыто круглосуточно', reviews: 'Отзывы', revPrev: 'Предыдущий отзыв', revNext: 'Следующий отзыв', allReviews: 'Все отзывы в Google', leave: 'Оставить отзыв', r1: '«Работали с Зауром над покупкой квартиры в Старом Тбилиси. Он предложил хороший вариант в рамках моего бюджета, и мы закрыли сделку за неделю. Рекомендую.»', r2: '«Экспатам в Тбилиси не всегда просто организовать все этапы покупки жилья. Ираклий организовал для нас каждый шаг: контакты с банками, нотариуса, осмотр дома и многое другое …»', r3: '«Две последние квартиры снимаю через это агентство, и опыт всегда был отличным. Очень рекомендую!»', r4: '«Отличный сервис! Без помощи Заура жильё найти бы НЕ удалось. Надёжный и честный, старательный, трудолюбивый, с отличным английским …»', r5: '«Лучшее обслуживание: надёжное, быстрое и качественное. Спасибо»', r6: '«… интуитивно чувствует, что вам нужно, и сумел найти именно тот вариант на хаотичном рынке. Он заботится, чтобы у вас всё было хорошо, даже после подписания …»', r7: '«Отличный опыт! Особая благодарность Ираклию за труд и поддержку. Он помог нам найти идеальное место и сделал весь процесс лёгким и спокойным …»', r8: '«Мы пара экспатов, недавно переехали в Тбилиси. Посмотрев больше 10 квартир с четырьмя разными агентами, мы были очень рады встретить Заура. Он помог нам найти именно то, что мы искали …»', r9: '«Он быстро и без хлопот нашёл мне идеальную квартиру. Она точно соответствует тому, что было нужно, и находится в прекрасном месте. Однозначно рекомендую!»', services: 'Услуги', about: 'О нас', team: 'Наша команда', faq: 'Вопросы', agency: 'Агентство недвижимости в Тбилиси', call: 'Позвонить', contact: 'Контакты', menu: 'Меню', close: 'Закрыть', nav: 'Главное меню', lang: 'Язык', dark: 'Тёмная тема', light: 'Светлая тема', h1: 'Агентство\nнедвижимости\nв Тбилиси', lead: 'Покупка, продажа и аренда квартир, домов и инвестиционной недвижимости', write: 'Написать в WhatsApp',
-    all: 'Все\nуслуги', sales: 'Продажа\nи аренда', salesText: 'Ищем по вашим условиям, показываем и ведём сделку до конца, покупаете вы, продаёте или сдаёте.', sales1: 'Квартиры', sales2: 'Дома', sales3: 'Коммерческая недвижимость', sales4: 'Оформление сделки',
+    sales: 'Продажа\nи аренда', salesText: 'Ищем по вашим условиям, показываем и ведём сделку до конца, покупаете вы, продаёте или сдаёте.', sales1: 'Квартиры', sales2: 'Дома', sales3: 'Коммерческая недвижимость', sales4: 'Оформление сделки',
     renovation: 'Ремонт\nи интерьер', renovationText: 'Одна команда от дизайна до ключей. Жильё готово для жизни или сдачи.', renovation1: 'Полный ремонт', renovation2: 'Текущий ремонт', renovation3: 'Дизайн интерьера',
     management: 'Управление\nнедвижимостью', managementText: 'Пока вас нет, о квартире заботимся мы: находим арендаторов, получаем оплату и чиним то, что сломалось.', management1: 'Арендаторы', management2: 'Арендная плата', management3: 'Уход и ремонт',
     legal: 'Юридическая поддержка', legalText: 'До подписания проверяем, кому принадлежит недвижимость и есть ли на ней обременения. Документы оформляем за вас.', legal1: 'Проверка документов', legal2: 'Договоры', legal3: 'Регистрация недвижимости', legal4: 'Доверенность',
@@ -308,7 +308,7 @@ const titles = (() => {
 })();
 ;
 /* ---------- what is drawn in lines ----------
-   The icons of the services and the outline of a card, for the main page (services.js) and the page of the services (offer.js).
+   The icons of the services, for the main page (services.js) and the page of the services (offer.js), and the outline of a card of the main page.
    A card is made of lines, so it comes in as a line: its outline is drawn from the corner by the icon, both ways round, then the icon and the name.
    After that the green detail of an icon moves once when it is asked to, without jumps: it leaves from where it stands and ends where it began. */
 const lines = (() => {
@@ -321,8 +321,7 @@ const lines = (() => {
     legal: (t, q) => t.fromTo(q('.do'), { strokeDasharray: '100 120', strokeDashoffset: 0 }, { strokeDashoffset: -102, duration: .32, ease: 'power1.in' }).fromTo(q('.do'), hidden, { strokeDashoffset: 0, duration: .95, ease: 'sine.inOut', immediateRender: false }, '+=.05'),
     residency: (t, q) => t.fromTo(q('.do path'), { strokeDasharray: '100 120', strokeDashoffset: 0 }, { strokeDashoffset: -102, duration: .36, ease: 'power1.in' }).to(q('.do circle'), { scale: 0, svgOrigin: '48 51', duration: .24, ease: 'power2.in' }, 0).fromTo(q('.do path'), hidden, { strokeDashoffset: 0, duration: .9, ease: 'sine.inOut', immediateRender: false }, .41).to(q('.do circle'), { scale: 1, duration: .32, ease: 'power2.out' }, 1.02),
     tax: (t, q) => t.to(q('.do'), { scaleX: .3, svgOrigin: '53 70', duration: .42, ease: 'power2.inOut' }).to(q('.do'), { scaleX: 1, duration: .5, ease: 'power2.inOut' }, '+=.22'),
-    invest: (t, q) => t.to(q('.floor'), { scaleY: 0, transformOrigin: '50% 100%', duration: .28, ease: 'power2.in' }).to(q('.hook'), { y: -6, duration: .3, ease: 'power2.inOut' }, 0).to(q('.hook'), { y: 0, duration: .7, ease: 'power2.inOut' }, .34).to(q('.floor'), { scaleY: 1, duration: .75, ease: 'power2.inOut' }, .36),
-    all: (t, q) => t.to(q('.knob svg'), { x: 5, duration: .26, ease: 'power2.out' }).to(q('.knob svg'), { x: 0, duration: .5, ease: 'power2.inOut' })
+    invest: (t, q) => t.to(q('.floor'), { scaleY: 0, transformOrigin: '50% 100%', duration: .28, ease: 'power2.in' }).to(q('.hook'), { y: -6, duration: .3, ease: 'power2.inOut' }, 0).to(q('.hook'), { y: 0, duration: .7, ease: 'power2.inOut' }, .34).to(q('.floor'), { scaleY: 1, duration: .75, ease: 'power2.inOut' }, .36)
   };
   const running = new Map();
   function move(card, at = 0) {
@@ -330,9 +329,9 @@ const lines = (() => {
     const t = gsap.timeline({ delay: at }); moves[card.dataset.k](t, gsap.utils.selector(card)); running.set(card, t);
   }
 
-  // the icon draws itself: first the white lines, then the green detail. The last card of the main page has none
+  // the icon draws itself: first the white lines, then the green detail
   function icon(t, card, at) {
-    const all = $$('.icon [pathLength]', card), floor = $('.floor', card); if (!all.length) return t;
+    const all = $$('.icon [pathLength]', card), floor = $('.floor', card);
     t.fromTo(all.filter(l => !l.matches('.go')), hidden, { strokeDashoffset: 0, duration: 1, ease: 'sine.inOut' }, at)
       .fromTo(all.filter(l => l.matches('.go')), hidden, { strokeDashoffset: 0, duration: .65, ease: 'sine.inOut' }, at + .65);
     if (floor) t.fromTo(floor, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none' }, at + .75);
@@ -345,7 +344,7 @@ const lines = (() => {
     frame.setAttribute('class', 'frame'); frame.setAttribute('aria-hidden', 'true');
     for (const [k, v] of Object.entries({ pathLength: 100, width: '100%', height: '100%', rx: 17.5 })) rect.setAttribute(k, v);
     frame.append(rect); card.append(frame); card.style.setProperty('--at', at + 's'); card.classList.replace('waiting', 'entering');
-    const name = $('.name', card), rest = $$('.plus, .chev, .knob, .inside', card), way = { v: 0 };
+    const name = $('.name', card), rest = $$('.knob', card), way = { v: 0 };
     const trace = () => { rect.style.strokeDasharray = way.v > 99.8 ? 'none' : `${way.v} ${100 - way.v}`; rect.style.strokeDashoffset = way.v / 2; };
     trace();
     icon(gsap.timeline({ delay: at, onComplete() {
@@ -373,14 +372,13 @@ const lines = (() => {
 ;
 /* ---------- the page of the services ----------
    Wide screens: the list of names stays on the left, the services pass on the right, a green mark stands by the one being read.
-   Phones: glass cards that fold, one open at a time. A card of the main page leads to its own service here (/ka/services/#legal). */
+   Phones: only the services, one after another, all open. A card of the main page leads to its own service here (/ka/services/#legal). */
 (() => {
   const list = $('.offer-list'), items = $$('.item', list), index = $('.index'), links = $$('a', index), here = $('.here', index), small = matchMedia('(max-width: 899px)');
   const asked = items.find(i => '#' + i.id === location.hash);
 
-  /* on screen for the first time. Wide: the icon is drawn, the name and the sentence come like the titles, then each line is ticked off */
+  /* on screen for the first time: the icon is drawn, the name and the sentence come like the titles, then each line is ticked off */
   function enter(item, at) {
-    if (small.matches) return lines.enter(item, at);
     item.classList.replace('waiting', 'drawing');
     const ticks = $$('.in path', item), rows = $$('.in li', item);
     lines.icon(gsap.timeline({ delay: at, onComplete() { gsap.set([...ticks, ...rows, ...$$('.icon *', item)], { clearProps: 'all' }); item.classList.remove('drawing'); } }), item, 0)
@@ -410,41 +408,12 @@ const lines = (() => {
   new ResizeObserver(() => mark(true)).observe(index);
   items.forEach(i => i.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !small.matches) lines.move(i); }));
 
-  /* phones: one card open at a time */
-  let open = null;
-  const top = card => $('h2', card);
-  function set(card, on) { card.classList.toggle('open', on); top(card).setAttribute('aria-expanded', on); }
-  function toggle(card) {
-    const was = open, closing = was === card;
-    if (was) {
-      // the open card above folds up, so this one will rise: if it would end under the header, the page goes with it
-      const lost = !closing && items.indexOf(was) < items.indexOf(card) ? was.offsetHeight - card.offsetHeight : 0;
-      const end = card.getBoundingClientRect().top - lost - head.offsetHeight - 12;
-      if (end < 0) scrollBy({ top: end, behavior: calm.matches ? 'auto' : 'smooth' });
-      set(was, false);
-    }
-    open = closing ? null : card;
-    if (open) { set(card, true); lines.move(card, .22); }
-  }
-  function fit() {
-    list.classList.add('still'); list.classList.toggle('fold', small.matches);
-    items.forEach(card => {
-      const h = top(card);
-      if (small.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; set(card, card === open); }
-      else ['role', 'tabindex', 'aria-expanded'].forEach(a => h.removeAttribute(a));
-    });
-    list.offsetWidth; list.classList.remove('still'); track(); mark(true);
-  }
-  list.addEventListener('click', e => { const card = e.target.closest('.item'); if (small.matches && card && (card !== open || e.target.closest('h2') || !getSelection().toString())) toggle(card); });
-  list.addEventListener('keydown', e => { if (small.matches && e.target.matches('h2') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(e.target.closest('.item')); } });
-
   /* start */
   // screen readers get the ordinary letters, not Mtavruli
-  const label = () => { items.forEach(i => top(i).setAttribute('aria-label', T[lang][i.id].replace('\n', ' '))); mark(true); };
-  open = asked || items[0]; held = asked || null;
-  small.addEventListener('change', fit); document.addEventListener('velar:lang', () => { label(); titles.again(); });
-  fit(); label();
+  const label = () => { items.forEach(i => $('h2', i).setAttribute('aria-label', T[lang][i.id].replace('\n', ' '))); mark(true); };
+  held = asked || null;
+  small.addEventListener('change', () => { track(); mark(true); }); document.addEventListener('velar:lang', () => { label(); titles.again(); });
+  track(); label();
   const arrive = () => { if (asked && held === asked) asked.scrollIntoView({ behavior: 'instant' }); };
-  arrive(); // the cards have folded since the browser went to the address
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => { arrive(); titles.start(); lines.watch(items, enter); if (!calm.matches && index.offsetWidth) titles.dawn(index, 1.1, .25); root.classList.remove('intro'); });
 })();

@@ -1,5 +1,5 @@
 /* ---------- what is drawn in lines ----------
-   The icons of the services and the outline of a card, for the main page (services.js) and the page of the services (offer.js).
+   The icons of the services, for the main page (services.js) and the page of the services (offer.js), and the outline of a card of the main page.
    A card is made of lines, so it comes in as a line: its outline is drawn from the corner by the icon, both ways round, then the icon and the name.
    After that the green detail of an icon moves once when it is asked to, without jumps: it leaves from where it stands and ends where it began. */
 const lines = (() => {
@@ -12,8 +12,7 @@ const lines = (() => {
     legal: (t, q) => t.fromTo(q('.do'), { strokeDasharray: '100 120', strokeDashoffset: 0 }, { strokeDashoffset: -102, duration: .32, ease: 'power1.in' }).fromTo(q('.do'), hidden, { strokeDashoffset: 0, duration: .95, ease: 'sine.inOut', immediateRender: false }, '+=.05'),
     residency: (t, q) => t.fromTo(q('.do path'), { strokeDasharray: '100 120', strokeDashoffset: 0 }, { strokeDashoffset: -102, duration: .36, ease: 'power1.in' }).to(q('.do circle'), { scale: 0, svgOrigin: '48 51', duration: .24, ease: 'power2.in' }, 0).fromTo(q('.do path'), hidden, { strokeDashoffset: 0, duration: .9, ease: 'sine.inOut', immediateRender: false }, .41).to(q('.do circle'), { scale: 1, duration: .32, ease: 'power2.out' }, 1.02),
     tax: (t, q) => t.to(q('.do'), { scaleX: .3, svgOrigin: '53 70', duration: .42, ease: 'power2.inOut' }).to(q('.do'), { scaleX: 1, duration: .5, ease: 'power2.inOut' }, '+=.22'),
-    invest: (t, q) => t.to(q('.floor'), { scaleY: 0, transformOrigin: '50% 100%', duration: .28, ease: 'power2.in' }).to(q('.hook'), { y: -6, duration: .3, ease: 'power2.inOut' }, 0).to(q('.hook'), { y: 0, duration: .7, ease: 'power2.inOut' }, .34).to(q('.floor'), { scaleY: 1, duration: .75, ease: 'power2.inOut' }, .36),
-    all: (t, q) => t.to(q('.knob svg'), { x: 5, duration: .26, ease: 'power2.out' }).to(q('.knob svg'), { x: 0, duration: .5, ease: 'power2.inOut' })
+    invest: (t, q) => t.to(q('.floor'), { scaleY: 0, transformOrigin: '50% 100%', duration: .28, ease: 'power2.in' }).to(q('.hook'), { y: -6, duration: .3, ease: 'power2.inOut' }, 0).to(q('.hook'), { y: 0, duration: .7, ease: 'power2.inOut' }, .34).to(q('.floor'), { scaleY: 1, duration: .75, ease: 'power2.inOut' }, .36)
   };
   const running = new Map();
   function move(card, at = 0) {
@@ -21,9 +20,9 @@ const lines = (() => {
     const t = gsap.timeline({ delay: at }); moves[card.dataset.k](t, gsap.utils.selector(card)); running.set(card, t);
   }
 
-  // the icon draws itself: first the white lines, then the green detail. The last card of the main page has none
+  // the icon draws itself: first the white lines, then the green detail
   function icon(t, card, at) {
-    const all = $$('.icon [pathLength]', card), floor = $('.floor', card); if (!all.length) return t;
+    const all = $$('.icon [pathLength]', card), floor = $('.floor', card);
     t.fromTo(all.filter(l => !l.matches('.go')), hidden, { strokeDashoffset: 0, duration: 1, ease: 'sine.inOut' }, at)
       .fromTo(all.filter(l => l.matches('.go')), hidden, { strokeDashoffset: 0, duration: .65, ease: 'sine.inOut' }, at + .65);
     if (floor) t.fromTo(floor, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none' }, at + .75);
@@ -36,7 +35,7 @@ const lines = (() => {
     frame.setAttribute('class', 'frame'); frame.setAttribute('aria-hidden', 'true');
     for (const [k, v] of Object.entries({ pathLength: 100, width: '100%', height: '100%', rx: 17.5 })) rect.setAttribute(k, v);
     frame.append(rect); card.append(frame); card.style.setProperty('--at', at + 's'); card.classList.replace('waiting', 'entering');
-    const name = $('.name', card), rest = $$('.plus, .chev, .knob, .inside', card), way = { v: 0 };
+    const name = $('.name', card), rest = $$('.knob', card), way = { v: 0 };
     const trace = () => { rect.style.strokeDasharray = way.v > 99.8 ? 'none' : `${way.v} ${100 - way.v}`; rect.style.strokeDashoffset = way.v / 2; };
     trace();
     icon(gsap.timeline({ delay: at, onComplete() {
