@@ -3,34 +3,37 @@
    the arrow flies off, the message leaves upwards. One quick round, then a new one now and then.
    It is one plain link: nothing can be typed, and nothing is passed on to WhatsApp (user, 2026-12-24). */
 (() => {
-  // the greeting, then plain sentences and ones with a district by turns; two about the same thing never follow each other
+  // the greeting, then what people write about (list by the user, 2026-12-27)
   const SAY = {
-    ka: ['გამარჯობა', 'ბინის ყიდვა მინდა', 'ისანში ბინას ვყიდი', 'ბინის გაქირავება მინდა', 'ვაკეში ბინას ვეძებ', 'ინვესტიცია მაინტერესებს', 'ვერაზე ბინას ვაქირავებ', 'ბინის გაყიდვა მინდა', 'სად ჯობია ინვესტიცია?'],
-    en: ['Hello', "I'd like to buy a flat", 'selling a flat in Isani', "I'd like to rent out my flat", 'looking for a flat in Vake', "I'm interested in investing", 'renting out a flat in Vera', "I'd like to sell my flat", 'where should I invest?'],
-    ru: ['Здравствуйте', 'хочу купить квартиру', 'продаю квартиру в Исани', 'хочу сдать квартиру', 'ищу квартиру в Ваке', 'интересуют инвестиции', 'сдаю квартиру на Вере', 'хочу продать квартиру', 'куда лучше инвестировать?']
+    ka: ['გამარჯობა', 'ბინის ყიდვა მინდა', 'ბინის გაქირავება მინდა', 'დაინტერესებული ვარ ინვესტირებით', 'ბინის გაყიდვა მინდა', 'კონსულტაციის გავლა მინდა თქვენთან'],
+    en: ['Hello', "I'd like to buy a flat", "I'd like to rent out my flat", "I'm interested in investing", "I'd like to sell my flat", "I'd like to book a consultation"],
+    ru: ['Здравствуйте', 'хочу купить квартиру', 'хочу сдать квартиру', 'интересуют инвестиции', 'хочу продать квартиру', 'хочу записаться на консультацию']
   };
-  const link = $('.wa'), ghost = $('.ghost', link), shown = $('b', ghost), button = $('.send', link), arrow = $('.fly', link);
-  let i = 1, turn = [1], long = true, timer = 0, ready = false, count = 0, sending = null;
+  const link = $('.wa'), ghost = $('.ghost', link), shown = $('b', ghost), caret = $('i', ghost), button = $('.send', link), arrow = $('.fly', link);
+  let i = 1, long = true, timer = 0, ready = false, count = 0, sending = null;
 
   const upper = s => lang === 'ka' ? s : s[0].toUpperCase() + s.slice(1); // Georgian has no capital at the start of a sentence
   const full = k => `${SAY[lang][0]}, ${SAY[lang][k]}`;
   const text = k => long ? full(k) : upper(SAY[lang][k]);
   const wait = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 
-  // the greeting is shown only where every example fits with it; an example too long for a narrow phone is left out
+  // the greeting is shown where most of the examples fit with it
   function fit() {
-    const was = shown.textContent, all = SAY[lang].map((_, k) => k).slice(1);
-    const fits = k => { shown.textContent = text(k); return shown.offsetWidth + 6 <= ghost.clientWidth; };
-    long = true; long = all.every(fits);
-    turn = all.filter(fits); if (!turn.length) turn = [1];
-    if (!turn.includes(i)) i = turn[0];
+    const was = shown.textContent, all = SAY[lang].slice(1);
+    long = all.filter((_, k) => { shown.textContent = full(k + 1); return shown.offsetWidth + 6 <= ghost.clientWidth; }).length > all.length / 2;
     shown.textContent = was;
   }
-  function rest() { clearTimeout(timer); sending?.kill(); sending = null; gsap.set(shown, { clearProps: 'all' }); shown.textContent = text(i); link.classList.remove('typing'); }
+  // a line longer than the field moves to the left under the cursor, as in a real one
+  function put(s) {
+    shown.textContent = s;
+    const x = Math.min(0, ghost.clientWidth - 6 - shown.offsetWidth);
+    gsap.set([shown, caret], { x }); ghost.classList.toggle('over', x < 0);
+  }
+  function rest() { clearTimeout(timer); sending?.kill(); sending = null; gsap.set(shown, { clearProps: 'all' }); put(text(i)); link.classList.remove('typing'); }
   function type(n) {
-    const s = text(i); shown.textContent = s.slice(0, n);
+    const s = text(i); put(s.slice(0, n));
     if (n < s.length) return wait(() => type(n + 1), s[n] === ' ' ? 90 : 34 + (n * 7) % 5 * 9); // uneven, like a hand
-    wait(() => { link.classList.remove('typing'); wait(send, count < 4 ? 500 : 5500); }, 900);
+    wait(() => { link.classList.remove('typing'); wait(send, count < 5 || ghost.classList.contains('over') ? 500 : 5500); }, 900); // a line that is cut never stays for long
   }
   // the arrow leaves through the right edge of the button and the next one comes in from the left
   function fly() {
@@ -44,13 +47,13 @@
     sending = gsap.timeline({ onComplete: next }).to(shown, { y: -34, duration: .34, ease: 'power2.in' }, .1).to(shown, { opacity: 0, duration: .16, ease: 'none' }, .28);
   }
   function next() {
-    sending = null; shown.textContent = ''; gsap.set(shown, { clearProps: 'all' }); link.classList.add('typing');
-    i = turn[(turn.indexOf(i) + 1) % turn.length]; count++; wait(() => type(1), 420);
+    sending = null; gsap.set(shown, { clearProps: 'all' }); put(''); link.classList.add('typing');
+    i = i % (SAY[lang].length - 1) + 1; count++; wait(() => type(1), 420);
   }
   function start() {
-    fit(); i = turn[0]; count = 0;
+    fit(); i = 1; count = 0;
     if (calm.matches) return rest();
-    rest(); link.classList.add('typing'); shown.textContent = ''; wait(() => type(1), 250);
+    rest(); link.classList.add('typing'); put(''); wait(() => type(1), 250);
   }
 
   link.addEventListener('click', fly);

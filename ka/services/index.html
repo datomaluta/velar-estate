@@ -176,6 +176,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .wa:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .wa svg { display: block; flex: none; width: 26px; height: 26px; fill: #25d366; }
 .ghost { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; font-size: 16px; white-space: pre; overflow: hidden; pointer-events: none; }
+.ghost.over { -webkit-mask: linear-gradient(90deg, #0000, #000 26px); mask: linear-gradient(90deg, #0000, #000 26px); }
 .ghost b { font-weight: 400; }
 .ghost i { width: 2px; height: 19px; margin-left: 2px; background: #25d366; opacity: 0; }
 .typing .ghost i { opacity: 1; }
@@ -186,16 +187,16 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 @media (hover: hover) and (pointer: fine) { .send svg { transition: transform .2s var(--out); } .wa:hover { border-color: #25d366; } .wa:hover .send svg { transform: translateX(3px); } }
 .foot { position: relative; display: flex; align-items: center; gap: 34px; margin: 0 var(--pad); padding: 26px 0 28px; border-top: 1px solid #ffffff1f; }
 .foot small { font-size: 14px; color: var(--mute); }
-.soc { display: flex; gap: 10px; margin-left: auto; }
+.soc { margin-left: auto; }
 .soc a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff14; transition: transform .16s var(--out), background-color .25s, border-color .25s; -webkit-tap-highlight-color: transparent; }
-.soc svg { width: 20px; height: 20px; fill: currentColor; } .soc .line { fill: none; stroke: currentColor; stroke-width: 1.7; } .soc .tt { width: 17px; height: 17px; }
+.soc svg { width: 20px; height: 20px; fill: currentColor; }
 .soc a[href]:active { transform: scale(.92); background: #ffffff33; }
 .soc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .soc a[href]:hover { border-color: #ffffff66; background: #ffffff26; } }
 .foot .logo, .foot small { white-space: nowrap; }
-@media (max-width: 599px) { .foot { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; } .foot small { grid-row: 2; line-height: 1.3; } .soc { grid-area: 1 / 2 / 3; } } 
+@media (max-width: 599px) { .foot { gap: 18px; } }
 @media (max-width: 899px) { .foot { padding: 20px 0 22px; } .foot small { font-size: 13px; } }
-@media (max-width: 359px) { .foot { padding-bottom: 24px; } .soc { gap: 6px; } .soc a { width: 42px; height: 42px; } }
+@media (max-width: 359px) { .foot { padding-bottom: 24px; } }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
 .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } 
 }
@@ -305,16 +306,16 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .story { margin-top: 22px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; text-wrap: pretty; color: var(--mute); } 
 .story.waiting { opacity: 0; }
 .story + h3 { margin-top: 58px !important; }
-.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 1.8vw, 26px); margin-top: 26px; list-style: none; }
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 1.8vw, 26px); margin-top: 26px; list-style: none; }
 .person { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: 22px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim), inset 0 1px 0 #ffffff24; } 
 .person.waiting { opacity: 0; }
-.pic { flex: none; min-height: 0; aspect-ratio: 1; }
+.pic { flex: none; min-height: 0; aspect-ratio: 1.12; }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; }
-.person div { padding: 18px 18px 22px; }
+.person div { flex: 1; display: flex; flex-direction: column; padding: 18px 18px 22px; }
 .person h4 { font-weight: 600; font-size: 19px; line-height: 1.3; } html[lang="ka"] .person h4 { font-size: 17.5px; letter-spacing: .01em; }
 .person p { font-size: 15px; line-height: 1.4; color: var(--mute); } 
 .person .area { margin-top: 6px; }
-.person .founder { margin-top: 12px; font-size: 14px; } 
+.person .founder { margin-top: auto; padding-top: 12px; font-size: 14px; } 
 @media (hover: hover) and (min-width: 900px) {
 .person[data-in] { transition: opacity .5s ease .1s; } 
 .people:has(.person[data-in]:hover) .person[data-in]:not(:hover) { opacity: .45; transition-delay: 0s; }
@@ -323,8 +324,7 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .person[data-in]:hover img { transform: scale(1.05); }
 .person[data-in]:hover div { transform: translateY(10px); }
 }
-@media (min-width: 1200px) and (max-width: 1399px) { .person div { padding: 16px 15px 21px; } html[lang="ka"] .person h4 { font-size: 16.5px; letter-spacing: 0; } .person p { font-size: 14.5px; } }
-@media (max-width: 1199px) { .people { grid-template-columns: 1fr 1fr; } .pic { aspect-ratio: 1.2; } }
+@media (max-width: 1099px) { .pic { aspect-ratio: 1; } }
 @media (max-width: 899px) {
 #about { padding-top: 56px; padding-bottom: 72px; }
 #about h3 { margin-top: 28px; font-size: 18px; } html[lang="ka"] #about h3 { font-size: 16.5px; }
@@ -447,7 +447,7 @@ html { scroll-behavior: auto; }
 <script>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
 </script>
-<script defer src="../../all/services.js?v=316038ff"></script>
+<script defer src="../../all/services.js?v=a372be85"></script>
 </head>
 <body>
 
@@ -499,15 +499,15 @@ html { scroll-behavior: auto; }
         <i class="here"></i>
         <a href="#sales"><span data-t="sales" data-title>ᲧᲘᲓᲕᲐ, ᲒᲐᲧᲘᲓᲕᲐ,
 ᲒᲐᲥᲘᲠᲐᲕᲔᲑᲐ</span></a>
-        <a href="#renovation"><span data-t="renovation" data-title>ᲠᲔᲛᲝᲜᲢᲘ ᲓᲐ
-ᲘᲜᲢᲔᲠᲘᲔᲠᲘ</span></a>
-        <a href="#management"><span data-t="management" data-title>ᲥᲝᲜᲔᲑᲘᲡ
-ᲛᲐᲠᲗᲕᲐ</span></a>
-        <a href="#legal"><span data-t="legal" data-title>ᲘᲣᲠᲘᲓᲘᲣᲚᲘ ᲓᲐᲮᲛᲐᲠᲔᲑᲐ</span></a>
-        <a href="#residency"><span data-t="residency" data-title>ᲑᲘᲜᲐᲓᲠᲝᲑᲐ ᲓᲐ
-ᲒᲐᲓᲛᲝᲡᲕᲚᲐ</span></a>
-        <a href="#tax"><span data-t="tax" data-title>ᲒᲐᲓᲐᲡᲐᲮᲐᲓᲔᲑᲘ ᲓᲐ ᲑᲘᲖᲜᲔᲡᲘ</span></a>
         <a href="#invest"><span data-t="invest" data-title>ᲘᲜᲕᲔᲡᲢᲘᲪᲘᲐ</span></a>
+        <a href="#management"><span data-t="management" data-title>ᲥᲝᲜᲔᲑᲘᲡ
+ᲛᲔᲜᲔᲯᲛᲔᲜᲢᲘ</span></a>
+        <a href="#residency"><span data-t="residency" data-title>ᲑᲘᲜᲐᲓᲠᲝᲑᲐ ᲓᲐ
+ᲠᲔᲚᲝᲙᲐᲪᲘᲐ</span></a>
+        <a href="#legal"><span data-t="legal" data-title>ᲘᲣᲠᲘᲓᲘᲣᲚᲘ ᲓᲐᲮᲛᲐᲠᲔᲑᲐ</span></a>
+        <a href="#tax"><span data-t="tax" data-title>ᲑᲘᲖᲜᲔᲡᲘᲡᲐ ᲓᲐ ᲡᲐᲒᲐᲓᲐᲡᲐᲮᲐᲓᲝ ᲛᲝᲛᲡᲐᲮᲣᲠᲔᲑᲐ</span></a>
+        <a href="#renovation"><span data-t="renovation" data-title>ᲠᲔᲛᲝᲜᲢᲘ ᲓᲐ
+ᲘᲜᲢᲔᲠᲘᲔᲠᲘᲡ ᲓᲘᲖᲐᲘᲜᲘ</span></a>
       </nav>
       <div>
       <ul class="offer-list">
@@ -516,38 +516,52 @@ html { scroll-behavior: auto; }
           <h2><span class="name" data-t="sales" data-title>ᲧᲘᲓᲕᲐ, ᲒᲐᲧᲘᲓᲕᲐ,
 ᲒᲐᲥᲘᲠᲐᲕᲔᲑᲐ</span></h2>
           <div class="box">
-            <p data-t="salesText">ვეძებთ თქვენი პირობებით, გაჩვენებთ და გარიგებას ბოლომდე მივყვებით, ყიდულობთ, ყიდით თუ აქირავებთ.</p>
+            <p data-t="salesText">ყიდით, აქირავებთ, ყიდულობთ თუ ქირაობთ, ვიწყებთ კონსულტაციით და გარიგებას ბოლომდე მივყვებით.</p>
             <ul class="in">
               <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="sales1">ბინები</span></li>
               <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="sales2">სახლები</span></li>
               <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="sales3">კომერციული ფართები</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="sales4">გარიგების გაფორმება</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="sales4">მიწები</span></li>
             </ul>
           </div>
         </li>
-        <li class="item" id="renovation" data-k="renovation">
-          <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><g class="do"><rect pathLength="100" x="14" y="16" width="54" height="20" rx="5"/><path pathLength="100" d="M68 26h12v20H50v11"/><rect pathLength="100" x="45" y="57" width="10" height="26" rx="4"/></g><path pathLength="100" class="go" d="M20 45v24"/><path pathLength="100" class="go" d="M28 45v34"/><path pathLength="100" class="go" d="M36 45v14"/></svg>
-          <h2><span class="name" data-t="renovation" data-title>ᲠᲔᲛᲝᲜᲢᲘ ᲓᲐ
-ᲘᲜᲢᲔᲠᲘᲔᲠᲘ</span></h2>
+        <li class="item" id="invest" data-k="invest">
+          <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="100" d="M14 83V52h30v31"/><path pathLength="100" d="M14 62.500h30M14 73h30"/><path pathLength="100" d="M8 83h80"/><path pathLength="100" d="M66 83V14M54 26h34M66 14 54 26M66 14l22 12"/><g class="hook"><path pathLength="100" d="M80 26v13"/><path pathLength="100" class="go" d="M74 39h12v8H74z"/></g><path class="go floor" d="M14 52V31h30v21"/></svg>
+          <h2><span class="name" data-t="invest" data-title>ᲘᲜᲕᲔᲡᲢᲘᲪᲘᲐ</span></h2>
           <div class="box">
-            <p data-t="renovationText">ერთი გუნდი დიზაინიდან გასაღებამდე. სახლი მზადაა საცხოვრებლად ან გასაქირავებლად.</p>
+            <p data-t="investText">უძრავი ქონება ძალიან დეტალიზებული სფეროა. ინვესტირების მრავალი გზა არსებობს, ამიტომ თქვენი გეგმის, საჭიროებისა და ფინანსური შესაძლებლობების მიხედვით ვირჩევთ იმას, რომელიც თქვენ ყველაზე მეტად შეგეფერებათ.</p>
             <ul class="in">
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="renovation1">სრული რემონტი</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="renovation2">შეკეთება</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="renovation3">ინტერიერის დიზაინი</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest1">მშენებარე ქონება</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest2">გასაქირავებელი ქონება</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest3">კომერციული ფართები</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest4">მიწები</span></li>
             </ul>
           </div>
         </li>
         <li class="item" id="management" data-k="management">
           <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="100" d="M20 74V12h56v62"/><path pathLength="100" d="M48 12v24M20 40h15M61 40h15"/><path pathLength="100" d="M11 74h74"/><path pathLength="100" d="M37 57h22l-3.500 17h-15z"/><g class="do"><path pathLength="100" class="go" d="M48 57V36"/><path pathLength="100" class="go leaf" d="M48 50c-11 0-15-7-15-16 10 0 15 6 15 16z"/><path pathLength="100" class="go leaf" d="M48 42c0-9 6-15 16-15 0 9-6 15-16 15z"/></g></svg>
           <h2><span class="name" data-t="management" data-title>ᲥᲝᲜᲔᲑᲘᲡ
-ᲛᲐᲠᲗᲕᲐ</span></h2>
+ᲛᲔᲜᲔᲯᲛᲔᲜᲢᲘ</span></h2>
           <div class="box">
-            <p data-t="managementText">სანამ შორს ხართ, ბინას ჩვენ ვუვლით: ვპოულობთ მოიჯარეს, ვიღებთ ქირას და ვაგვარებთ, რაც გაფუჭდება.</p>
+            <p data-t="managementText">შეიძლება თბილისში ცხოვრობთ და რამდენიმე ქონების მართვისთვის ვერ იცლით, ან საზღვარგარეთ ხართ და საქართველოში საერთოდ არ ჩამოდიხართ. ორივე შემთხვევაში თქვენ მხოლოდ ქირას იღებთ, დანარჩენს ჩვენ ვაკეთებთ: მოიჯარის შერჩევიდან ქონების მოვლის ჩათვლით.</p>
             <ul class="in">
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management1">მოიჯარეები</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management2">ქირა</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management3">მოვლა და შეკეთება</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management1">მოიჯარის შერჩევა</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management2">ქირავნობის ხელშეკრულება</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management3">ქირის მიღება</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="management4">მოვლა და შეკეთება</span></li>
+            </ul>
+          </div>
+        </li>
+        <li class="item" id="residency" data-k="residency">
+          <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><rect pathLength="100" x="14" y="30" width="68" height="50" rx="7"/><path pathLength="100" d="M36 30v-9a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v9"/><path pathLength="100" d="M27 30v50M69 30v50"/><g class="do"><path pathLength="100" class="go" d="M48 68c-7-8-10-12-10-17a10 10 0 0 1 20 0c0 5-3 9-10 17z"/><circle pathLength="100" class="go" cx="48" cy="51" r="2.500"/></g></svg>
+          <h2><span class="name" data-t="residency" data-title>ᲑᲘᲜᲐᲓᲠᲝᲑᲐ ᲓᲐ
+ᲠᲔᲚᲝᲙᲐᲪᲘᲐ</span></h2>
+          <div class="box">
+            <p data-t="residencyText">შეიძლება საქართველოში სამუშაოდ გადმოდიხართ, ოჯახთან ერთად ჩამოდიხართ, ან აქ ქონება იყიდეთ და დარჩენა გინდათ. ყველა შემთხვევაში გვერდით ვართ: საბანკო ანგარიშის გახსნიდან ბინადრობის ნებართვის ჩათვლით.</p>
+            <ul class="in">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency1">საბანკო ანგარიში</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency2">საბუთების თარგმნა</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency3">ბინადრობის ნებართვა</span></li>
             </ul>
           </div>
         </li>
@@ -555,7 +569,7 @@ html { scroll-behavior: auto; }
           <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="100" d="M24 10h34l15 15v60H24z"/><path pathLength="100" d="M58 10v15h15"/><path pathLength="100" d="M34 38h28M34 48h28"/><path pathLength="100" class="go do" d="M33 70c3-10 9-12 9-5s4 5 7 0 5-3 6 0 4 2 9-1"/></svg>
           <h2><span class="name" data-t="legal" data-title>ᲘᲣᲠᲘᲓᲘᲣᲚᲘ ᲓᲐᲮᲛᲐᲠᲔᲑᲐ</span></h2>
           <div class="box">
-            <p data-t="legalText">სანამ ხელს მოაწერთ, ვამოწმებთ, ვისია ქონება და რა ადევს. საბუთებს თქვენ ნაცვლად ვაგვარებთ.</p>
+            <p data-t="legalText">იურისტის ცალკე ძებნა არ დაგჭირდებათ. ყველაფერს, რაც უძრავ ქონებას ეხება, ჩვენი ადვოკატები აგვარებენ.</p>
             <ul class="in">
               <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="legal1">საბუთების შემოწმება</span></li>
               <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="legal2">ხელშეკრულებები</span></li>
@@ -564,42 +578,28 @@ html { scroll-behavior: auto; }
             </ul>
           </div>
         </li>
-        <li class="item" id="residency" data-k="residency">
-          <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><rect pathLength="100" x="14" y="30" width="68" height="50" rx="7"/><path pathLength="100" d="M36 30v-9a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v9"/><path pathLength="100" d="M27 30v50M69 30v50"/><g class="do"><path pathLength="100" class="go" d="M48 68c-7-8-10-12-10-17a10 10 0 0 1 20 0c0 5-3 9-10 17z"/><circle pathLength="100" class="go" cx="48" cy="51" r="2.500"/></g></svg>
-          <h2><span class="name" data-t="residency" data-title>ᲑᲘᲜᲐᲓᲠᲝᲑᲐ ᲓᲐ
-ᲒᲐᲓᲛᲝᲡᲕᲚᲐ</span></h2>
-          <div class="box">
-            <p data-t="residencyText">ნებართვიდან პირველ საბანკო ანგარიშამდე, რომ საქართველოში მოწყობა მარტო არ მოგიწიოთ.</p>
-            <ul class="in">
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency1">ბინადრობის ნებართვა</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency2">საბუთების თარგმნა</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency3">საბანკო ანგარიში</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="residency4">მოწყობა</span></li>
-            </ul>
-          </div>
-        </li>
         <li class="item" id="tax" data-k="tax">
           <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="100" d="M20 47v35h56V47"/><path pathLength="100" d="M22 18h52l8 20H14z"/><path pathLength="100" d="M14 38a8.500 8.500 0 0 0 17 0 8.500 8.500 0 0 0 17 0 8.500 8.500 0 0 0 17 0 8.500 8.500 0 0 0 17 0"/><path pathLength="100" d="M28 58h16v13H28z"/><g class="do"><path pathLength="100" class="go" d="M53 82V58h15v24"/><path pathLength="100" class="go" d="M63.500 70v2"/></g></svg>
-          <h2><span class="name" data-t="tax" data-title>ᲒᲐᲓᲐᲡᲐᲮᲐᲓᲔᲑᲘ ᲓᲐ ᲑᲘᲖᲜᲔᲡᲘ</span></h2>
+          <h2><span class="name" data-t="tax" data-title>ᲑᲘᲖᲜᲔᲡᲘᲡᲐ ᲓᲐ ᲡᲐᲒᲐᲓᲐᲡᲐᲮᲐᲓᲝ ᲛᲝᲛᲡᲐᲮᲣᲠᲔᲑᲐ</span></h2>
           <div class="box">
-            <p data-t="taxText">კომპანიის რეგისტრაცია, სტატუსი და ბუღალტერია ერთ ადგილას.</p>
+            <p data-t="taxText">შეიძლება საქართველოში ახალ კომპანიას ხსნით, ან უკვე მუშაობთ და საგადასახადო სტატუსი გაქვთ გასარკვევი. საბუთებსა და ბუღალტერიას ჩვენ მივხედავთ.</p>
             <ul class="in">
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax1">საგადასახადო რეზიდენტობა</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax2">მცირე ბიზნესის 1%-იანი სტატუსი</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax3">კომპანიის რეგისტრაცია</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax4">ბუღალტერია</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax1">ბიზნესის რეგისტრაცია</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax2">საგადასახადო კონსულტაცია</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax3">ბუღალტერია</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="tax4">დეკლარაციები და ანგარიშგება</span></li>
             </ul>
           </div>
         </li>
-        <li class="item" id="invest" data-k="invest">
-          <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><path pathLength="100" d="M14 83V52h30v31"/><path pathLength="100" d="M14 62.500h30M14 73h30"/><path pathLength="100" d="M8 83h80"/><path pathLength="100" d="M66 83V14M54 26h34M66 14 54 26M66 14l22 12"/><g class="hook"><path pathLength="100" d="M80 26v13"/><path pathLength="100" class="go" d="M74 39h12v8H74z"/></g><path class="go floor" d="M14 52V31h30v21"/></svg>
-          <h2><span class="name" data-t="invest" data-title>ᲘᲜᲕᲔᲡᲢᲘᲪᲘᲐ</span></h2>
+        <li class="item" id="renovation" data-k="renovation">
+          <svg class="icon" viewBox="0 0 96 96" aria-hidden="true"><g class="do"><rect pathLength="100" x="14" y="16" width="54" height="20" rx="5"/><path pathLength="100" d="M68 26h12v20H50v11"/><rect pathLength="100" x="45" y="57" width="10" height="26" rx="4"/></g><path pathLength="100" class="go" d="M20 45v24"/><path pathLength="100" class="go" d="M28 45v34"/><path pathLength="100" class="go" d="M36 45v14"/></svg>
+          <h2><span class="name" data-t="renovation" data-title>ᲠᲔᲛᲝᲜᲢᲘ ᲓᲐ
+ᲘᲜᲢᲔᲠᲘᲔᲠᲘᲡ ᲓᲘᲖᲐᲘᲜᲘ</span></h2>
           <div class="box">
-            <p data-t="investText">გეუბნებით, რის ყიდვა ღირს მშენებარე ეტაპზე და რა გაქირავდება კარგად.</p>
+            <p data-t="renovationText">შეიძლება ძველი ბინა გაქვთ გასაახლებელი, ან ახალი იყიდეთ და ჯერ მხოლოდ კარკასია. ინტერიერს ჩვენი დიზაინერი თქვენთან ერთად დაგეგმავს, რემონტს კი ჩვენივე ხელოსნები გააკეთებენ.</p>
             <ul class="in">
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest1">მშენებარე ქონება</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest2">გასაქირავებელი ქონება</span></li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="invest3">ბაზრის ექსპერტის რჩევა</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="renovation1">ინტერიერის დიზაინი</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="100" d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg><span data-t="renovation2">რემონტი</span></li>
             </ul>
           </div>
         </li>
@@ -615,8 +615,6 @@ html { scroll-behavior: auto; }
   <small>© 2026</small>
   <div class="soc">
     <a href="https://www.facebook.com/VashakidzeEstate/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-8.100h2.800l.5-3.300h-3.300V7.500c0-1 .4-1.700 1.800-1.700h1.600V2.900c-.6-.1-1.500-.2-2.400-.2-2.700 0-4.400 1.600-4.400 4.400v2.500H7.300v3.300h2.900V21z"/></svg></a>
-    <a href="https://www.instagram.com/z_vashakidze21/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" class="line"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.7" cy="7.3" r=".6" fill="currentColor"/></svg></a>
-    <a href="https://www.tiktok.com/@zaur.vashakidze" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" class="tt"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
   </div>
 </footer>
 
