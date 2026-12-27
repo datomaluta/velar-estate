@@ -1,0 +1,6 @@
+// Cloudflare reads this on every push to main: only the finished site goes out, there is no code on the server
+{
+  "name": "velar-estate",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./concept/site" }
+}
