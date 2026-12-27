@@ -67,7 +67,7 @@ const agency = l => JSON.stringify({
   description: T[l].pages.home.desc, telephone: '+995568919135',
   address: { '@type': 'PostalAddress', ...T[l].place, postalCode: '0108', addressCountry: 'GE' },
   knowsLanguage: LANGS,
-  sameAs: ['https://www.facebook.com/VashakidzeEstate/', 'https://www.instagram.com/z_vashakidze21/', 'https://www.tiktok.com/@zaur.vashakidze'],
+  sameAs: ['https://www.facebook.com/VashakidzeEstate/'],
 }).replace(/</g, '\\u003c');
 
 function make(page, l) {

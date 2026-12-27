@@ -189,6 +189,7 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .wa:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .wa svg { display: block; flex: none; width: 26px; height: 26px; fill: #25d366; }
 .ghost { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; font-size: 16px; white-space: pre; overflow: hidden; pointer-events: none; }
+.ghost.over { -webkit-mask: linear-gradient(90deg, #0000, #000 26px); mask: linear-gradient(90deg, #0000, #000 26px); }
 .ghost b { font-weight: 400; }
 .ghost i { width: 2px; height: 19px; margin-left: 2px; background: #25d366; opacity: 0; }
 .typing .ghost i { opacity: 1; }
@@ -198,19 +199,19 @@ html[lang="ka"] .names span { font-size: 13px; letter-spacing: .05em; }
 .wa:active .send, .send.press { transform: scale(.92); }
 @media (hover: hover) and (pointer: fine) { .send svg { transition: transform .2s var(--out); } .wa:hover { border-color: #25d366; } .wa:hover .send svg { transform: translateX(3px); } }
 /* the source of the map: the licence of the data asks for it, so this line stays */
-/* the end of the page: one line; the only place with social links (user) */
+/* the end of the page: one line; the only place with a social link, Facebook alone (user) */
 .foot { position: relative; display: flex; align-items: center; gap: 34px; margin: 0 var(--pad); padding: 26px 0 28px; border-top: 1px solid #ffffff1f; }
 .foot small { font-size: 14px; color: var(--mute); }
-.soc { display: flex; gap: 10px; margin-left: auto; }
+.soc { margin-left: auto; }
 .soc a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff14; transition: transform .16s var(--out), background-color .25s, border-color .25s; -webkit-tap-highlight-color: transparent; }
-.soc svg { width: 20px; height: 20px; fill: currentColor; } .soc .line { fill: none; stroke: currentColor; stroke-width: 1.7; } .soc .tt { width: 17px; height: 17px; }
+.soc svg { width: 20px; height: 20px; fill: currentColor; }
 .soc a[href]:active { transform: scale(.92); background: #ffffff33; }
 .soc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .soc a[href]:hover { border-color: #ffffff66; background: #ffffff26; } }
 .foot .logo, .foot small { white-space: nowrap; }
-@media (max-width: 599px) { .foot { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; } .foot small { grid-row: 2; line-height: 1.3; } .soc { grid-area: 1 / 2 / 3; } } /* three icons leave no room beside the logo: the year goes under it */
+@media (max-width: 599px) { .foot { gap: 18px; } }
 @media (max-width: 899px) { .foot { padding: 20px 0 22px; } .foot small { font-size: 13px; } }
-@media (max-width: 359px) { .foot { padding-bottom: 24px; } .soc { gap: 6px; } .soc a { width: 42px; height: 42px; } }
+@media (max-width: 359px) { .foot { padding-bottom: 24px; } }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .river { -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent); mask: linear-gradient(#000 calc(100% - 110px), transparent); } /* ends as softly as the streets */
 }
@@ -339,17 +340,17 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
 .story { margin-top: 22px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; text-wrap: pretty; color: var(--mute); } /* the colour of the sentence in the first screen (user) */
 .story.waiting { opacity: 0; }
 .story + h3 { margin-top: 58px !important; }
-.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 1.8vw, 26px); margin-top: 26px; list-style: none; }
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 1.8vw, 26px); margin-top: 26px; list-style: none; }
 /* the photo with its own background runs to the edges of the card, the name stands under it (user) */
 .person { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: 22px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim), inset 0 1px 0 #ffffff24; } /* glass, like the services */
 .person.waiting { opacity: 0; }
-.pic { flex: none; min-height: 0; aspect-ratio: 1; }
+.pic { flex: none; min-height: 0; aspect-ratio: 1.12; }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; }
-.person div { padding: 18px 18px 22px; }
+.person div { flex: 1; display: flex; flex-direction: column; padding: 18px 18px 22px; }
 .person h4 { font-weight: 600; font-size: 19px; line-height: 1.3; } html[lang="ka"] .person h4 { font-size: 17.5px; letter-spacing: .01em; }
 .person p { font-size: 15px; line-height: 1.4; color: var(--mute); } /* the name alone is white (user) */
 .person .area { margin-top: 6px; }
-.person .founder { margin-top: 12px; font-size: 14px; } /* English in every language (user) */
+.person .founder { margin-top: auto; padding-top: 12px; font-size: 14px; } /* English in every language (user); on one line in all the cards */
 @media (hover: hover) and (min-width: 900px) {
   .person[data-in] { transition: opacity .5s ease .1s; } /* the short wait: on the way from one card to the next nothing blinks */
   .people:has(.person[data-in]:hover) .person[data-in]:not(:hover) { opacity: .45; transition-delay: 0s; }
@@ -359,8 +360,7 @@ html[lang="ka"] #about h3 { font-size: 19px; letter-spacing: .02em; }
   .person[data-in]:hover img { transform: scale(1.05); }
   .person[data-in]:hover div { transform: translateY(10px); }
 }
-@media (min-width: 1200px) and (max-width: 1399px) { .person div { padding: 16px 15px 21px; } html[lang="ka"] .person h4 { font-size: 16.5px; letter-spacing: 0; } .person p { font-size: 14.5px; } }
-@media (max-width: 1199px) { .people { grid-template-columns: 1fr 1fr; } .pic { aspect-ratio: 1.2; } }
+@media (max-width: 1099px) { .pic { aspect-ratio: 1; } }
 @media (max-width: 899px) {
   #about { padding-top: 56px; padding-bottom: 72px; }
   #about h3 { margin-top: 28px; font-size: 18px; } html[lang="ka"] #about h3 { font-size: 16.5px; }
