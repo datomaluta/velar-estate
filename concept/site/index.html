@@ -26,7 +26,7 @@
   let l; try { l = localStorage.getItem('velar-lang'); } catch {}
   const all = ["ka","en","ru"], own = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase());
   if (!all.includes(l)) l = own.find(x => all.includes(x)) || 'en';
-  location.replace(l + '/' + location.search + location.hash);
+  location.replace('' + l + '/' + location.search + location.hash);
 </script>
 </head>
 <body style="font:18px/2 sans-serif;padding:24px"><noscript><a style="color:#fff" href="ka/" hreflang="ka">ქართული</a><br><a style="color:#fff" href="en/" hreflang="en">English</a><br><a style="color:#fff" href="ru/" hreflang="ru">Русский</a></noscript></body>

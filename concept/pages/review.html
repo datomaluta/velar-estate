@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- the page a client is sent to for a review on Google. Its words are in site/texts.js; node concept/build.mjs makes the pages of all the languages. No scripts here on purpose: it must open at once -->
+<html data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- head: build.mjs -->
+<link rel="stylesheet" href="site.css">
+<style>
+  :root { --wash: linear-gradient(90deg in oklab, var(--bg) 22%, var(--far)); }
+  body { display: grid; place-items: center; min-height: calc(100 * var(--svh)); padding: 64px 20px; background: var(--wash) var(--bg); }
+  .pick { position: absolute; top: 0; right: 0; }
+  .pick summary { height: var(--head); padding-right: var(--pad); list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pick summary::-webkit-details-marker { display: none; }
+  .pick .langs { top: calc(100% - 4px); right: calc(var(--pad) - 6px); display: block; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .pick:not([open]) .langs { display: none; } /* closed but present, it made the page fetch the letters of the other languages */
+  .board { width: min(560px, 100%); border-radius: 56px; background: #fff; color: #00382b; box-shadow: 0 2px 0 #cfe0d7, 0 40px 80px -20px #00140e99; overflow: hidden; }
+  .ask-for { padding: 42px 46px 44px; }
+  .ask-for div { display: flex; align-items: flex-start; justify-content: space-between; }
+  .ask-for svg { display: block; width: 168px; height: 168px; margin-top: -4px; }
+  .ask-for .logo { margin: -12px -12px 0 0; padding: 16px 12px; font-size: 20px; white-space: nowrap; }
+  .ask-for h1 { margin-top: 40px; font-size: 58px; line-height: 1.08; white-space: pre-line; }
+  .act { padding: 28px; background: #e9f3ee; }
+  .go { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 72px; padding: 0 30px 0 34px; border-radius: 36px; background: #00382b; color: #fff; font-weight: 600; font-size: 20px; line-height: 1.2; transition: transform .16s var(--out); }
+  .go svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--go); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--out); }
+  .go:active { transform: scale(.98); }
+  .go:focus-visible { outline: 2px solid #00382b; outline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) { .go:hover svg { transform: translateX(4px); } }
+  @media (max-width: 899px) {
+    :root { --wash: linear-gradient(180deg in oklab, var(--bg) 34%, var(--far) 78%); }
+    body { padding: 64px 18px; }
+    .board { max-width: 440px; border-radius: 40px; }
+    .ask-for { padding: 30px 28px 34px; }
+    .ask-for svg { width: 112px; height: 112px; }
+    .ask-for .logo { font-size: 16px; }
+    .ask-for h1 { margin-top: clamp(24px, calc(9 * var(--svh)), 84px); font-size: min(9.6vw, 44px); }
+    .act { padding: 18px; }
+    .go { min-height: 64px; font-size: 18px; }
+  }
+  @media (max-width: 389px) { .go { gap: 10px; padding: 0 20px 0 24px; font-size: min(4.7vw, 17px); } }
+  @media (max-width: 349px) { .ask-for { padding: 26px 24px 30px; } .ask-for svg { width: 92px; height: 92px; } .ask-for .logo { font-size: 15px; } .act { padding: 14px; } .go { padding: 0 18px 0 22px; font-size: 15px; } .go svg { width: 16px; height: 16px; } }
+  /* a phone on its side */
+  @media (max-height: 480px) and (min-width: 560px) { body { padding: 20px; } .board { max-width: 500px; border-radius: 36px; } .ask-for { padding: 20px 26px; } .ask-for svg { width: 72px; height: 72px; } .ask-for h1 { margin-top: 14px; font-size: 32px; } .act { padding: 12px; } .go { min-height: 54px; } }
+  @media (prefers-reduced-motion: no-preference) { .board { animation: lay .7s var(--out) both; } @keyframes lay { from { transform: translateY(36px); } } }
+</style>
+</head>
+<body>
+
+<details class="pick">
+  <summary class="cell lang-btn" data-label="lang"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5A4.75 9.5 0 0 0 12 21.5M12 2.5A4.75 9.5 0 0 1 12 21.5"/></svg><span data-t="code" data-title></span></summary>
+  <ul class="langs">
+    <li><a data-lang="ka" lang="ka">ქართული<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg></a></li>
+    <li><a data-lang="en" lang="en">English<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg></a></li>
+    <li><a data-lang="ru" lang="ru">Русский<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6.2 12.2 13.5 4.2"/></svg></a></li>
+  </ul>
+</details>
+
+<main class="board">
+  <div class="ask-for">
+    <div><svg viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg><a class="logo" href="page:home">VELAR ESTATE</a></div>
+    <h1 data-t="howDid" data-title></h1>
+  </div>
+  <div class="act"><a class="go" href="https://g.page/r/CbG_hkejRZcYEBM/review"><span data-t="leave"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8h11M9 3.500 13.500 8 9 12.500"/></svg></a></div>
+</main>
+</body>
+</html>

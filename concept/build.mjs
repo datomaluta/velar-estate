@@ -13,7 +13,8 @@ const LIVE = true;
 
 const at = p => new URL(p, import.meta.url), read = p => readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n');
 const T = new Function(read('site/texts.js') + '\nreturn T;')();
-const LANGS = Object.keys(T), PAGES = { home: '', services: 'services/' }; // page: its address after the language
+const LANGS = Object.keys(T), PAGES = { home: '', services: 'services/', review: 'review/' }; // page: its address after the language
+const QUIET = ['review']; // sent to clients by hand: hidden from Google, not in the sitemap
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), attr = s => esc(s).replace(/"/g, '&quot;').replace(/\n/g, ' ');
 const mtav = s => s.replace(/[\u10d0-\u10f0]/g, c => String.fromCodePoint(c.codePointAt(0) + 0xbc0)); // the same as in site.js
 const mark = f => createHash('sha256').update(readFileSync(at('site/' + f))).digest('hex').slice(0, 8); // pictures
@@ -76,11 +77,11 @@ function make(page, l) {
   const word = k => { if (typeof t[k] !== 'string') missing.push(k); return t[k] ?? ''; };
   let h = read(`pages/${page}.html`);
   h = h.replace('<html ', `<html lang="${l}" data-page="${page}" `);
-  h = h.replace('<!-- head: build.mjs -->', `${robots}<title>${esc(me.title)}</title>
+  const quiet = QUIET.includes(page);
+  h = h.replace('<!-- head: build.mjs -->', `${quiet ? '<meta name="robots" content="noindex">\n' : robots}<title>${esc(me.title)}</title>
 <meta name="description" content="${attr(me.desc)}">
 <link rel="canonical" href="${url(l, page)}">
-${others(page)}
-<meta property="og:type" content="website">
+${quiet ? '' : others(page) + '\n'}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Velar Estate">
 <meta property="og:title" content="${attr(me.title)}">
 <meta property="og:description" content="${attr(me.desc)}">
@@ -96,9 +97,11 @@ ${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l
   h = h.replace(/href="page:(\w+)(#\w+)?"/g, (_, p, hash = '') => `href="${(PAGES[page] ? '../' : '') + PAGES[p] || './'}${hash}"`);
   // the scripts of the page, in their order, as one file: it is asked for at once and runs when the page is read
   const own = []; h = h.replace(/<!-- build.mjs puts .*?-->\n/, '').replace(/<script src="([\w.-]+\.js)"><\/script>\n?/g, (_, f) => { own.push(f); return ''; });
-  const all = own.map(f => read('site/' + f).trimEnd()).join('\n;\n') + '\n';
-  mkdirSync(at('site/all'), { recursive: true }); writeFileSync(at(`site/all/${page}.js`), all);
-  h = h.replace('</head>', `<script defer src="${up}all/${page}.js?v=${createHash('sha256').update(all).digest('hex').slice(0, 8)}"></script>\n</head>`);
+  if (own.length) {
+    const all = own.map(f => read('site/' + f).trimEnd()).join('\n;\n') + '\n';
+    mkdirSync(at('site/all'), { recursive: true }); writeFileSync(at(`site/all/${page}.js`), all);
+    h = h.replace('</head>', `<script defer src="${up}all/${page}.js?v=${createHash('sha256').update(all).digest('hex').slice(0, 8)}"></script>\n</head>`);
+  }
   if (!h.includes('<link rel="stylesheet" href="site.css">')) throw new Error('no place for the styles');
   h = h.replace('<link rel="stylesheet" href="site.css">', () => FONTS[l].map(f => `<link rel="preload" as="font" type="font/woff2" href="${up}fonts/${f}.woff2" crossorigin>\n`).join('') + '<style>' + header(l) + style.replaceAll('url(fonts/', `url(${up}fonts/`) + '</style>\n' + HOLD);
   h = h.replace('<!-- title -->', (l === 'ka' ? mtav(t.h1) : t.h1).replace(/\n/g, ' '));
@@ -111,35 +114,37 @@ ${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l
 for (const page in PAGES) for (const l of LANGS) make(page, l);
 
 // the front door: the language chosen before, or the browser's, or English
-writeFileSync(at('site/index.html'), `<!doctype html>
+const door = (page, up) => `<!doctype html>
 <!-- made by concept/build.mjs, do not edit -->
 <html lang="en" style="background:#00382b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${robots}<title>${esc(T.en.pages.home.title)}</title>
-<meta name="description" content="${attr(T.en.pages.home.desc)}">
-${others('home')}
-<meta property="og:type" content="website">
+${QUIET.includes(page) ? '<meta name="robots" content="noindex">\n' : robots}<title>${esc(T.en.pages[page].title)}</title>
+<meta name="description" content="${attr(T.en.pages[page].desc)}">
+${QUIET.includes(page) ? '' : others(page) + '\n'}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Velar Estate">
-<meta property="og:title" content="${attr(T.en.pages.home.title)}">
-<meta property="og:description" content="${attr(T.en.pages.home.desc)}">
-<meta property="og:url" content="${BASE}">
+<meta property="og:title" content="${attr(T.en.pages[page].title)}">
+<meta property="og:description" content="${attr(T.en.pages[page].desc)}">
+<meta property="og:url" content="${BASE + PAGES[page]}">
 ${picture}
-${icons('')}
+${icons(up)}
 <script>
   let l; try { l = localStorage.getItem('velar-lang'); } catch {}
   const all = ${JSON.stringify(LANGS)}, own = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase());
   if (!all.includes(l)) l = own.find(x => all.includes(x)) || 'en';
-  location.replace(l + '/' + location.search + location.hash);
+  location.replace('${up}' + l + '/${PAGES[page]}' + location.search + location.hash);
 </script>
 </head>
-<body style="font:18px/2 sans-serif;padding:24px"><noscript>${LANGS.map(l => `<a style="color:#fff" href="${l}/" hreflang="${l}">${{ ka: 'ქართული', en: 'English', ru: 'Русский' }[l]}</a>`).join('<br>')}</noscript></body>
+<body style="font:18px/2 sans-serif;padding:24px"><noscript>${LANGS.map(l => `<a style="color:#fff" href="${up}${l}/${PAGES[page]}" hreflang="${l}">${{ ka: 'ქართული', en: 'English', ru: 'Русский' }[l]}</a>`).join('<br>')}</noscript></body>
 </html>
-`);
+`;
+writeFileSync(at('site/index.html'), door('home', ''));
+// one short link for every client: velarestate.ge/review
+mkdirSync(at('site/review'), { recursive: true }); writeFileSync(at('site/review/index.html'), door('review', '../'));
 writeFileSync(at('site/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.keys(PAGES).flatMap(p => LANGS.map(l => `  <url><loc>${url(l, p)}</loc>${LANGS.map(o => `<xhtml:link rel="alternate" hreflang="${o}" href="${url(o, p)}"/>`).join('')}</url>`)).join('\n')}
+${Object.keys(PAGES).filter(p => !QUIET.includes(p)).flatMap(p => LANGS.map(l => `  <url><loc>${url(l, p)}</loc>${LANGS.map(o => `<xhtml:link rel="alternate" hreflang="${o}" href="${url(o, p)}"/>`).join('')}</url>`)).join('\n')}
 </urlset>
 `);
 writeFileSync(at('site/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
