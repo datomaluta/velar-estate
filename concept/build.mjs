@@ -7,9 +7,9 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-// the address of the site, with the slash at the end. When the client approves the site: LIVE = true, and Google may show it
+// the address of the site, with the slash at the end. LIVE = true: Google may show it (since 2026-12-28)
 const BASE = 'https://velarestate.ge/';
-const LIVE = false;
+const LIVE = true;
 
 const at = p => new URL(p, import.meta.url), read = p => readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n');
 const T = new Function(read('site/texts.js') + '\nreturn T;')();
