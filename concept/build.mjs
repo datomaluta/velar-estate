@@ -7,8 +7,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-// when the domain is known: put it here (with the slash at the end). When the client approves the site: LIVE = true, and Google may show it
-const BASE = 'https://datomaluta.github.io/velar-estate/';
+// the address of the site, with the slash at the end. When the client approves the site: LIVE = true, and Google may show it
+const BASE = 'https://velarestate.ge/';
 const LIVE = false;
 
 const at = p => new URL(p, import.meta.url), read = p => readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n');
