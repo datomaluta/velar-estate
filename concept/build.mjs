@@ -65,7 +65,7 @@ const robots = LIVE ? '' : '<meta name="robots" content="noindex">\n';
 const agency = l => JSON.stringify({
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': BASE + '#agency', name: 'Velar Estate', url: url(l, 'home'),
   description: T[l].pages.home.desc, telephone: '+995568919135',
-  address: { '@type': 'PostalAddress', ...T[l].place, postalCode: '0108', addressCountry: 'GE' },
+  address: { '@type': 'PostalAddress', ...T[l].place, postalCode: '0108', addressCountry: 'GE' }, hasMap: 'https://www.google.com/maps?cid=1771961545975578545',
   openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' }, // always open
   knowsLanguage: LANGS,
   sameAs: ['https://www.facebook.com/VashakidzeEstate/'],
