@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datomaluta.github.io/velar-estate/sitemap.xml
+Sitemap: https://velarestate.ge/sitemap.xml
