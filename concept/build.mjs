@@ -72,6 +72,9 @@ const agency = l => JSON.stringify({
   sameAs: ['https://www.facebook.com/VashakidzeEstate/'],
 }).replace(/</g, '\\u003c');
 
+// the name Google writes above the address in its results; it reads it on the front door, the same on every home page
+const siteName = `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE + '#site', name: 'Velar Estate', url: BASE })}</script>`;
+
 function make(page, l) {
   const t = T[l], me = t.pages[page], up = '../'.repeat(1 + PAGES[page].split('/').length - 1), missing = [];
   const word = k => { if (typeof t[k] !== 'string') missing.push(k); return t[k] ?? ''; };
@@ -87,7 +90,7 @@ ${quiet ? '' : others(page) + '\n'}<meta property="og:type" content="website">
 <meta property="og:description" content="${attr(me.desc)}">
 <meta property="og:url" content="${url(l, page)}">
 ${picture}
-${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l)}</script>` : ''}`);
+${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l)}</script>${siteName}` : ''}`);
   // the words, as setLang in site.js puts them
   h = h.replace(/(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, k, close) => open + esc(l === 'ka' && /\bdata-title\b/.test(open) ? mtav(word(k)) : word(k)) + close);
   h = h.replace(/<[a-z]+\b[^>]*\bdata-label="(\w+)"[^>]*>/g, (tag, k) => tag.replace(/ aria-label="[^"]*"/, '').replace(/>$/, ` aria-label="${attr(k === 'lang' ? `${t.lang}: ${t.code}` : word(k))}">`));
@@ -128,7 +131,7 @@ ${QUIET.includes(page) ? '' : others(page) + '\n'}<meta property="og:type" conte
 <meta property="og:description" content="${attr(T.en.pages[page].desc)}">
 <meta property="og:url" content="${BASE + PAGES[page]}">
 ${picture}
-${icons(up)}
+${icons(up)}${page === 'home' ? siteName : ''}
 <script>
   let l; try { l = localStorage.getItem('velar-lang'); } catch {}
   const all = ${JSON.stringify(LANGS)}, own = (navigator.languages || [navigator.language || '']).map(x => x.slice(0, 2).toLowerCase());
