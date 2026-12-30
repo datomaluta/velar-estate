@@ -11,7 +11,6 @@ import { fileURLToPath } from 'node:url';
 const PICTURES = [
   ['../site/share.jpg', 1200, 630, .44], // the letters fit into the middle square too: some apps cut the picture to it
   ['ready/profile.jpg', 1080, 1080, .8],
-  ['ready/facebook-cover.jpg', 1640, 720, .36], // computers cut the top and bottom, phones the sides: the logo stays clear of both
   ['../site/icon.png', 96, 96, .6, 'tab'],
   ['../site/icon-phone.png', 180, 180, .5, 'phone'],
 ];
