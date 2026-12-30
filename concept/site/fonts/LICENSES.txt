@@ -1,3 +1,3 @@
-Commissioner, Noto Sans Georgian and Federo (letters of the logo, inside site.css) come from Google Fonts.
-All three are under the SIL Open Font License 1.1: https://openfontlicense.org
-Copyright: The Commissioner Project Authors; The Noto Project Authors; Cyreal (Federo).
+Commissioner and Noto Sans Georgian come from Google Fonts.
+Both are under the SIL Open Font License 1.1: https://openfontlicense.org
+Copyright: The Commissioner Project Authors; The Noto Project Authors.

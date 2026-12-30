@@ -75,6 +75,11 @@ const agency = l => JSON.stringify({
 // the name Google writes above the address in its results; it reads it on the front door, the same on every home page
 const siteName = `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE + '#site', name: 'Velar Estate', url: BASE })}</script>`;
 
+// the logo: the drawing of the designer. The pages say VELAR ESTATE in .logo; the first one gets the drawing, the others repeat it
+const sign = [...read('brand/velar-estate-logo.svg').matchAll(/<path id="\w+" class="st([01])" d="([^"]+)"/g)].map(([, hole, d]) => `<path${hole === '1' ? ' fill-rule="evenodd"' : ''} d="${d}"/>`).join('');
+if (sign.split('<path').length !== 12) throw new Error('the logo should have eleven letters');
+const logos = h => { let n = 0; return h.replace(/(<(a|span) class="(?:cell )?logo"[^>]*>)VELAR ESTATE(<\/\2>)/g, (_, open, tag, close) => `${open}<svg class="sign" viewBox="7 16 1102 310" role="img" aria-label="Velar Estate">${n++ ? '<use href="#velar"/>' : `<g id="velar">${sign}</g>`}</svg>${close}`); };
+
 function make(page, l) {
   const t = T[l], me = t.pages[page], up = '../'.repeat(1 + PAGES[page].split('/').length - 1), missing = [];
   const word = k => { if (typeof t[k] !== 'string') missing.push(k); return t[k] ?? ''; };
@@ -91,6 +96,8 @@ ${quiet ? '' : others(page) + '\n'}<meta property="og:type" content="website">
 <meta property="og:url" content="${url(l, page)}">
 ${picture}
 ${icons(up)}${page === 'home' ? `\n<script type="application/ld+json">${agency(l)}</script>${siteName}` : ''}`);
+  h = logos(h);
+  if (h.includes('VELAR ESTATE')) throw new Error(`${page}: a logo was left as words`);
   // the words, as setLang in site.js puts them
   h = h.replace(/(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (_, open, tag, k, close) => open + esc(l === 'ka' && /\bdata-title\b/.test(open) ? mtav(word(k)) : word(k)) + close);
   h = h.replace(/<[a-z]+\b[^>]*\bdata-label="(\w+)"[^>]*>/g, (tag, k) => tag.replace(/ aria-label="[^"]*"/, '').replace(/>$/, ` aria-label="${attr(k === 'lang' ? `${t.lang}: ${t.code}` : word(k))}">`));
